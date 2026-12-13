@@ -1,0 +1,16 @@
+{
+  "name": "Heron.arch · Code Fauna",
+  "short_name": "Heron.arch",
+  "start_url": "/heron-arch/",
+  "scope": "/heron-arch/",
+  "display": "standalone",
+  "background_color": "#0d2a31",
+  "theme_color": "#0d2a31",
+  "icons": [
+    {
+      "src": "img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+/* Heron.arch · a planta azul de Atrium
+   Azul-petróleo #0d2a31, marfim #f3ecdc, laranja de lápis #f2a65a, ciano de planta #7cc6c9
+   (GDD: garça, blueprint, arquitetura modular; azul-petróleo e marfim). */
+:root {
+  --fundo: #0d2a31;
+  --painel: #133640;
+  --painel-2: #18414c;
+  --destaque: #f2a65a;
+  --destaque-txt: #f5b778;
+  --sobre-destaque: #0d2a31;
+  --segunda: #4fa3a8;
+  --segunda-txt: #8fd3d6;
+  --tinta: #f3ecdc;
+  --suave: #bccac7;
+  --linha: rgba(243, 236, 220, .14);
+  --alerta: #ffab8a;
+  --titulo: "Space Grotesk", "Work Sans", system-ui, sans-serif;
+  --fonte: "Work Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+h1 { font-weight: 700; letter-spacing: -.03em; }
+
+/* Heron fica num pé só, balança de leve, pisca, inclina o pescoço e encaixa a peça laranja */
+.heron { animation: equilibra 4s ease-in-out infinite; }
+@keyframes equilibra { 0%, 100% { transform: translate(226px, 150px) rotate(0); } 50% { transform: translate(226px, 150px) rotate(1.2deg); } }
+.pescoco { transform-box: view-box; transform-origin: 30px 20px; animation: olha 6s ease-in-out infinite; }
+@keyframes olha { 0%, 30%, 100% { transform: rotate(0); } 45%, 70% { transform: rotate(-10deg); } }
+.olho { transform-box: fill-box; transform-origin: center; animation: pisca 5s infinite; }
+@keyframes pisca { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+.perna2 { transform-box: view-box; transform-origin: -16px 92px; animation: dobra 4s ease-in-out infinite; }
+@keyframes dobra { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-6deg); } }
+.asa { transform-box: fill-box; transform-origin: left center; animation: asa 4s ease-in-out infinite; }
+@keyframes asa { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-3deg); } }
+.peca { animation: encaixa 6s ease-in-out infinite; }
+@keyframes encaixa { 0%, 20% { transform: translateY(-40px); opacity: .5; } 40%, 100% { transform: translateY(0); opacity: 1; } }
+.lapis { animation: risca 3s ease-in-out infinite; }
+@keyframes risca { 0%, 100% { transform: translate(342px, 96px) rotate(35deg); } 50% { transform: translate(332px, 102px) rotate(30deg); } }
+.trilha { animation: corre 1.4s linear infinite; }
+@keyframes corre { to { stroke-dashoffset: -18; } }
+.orbita { transform-box: fill-box; transform-origin: center; animation: gira 90s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+
+/* missão de exemplo: o ciclo some, a porta entra e o selo confirma */
+.demo .ciclo { animation: some 5s ease-in-out infinite; }
+@keyframes some { 0%, 30% { opacity: 1; } 45%, 100% { opacity: .15; } }
+.demo .porta { animation: entra 5s ease-in-out infinite; }
+@keyframes entra { 0%, 35% { opacity: 0; transform: translateY(10px); } 50%, 100% { opacity: 1; transform: translateY(0); } }
+.demo .selo { transform-box: fill-box; transform-origin: center; animation: carimbo 5s ease-in-out infinite; }
+@keyframes carimbo { 0%, 55% { transform: translate(222px, 140px) scale(0); } 65% { transform: translate(222px, 140px) scale(1.15); } 70%, 100% { transform: translate(222px, 140px) scale(1); } }
+
+/* cartões da ementa lembram blocos de planta */
+.mundo details { border-radius: 2px; border-style: dashed; }
+.atos .num { border-radius: 2px; }

@@ -1,0 +1,615 @@
+{
+ "slug": "heron-arch",
+ "nome": "Heron.arch",
+ "base": "Heron",
+ "sufixo": ".arch",
+ "slogan": "Design systems that last.",
+ "num": 10,
+ "linha": "Core Learning Games",
+ "versao_css": 1,
+ "esquema": "dark",
+ "cores": {
+  "fundo": "#0d2a31"
+ },
+ "fontes": {
+  "google": "family=Space+Grotesk:wght@500;700&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700"
+ },
+ "seo": {
+  "titulo": {
+   "pt": "Curso de arquitetura de software grátis · Heron.arch",
+   "en": "Free software architecture course · Heron.arch"
+  },
+  "desc": {
+   "pt": "Curso grátis de arquitetura de software, jogando: 12 mundos de requisitos de qualidade, modularidade, SOLID, padrões, arquitetura hexagonal, DDD, microsserviços, escala, ADRs e resiliência. Em breve, em português e inglês.",
+   "en": "Free software architecture course, played as a game: 12 worlds of quality attributes, modularity, SOLID, patterns, hexagonal architecture, DDD, microservices, scale, ADRs and resilience. Coming soon, in Portuguese and English."
+  },
+  "ensina": [
+   "arquitetura de software",
+   "SOLID",
+   "padrões de projeto",
+   "arquitetura hexagonal",
+   "DDD",
+   "microsserviços",
+   "ADRs",
+   "dívida técnica"
+  ]
+ },
+ "hero": {
+  "kicker": {
+   "pt": "Arquitetura de software",
+   "en": "Software architecture"
+  },
+  "lead": {
+   "pt": "A cidade de Atrium cresceu rápido e os sistemas começaram a falhar. Com a garça Heron, você lê a planta, separa as partes que não deviam estar grudadas e reconstrói os serviços pesando cada escolha e o custo dela.",
+   "en": "The city of Atrium grew fast and its systems started to fail. With Heron the heron, you read the blueprint, pull apart the pieces that shouldn't be stuck together and rebuild the services weighing every choice and its cost."
+  }
+ },
+ "widget": {
+  "tipo": "terminal",
+  "titulo": {
+   "pt": "Planta de Atrium · simulada",
+   "en": "Atrium blueprint · simulated"
+  },
+  "linhas": [
+   {
+    "t": "v1",
+    "rotulo": "CICLO",
+    "nivel": "alerta",
+    "pt": "reservas → pagamentos → reservas",
+    "en": "bookings → payments → bookings"
+   },
+   {
+    "t": "v1",
+    "rotulo": "MEDIDA",
+    "nivel": "info",
+    "pt": "acoplamento alto em 3 módulos",
+    "en": "high coupling in 3 modules"
+   },
+   {
+    "t": "v2",
+    "rotulo": "OK",
+    "nivel": "ok",
+    "pt": "porta de pagamento extraída",
+    "en": "payment port extracted"
+   },
+   {
+    "t": "v2",
+    "rotulo": "FALHA",
+    "nivel": "alerta",
+    "pt": "pagamentos fora do ar por 30 s",
+    "en": "payments down for 30 s"
+   },
+   {
+    "t": "v2",
+    "rotulo": "OK",
+    "nivel": "ok",
+    "pt": "reservas seguem, fila guarda os pedidos",
+    "en": "bookings carry on, queue keeps the requests"
+   },
+   {
+    "t": "v2",
+    "rotulo": "ADR",
+    "nivel": "info",
+    "pt": "0007 · monólito modular, por enquanto",
+    "en": "0007 · modular monolith, for now"
+   }
+  ]
+ },
+ "sobre": {
+  "texto": {
+   "pt": "Ant.api ensina a construir um serviço; Gecko.test, a provar que ele funciona. Heron.arch dá um passo atrás e olha a cidade inteira: como as partes se encaixam, onde cortar, e quanto cada decisão vai custar daqui a um ano.",
+   "en": "Ant.api teaches you to build a service; Gecko.test, to prove it works. Heron.arch steps back and looks at the whole city: how the parts fit, where to cut, and what each decision will cost a year from now."
+  },
+  "publico": {
+   "pt": "Quem já tem lógica e noções de desenvolvimento e quer entender por que alguns sistemas envelhecem bem e outros não.",
+   "en": "People with programming logic and some development background who want to understand why some systems age well and others don't."
+  },
+  "lugar": {
+   "pt": "Trilha de Engenharia de Software, depois do Gecko.test e antes do Koala.app.",
+   "en": "Software Engineering track, after Gecko.test and before Koala.app."
+  }
+ },
+ "jornada": {
+  "titulo": {
+   "pt": "Quatro atos, da primeira planta à cidade que evolui",
+   "en": "Four acts, from the first blueprint to a city that evolves"
+  },
+  "texto": {
+   "pt": "A ordem é sugerida e um diagnóstico pode indicar por onde começar. Cada ato termina com um desafio em que você explica o seu raciocínio.",
+   "en": "The order is a suggestion and a diagnostic can point you to a starting place. Each act ends with a challenge where you explain your reasoning."
+  }
+ },
+ "atos": [
+  {
+   "nome": {
+    "pt": "Descobrir",
+    "en": "Discover"
+   },
+   "desc": {
+    "pt": "Ler o que o sistema precisa garantir, achar onde ele está grudado e dividir responsabilidades.",
+    "en": "Read what the system has to guarantee, find where it is tangled and split responsibilities."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Fundamentar",
+    "en": "Lay foundations"
+   },
+   "desc": {
+    "pt": "Escolher padrões com consciência do custo, organizar camadas e desenhar o domínio.",
+    "en": "Choose patterns aware of their cost, organise layers and model the domain."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Investigar",
+    "en": "Investigate"
+   },
+   "desc": {
+    "pt": "Decidir entre monólito e serviços, guardar dados com contrato e preparar a cidade para crescer.",
+    "en": "Decide between monolith and services, store data behind contracts and get the city ready to grow."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Entregar",
+    "en": "Deliver"
+   },
+   "desc": {
+    "pt": "Registrar decisões, sobreviver a falhas e revisar uma arquitetura que precisa mudar.",
+    "en": "Record decisions, survive failures and review an architecture that has to change."
+   }
+  }
+ ],
+ "mundos": [
+  {
+   "n": 1,
+   "nome": "Brief",
+   "ato": 1,
+   "icone": "documento",
+   "comp": {
+    "pt": "Requisitos e atributos de qualidade",
+    "en": "Requirements and quality attributes"
+   },
+   "missao": {
+    "pt": "Ler o pedido da prefeitura e listar o que o sistema precisa garantir.",
+    "en": "Read the city hall's request and list what the system has to guarantee."
+   },
+   "sabe": {
+    "pt": "Transformar um pedido vago em requisitos e atributos de qualidade mensuráveis.",
+    "en": "Turn a vague request into measurable requirements and quality attributes."
+   }
+  },
+  {
+   "n": 2,
+   "nome": "Boundaries",
+   "ato": 1,
+   "icone": "grafo",
+   "comp": {
+    "pt": "Coesão, acoplamento e modularidade",
+    "en": "Cohesion, coupling and modularity"
+   },
+   "missao": {
+    "pt": "Desfazer a dependência circular entre reservas e pagamentos.",
+    "en": "Untangle the circular dependency between bookings and payments."
+   },
+   "sabe": {
+    "pt": "Medir acoplamento e coesão e desenhar módulos com fronteiras claras.",
+    "en": "Measure coupling and cohesion and draw modules with clear boundaries."
+   }
+  },
+  {
+   "n": 3,
+   "nome": "Principles",
+   "ato": 1,
+   "icone": "escudo-ok",
+   "comp": {
+    "pt": "SOLID e responsabilidades",
+    "en": "SOLID and responsibilities"
+   },
+   "missao": {
+    "pt": "Dividir uma classe que faz tudo em responsabilidades claras.",
+    "en": "Split a do-everything class into clear responsibilities."
+   },
+   "sabe": {
+    "pt": "Aplicar SOLID sabendo quando um princípio ajuda e quando atrapalha.",
+    "en": "Apply SOLID knowing when a principle helps and when it gets in the way."
+   }
+  },
+  {
+   "n": 4,
+   "nome": "Patterns",
+   "ato": 2,
+   "icone": "planta",
+   "comp": {
+    "pt": "Padrões e trade-offs",
+    "en": "Patterns and trade-offs"
+   },
+   "missao": {
+    "pt": "Escolher um padrão para notificações e listar o que ele custa.",
+    "en": "Choose a pattern for notifications and list what it costs."
+   },
+   "sabe": {
+    "pt": "Reconhecer padrões de projeto e justificar o uso pelo problema, não pela moda.",
+    "en": "Recognise design patterns and justify them by the problem, not by fashion."
+   }
+  },
+  {
+   "n": 5,
+   "nome": "Layers",
+   "ato": 2,
+   "icone": "camadas",
+   "comp": {
+    "pt": "Arquitetura em camadas e hexagonal",
+    "en": "Layered and hexagonal architecture"
+   },
+   "missao": {
+    "pt": "Isolar o núcleo das reservas do banco e da interface.",
+    "en": "Isolate the bookings core from the database and the interface."
+   },
+   "sabe": {
+    "pt": "Organizar um sistema em camadas ou em portas e adaptadores, e trocar uma peça sem mexer no resto.",
+    "en": "Organise a system in layers or ports and adapters, and swap one piece without touching the rest."
+   }
+  },
+  {
+   "n": 6,
+   "nome": "Domain",
+   "ato": 2,
+   "icone": "alvo",
+   "comp": {
+    "pt": "DDD e contextos delimitados",
+    "en": "DDD and bounded contexts"
+   },
+   "missao": {
+    "pt": "Separar o que “reserva” significa para o hotel e para o financeiro.",
+    "en": "Separate what “booking” means to the hotel and to finance."
+   },
+   "sabe": {
+    "pt": "Modelar o domínio com linguagem comum e dividir contextos delimitados.",
+    "en": "Model the domain with a shared language and split bounded contexts."
+   }
+  },
+  {
+   "n": 7,
+   "nome": "Data",
+   "ato": 3,
+   "icone": "banco",
+   "comp": {
+    "pt": "Persistência e contratos",
+    "en": "Persistence and contracts"
+   },
+   "missao": {
+    "pt": "Decidir quem é dono de cada dado entre dois módulos.",
+    "en": "Decide who owns each piece of data between two modules."
+   },
+   "sabe": {
+    "pt": "Escolher como guardar dados e expor contratos que outros módulos podem usar.",
+    "en": "Choose how to store data and expose contracts other modules can rely on."
+   }
+  },
+  {
+   "n": 8,
+   "nome": "Services",
+   "ato": 3,
+   "icone": "bifurca",
+   "comp": {
+    "pt": "Monólitos e microsserviços",
+    "en": "Monoliths and microservices"
+   },
+   "missao": {
+    "pt": "Comparar um monólito modular com serviços separados para Atrium.",
+    "en": "Compare a modular monolith with separate services for Atrium."
+   },
+   "sabe": {
+    "pt": "Pesar monólito e microsserviços pelo contexto, pelo custo e pela equipe.",
+    "en": "Weigh monolith and microservices by context, cost and team."
+   }
+  },
+  {
+   "n": 9,
+   "nome": "Scale",
+   "ato": 3,
+   "icone": "raio",
+   "comp": {
+    "pt": "Disponibilidade, filas e cache",
+    "en": "Availability, queues and caching"
+   },
+   "missao": {
+    "pt": "Aguentar o pico de inscrições sem derrubar o sistema.",
+    "en": "Handle the sign-up peak without bringing the system down."
+   },
+   "sabe": {
+    "pt": "Usar filas e cache para disponibilidade e saber o que eles trazem de risco.",
+    "en": "Use queues and caching for availability and know the risks they bring."
+   }
+  },
+  {
+   "n": 10,
+   "nome": "Decisions",
+   "ato": 4,
+   "icone": "lampada",
+   "comp": {
+    "pt": "ADRs e dívida técnica",
+    "en": "ADRs and technical debt"
+   },
+   "missao": {
+    "pt": "Registrar uma decisão em um ADR, com as alternativas recusadas.",
+    "en": "Record a decision in an ADR, with the rejected alternatives."
+   },
+   "sabe": {
+    "pt": "Escrever ADRs e tratar dívida técnica como escolha consciente, com prazo.",
+    "en": "Write ADRs and treat technical debt as a conscious choice, with a deadline."
+   }
+  },
+  {
+   "n": 11,
+   "nome": "Resilience",
+   "ato": 4,
+   "icone": "pulso",
+   "comp": {
+    "pt": "Falhas, observabilidade e segurança",
+    "en": "Failures, observability and security"
+   },
+   "missao": {
+    "pt": "Simular a queda de um serviço e manter a cidade funcionando.",
+    "en": "Simulate a service outage and keep the city running."
+   },
+   "sabe": {
+    "pt": "Planejar para a falha com timeouts, observabilidade e segurança desde o desenho.",
+    "en": "Plan for failure with timeouts, observability and security from the design up."
+   }
+  },
+  {
+   "n": 12,
+   "nome": "Review",
+   "ato": 4,
+   "icone": "tendencia",
+   "comp": {
+    "pt": "Evolução arquitetural",
+    "en": "Architectural evolution"
+   },
+   "missao": {
+    "pt": "Revisar a arquitetura de Atrium um ano depois e propor o próximo passo.",
+    "en": "Review Atrium's architecture a year later and propose the next step."
+   },
+   "sabe": {
+    "pt": "Avaliar uma arquitetura existente e planejar a evolução sem reescrever tudo.",
+    "en": "Assess an existing architecture and plan its evolution without rewriting everything."
+   }
+  }
+ ],
+ "ciclo": [
+  {
+   "nome": {
+    "pt": "Observar",
+    "en": "Observe"
+   },
+   "desc": {
+    "pt": "Ler a planta e achar o problema.",
+    "en": "Read the blueprint and spot the problem."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Prever",
+    "en": "Predict"
+   },
+   "desc": {
+    "pt": "Dizer o que deve acontecer se mudar.",
+    "en": "Say what should happen if it changes."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Experimentar",
+    "en": "Experiment"
+   },
+   "desc": {
+    "pt": "Mexer no simulador de serviços e falhas.",
+    "en": "Play with the service and failure simulator."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Interpretar",
+    "en": "Interpret"
+   },
+   "desc": {
+    "pt": "Explicar o resultado, o custo e o limite.",
+    "en": "Explain the result, the cost and the limit."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Transferir",
+    "en": "Transfer"
+   },
+   "desc": {
+    "pt": "Resolver um caso novo com menos ajuda.",
+    "en": "Solve a new case with less help."
+   }
+  }
+ ],
+ "missao_demo": {
+  "titulo": {
+   "pt": "As reservas que dependiam de si mesmas",
+   "en": "The bookings that depended on themselves"
+  },
+  "cena": {
+   "pt": "O sistema de reservas de Atrium tem dependências cíclicas: reservas chama pagamentos, que chama reservas de volta. Qualquer mudança quebra as duas pontas.",
+   "en": "Atrium's booking system has circular dependencies: bookings calls payments, which calls bookings back. Any change breaks both ends."
+  },
+  "acao": {
+   "pt": "Você reorganiza o sistema e compara uma solução modular com serviços separados, simulando a queda de pagamentos.",
+   "en": "You reorganise the system and compare a modular solution with separate services, simulating a payments outage."
+  },
+  "criterio": {
+   "pt": "O ciclo desaparece, uma falha em pagamentos não derruba as reservas e a escolha vem justificada em um ADR com pelo menos uma limitação.",
+   "en": "The cycle is gone, a payments failure doesn't bring bookings down and the choice is justified in an ADR with at least one limitation."
+  },
+  "transferencia": {
+   "pt": "Agora a cidade ganha um módulo de eventos. Onde ele entra sem criar um novo ciclo?",
+   "en": "Now the city gets an events module. Where does it go without creating a new cycle?"
+  }
+ },
+ "personagens_titulo": {
+  "pt": "Quem está com você em Atrium",
+  "en": "Who is with you in Atrium"
+ },
+ "personagens": [
+  {
+   "nome": "Heron",
+   "arte": "p-heron",
+   "cor": "#f3ecdc",
+   "papel": {
+    "pt": "Guia · arquiteta-chefe",
+    "en": "Guide · chief architect"
+   },
+   "desc": {
+    "pt": "Olha de cima, com calma, antes de mexer em qualquer coisa. Pergunta o que muda se a cidade dobrar de tamanho, mas deixa a decisão com você.",
+    "en": "Looks from above, calmly, before touching anything. She asks what changes if the city doubles in size, but leaves the decision to you."
+   }
+  },
+  {
+   "nome": "Bento",
+   "arte": "p-aprendiz",
+   "cor": "#f2a65a",
+   "papel": {
+    "pt": "Aprendiz · desenvolvedor novo",
+    "en": "Apprentice · new developer"
+   },
+   "desc": {
+    "pt": "Quer microsserviços para tudo e uma camada para cada coisa. As soluções exageradas dele são o ponto de partida das missões.",
+    "en": "Wants microservices for everything and a layer for each thing. His over-engineered solutions are where missions start."
+   }
+  },
+  {
+   "nome": "Mestre Celso",
+   "arte": "p-mentor",
+   "cor": "#7cc6c9",
+   "papel": {
+    "pt": "Mentor de campo · engenheiro veterano",
+    "en": "Field mentor · veteran engineer"
+   },
+   "desc": {
+    "pt": "Manteve os sistemas antigos de Atrium por vinte anos. Questiona toda escolha: quem vai manter isso? Quanto custa operar?",
+    "en": "Kept Atrium's old systems running for twenty years. He questions every choice: who will maintain this? What does it cost to run?"
+   }
+  }
+ ],
+ "projeto": {
+  "titulo": {
+   "pt": "A arquitetura das inscrições de Atrium",
+   "en": "The architecture of Atrium's sign-ups"
+  },
+  "texto": {
+   "pt": "Projetar a arquitetura de um sistema de inscrições, com diagrama, requisitos, ADRs e testes de cenários de falha.",
+   "en": "Design the architecture of a sign-up system, with a diagram, requirements, ADRs and failure-scenario tests."
+  }
+ },
+ "rubrica": [
+  {
+   "nome": {
+    "pt": "Reconhecer",
+    "en": "Recognise"
+   },
+   "ev": {
+    "pt": "Identifica o conceito certo e separa exemplos de contraexemplos.",
+    "en": "Identifies the right concept and tells examples from counterexamples."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Aplicar",
+    "en": "Apply"
+   },
+   "ev": {
+    "pt": "Resolve um problema guiado e confere o resultado.",
+    "en": "Solves a guided problem and checks the result."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Transferir",
+    "en": "Transfer"
+   },
+   "ev": {
+    "pt": "Resolve uma situação inédita com critérios explícitos.",
+    "en": "Solves a new situation with explicit criteria."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Avaliar",
+    "en": "Evaluate"
+   },
+   "ev": {
+    "pt": "Justifica escolhas, limites, evidências e alternativas.",
+    "en": "Justifies choices, limits, evidence and alternatives."
+   }
+  }
+ ],
+ "rubrica_nota": {
+  "pt": "O certificado depende das competências essenciais, e XP não substitui domínio. Não equivale a uma qualificação profissional regulamentada.",
+  "en": "The certificate depends on the essential competencies, and XP never replaces mastery. It is not a regulated professional qualification."
+ },
+ "mvp": {
+  "texto": {
+   "pt": "O primeiro recorte traz quatro mundos e um simulador de dependências, com diagnóstico inicial, revisão espaçada e feedback em português e inglês.",
+   "en": "The first slice brings four worlds and a dependency simulator, with an initial diagnostic, spaced review and feedback in Portuguese and English."
+  },
+  "mundos": [
+   "Brief",
+   "Boundaries",
+   "Layers",
+   "Decisions"
+  ]
+ },
+ "principios_titulo": {
+  "pt": "Contexto antes de moda",
+  "en": "Context before fashion"
+ },
+ "principios": [
+  {
+   "t": {
+    "pt": "Sem resposta da moda",
+    "en": "No fashionable answer"
+   },
+   "d": {
+    "pt": "Microsserviço não ganha ponto por ser microsserviço. A avaliação olha contexto, custo, complexidade e manutenção.",
+    "en": "Microservices earn no points for being microservices. Assessment looks at context, cost, complexity and maintenance."
+   }
+  },
+  {
+   "t": {
+    "pt": "Simulador determinístico",
+    "en": "Deterministic simulator"
+   },
+   "d": {
+    "pt": "Serviços, dependências e falhas de mentira, que você reinicia quando quiser sem perder a jornada.",
+    "en": "Pretend services, dependencies and failures you can restart any time without losing your journey."
+   }
+  },
+  {
+   "t": {
+    "pt": "Sem pressa artificial",
+    "en": "No artificial rush"
+   },
+   "d": {
+    "pt": "Sem cronômetro obrigatório, sem perder progresso por ficar dias fora.",
+    "en": "No mandatory timer, no lost progress for being away for days."
+   }
+  },
+  {
+   "t": {
+    "pt": "Acessível",
+    "en": "Accessible"
+   },
+   "d": {
+    "pt": "Teclado e foco visível, diagramas com alternativa em texto, movimento reduzido e feedback que não depende só de cor.",
+    "en": "Keyboard and visible focus, diagrams with a text alternative, reduced motion and feedback that never relies on colour alone."
+   }
+  }
+ ]
+}
