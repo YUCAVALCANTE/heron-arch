@@ -476,8 +476,8 @@
    "arte": "p-aprendiz",
    "cor": "#f2a65a",
    "papel": {
-    "pt": "Aprendiz · desenvolvedor novo",
-    "en": "Apprentice · new developer"
+    "pt": "Aprendiz · martim-pescador, desenvolvedor novo",
+    "en": "Apprentice · kingfisher, new developer"
    },
    "desc": {
     "pt": "Quer microsserviços para tudo e uma camada para cada coisa. As soluções exageradas dele são o ponto de partida das missões.",
@@ -489,8 +489,8 @@
    "arte": "p-mentor",
    "cor": "#7cc6c9",
    "papel": {
-    "pt": "Mentor de campo · engenheiro veterano",
-    "en": "Field mentor · veteran engineer"
+    "pt": "Mentor de campo · cegonha, engenheiro veterano",
+    "en": "Field mentor · stork, veteran engineer"
    },
    "desc": {
     "pt": "Manteve os sistemas antigos de Atrium por vinte anos. Questiona toda escolha: quem vai manter isso? Quanto custa operar?",
