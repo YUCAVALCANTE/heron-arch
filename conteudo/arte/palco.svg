@@ -1,0 +1,5 @@
+<svg viewBox="0 0 1600 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+<g fill="none" stroke="#8fd3d6" stroke-opacity=".25" stroke-width="2"><path d="M0 190 H1600"/><path d="M0 200 H1600" stroke-dasharray="10 8"/></g>
+<rect y="210" width="1600" height="90" fill="#0f3038"/>
+<g stroke="#8fd3d6" stroke-opacity=".3" stroke-width="2"><path d="M200 240 h80 M700 260 h120 M1200 236 h90"/></g>
+</svg>

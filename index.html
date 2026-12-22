@@ -10,6 +10,7 @@
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://yucavalcante.com/heron-arch/">
 <link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/heron-arch/">
+<link rel="alternate" hreflang="en" href="https://yucavalcante.com/heron-arch/?lang=en">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Code Fauna">
 <meta property="og:title" content="Curso de arquitetura de software grátis · Heron.arch">
@@ -133,22 +134,14 @@
 }
 </script>
 </head>
-<body data-titulo-pt="Curso de arquitetura de software grátis · Heron.arch" data-titulo-en="Free software architecture course · Heron.arch">
+<body data-titulo-pt="Curso de arquitetura de software grátis · Heron.arch" data-titulo-en="Free software architecture course · Heron.arch" class="lado-esquerda">
 <a class="skip" href="#principal"><span data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</span></a>
-<div class="fundo" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-
-<rect width="1440" height="900" fill="#0d2a31"/><path d="M0 40H1440M0 80H1440M0 120H1440M0 160H1440M0 200H1440M0 240H1440M0 280H1440M0 320H1440M0 360H1440M0 400H1440M0 440H1440M0 480H1440M0 520H1440M0 560H1440M0 600H1440M0 640H1440M0 680H1440M0 720H1440M0 760H1440M0 800H1440M0 840H1440M0 880H1440M40 0V900M80 0V900M120 0V900M160 0V900M200 0V900M240 0V900M280 0V900M320 0V900M360 0V900M400 0V900M440 0V900M480 0V900M520 0V900M560 0V900M600 0V900M640 0V900M680 0V900M720 0V900M760 0V900M800 0V900M840 0V900M880 0V900M920 0V900M960 0V900M1000 0V900M1040 0V900M1080 0V900M1120 0V900M1160 0V900M1200 0V900M1240 0V900M1280 0V900M1320 0V900M1360 0V900M1400 0V900" stroke="#f3ecdc" stroke-opacity=".035"/><path d="M0 200H1440M0 400H1440M0 600H1440M0 800H1440M200 0V900M400 0V900M600 0V900M800 0V900M1000 0V900M1200 0V900M1400 0V900" stroke="#f3ecdc" stroke-opacity=".06"/>
-<g fill="none" stroke="#7cc6c9" stroke-opacity=".12" stroke-width="2"><rect x="1040" y="80" width="160" height="100"/><rect x="1240" y="80" width="120" height="100"/><rect x="1040" y="220" width="320" height="80"/><path d="M1120 180v40M1300 180v40"/>
-<rect x="80" y="620" width="140" height="90"/><rect x="260" y="620" width="140" height="90"/><path d="M220 665h40"/></g>
-<g fill="#f2a65a" fill-opacity=".14"><rect x="1200" y="320" width="40" height="40"/></g>
-<g stroke="#f3ecdc" stroke-opacity=".08" stroke-width="1"><path d="M60 560h380M60 552v16M440 552v16"/></g>
-</svg></div>
 
 <header class="topo">
   <div class="topo-in">
     <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="voltar-tx" aria-hidden="true"> Code Fauna</span></a>
     <a class="marca" href="#inicio"><img src="img/favicon.svg" alt="" width="32" height="32"><span>Heron<b>.arch</b></span></a>
-    <nav aria-label="Seções" data-aria-pt="Seções" data-aria-en="Sections"><a href="#jornada"><span data-pt="Jornada" data-en="Journey">Jornada</span></a><a href="#ementa"><span data-pt="Ementa" data-en="Syllabus">Ementa</span></a><a href="#missao"><span data-pt="Missão" data-en="Mission">Missão</span></a><a href="#personagens"><span data-pt="Personagens" data-en="Characters">Personagens</span></a><a href="#projeto"><span data-pt="Projeto" data-en="Project">Projeto</span></a></nav>
+    <nav aria-label="Seções" data-aria-pt="Seções" data-aria-en="Sections"><a href="#jornada"><span data-pt="Jornada" data-en="Journey">Jornada</span></a><a href="#missao"><span data-pt="Missão" data-en="Mission">Missão</span></a><a href="#personagens"><span data-pt="Personagens" data-en="Characters">Personagens</span></a><a href="#projeto"><span data-pt="Projeto" data-en="Project">Projeto</span></a></nav>
     <div class="ajustes">
       <button type="button" class="ajuste" data-ajuste="movimento" aria-pressed="false" aria-label="Pausar animações" data-aria-pt="Pausar animações" data-aria-en="Pause animations"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
       <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-set-lang="pt" aria-pressed="true">PT</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
@@ -157,69 +150,64 @@
 </header>
 
 <main id="principal">
-  <section class="hero" id="inicio" aria-labelledby="titulo">
-    <div class="wrap hero-in">
+  <section class="cena" id="inicio" aria-labelledby="titulo">
+    <div class="cena-arte"><svg viewBox="0 0 1440 860" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="hrc-t"><title id="hrc-t">A cidade de Atrium desenhada como planta de arquitetura ao entardecer, e a garça Heron no espelho d'água, com o lápis na mão</title>
+<defs><linearGradient id="hrc-ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2a31"/><stop offset=".7" stop-color="#1d4a52"/><stop offset="1" stop-color="#f2a65a" stop-opacity=".5"/></linearGradient></defs>
+<rect width="1440" height="860" fill="url(#hrc-ceu)"/>
+<g stroke="#8fd3d6" stroke-opacity=".06"><path d="M0 0 V860"/><path d="M32 0 V860"/><path d="M64 0 V860"/><path d="M96 0 V860"/><path d="M128 0 V860"/><path d="M160 0 V860"/><path d="M192 0 V860"/><path d="M224 0 V860"/><path d="M256 0 V860"/><path d="M288 0 V860"/><path d="M320 0 V860"/><path d="M352 0 V860"/><path d="M384 0 V860"/><path d="M416 0 V860"/><path d="M448 0 V860"/><path d="M480 0 V860"/><path d="M512 0 V860"/><path d="M544 0 V860"/><path d="M576 0 V860"/><path d="M608 0 V860"/><path d="M640 0 V860"/><path d="M672 0 V860"/><path d="M704 0 V860"/><path d="M736 0 V860"/><path d="M768 0 V860"/><path d="M800 0 V860"/><path d="M832 0 V860"/><path d="M864 0 V860"/><path d="M896 0 V860"/><path d="M928 0 V860"/><path d="M960 0 V860"/><path d="M992 0 V860"/><path d="M1024 0 V860"/><path d="M1056 0 V860"/><path d="M1088 0 V860"/><path d="M1120 0 V860"/><path d="M1152 0 V860"/><path d="M1184 0 V860"/><path d="M1216 0 V860"/><path d="M1248 0 V860"/><path d="M1280 0 V860"/><path d="M1312 0 V860"/><path d="M1344 0 V860"/><path d="M1376 0 V860"/><path d="M1408 0 V860"/><path d="M0 0 H1440"/><path d="M0 32 H1440"/><path d="M0 64 H1440"/><path d="M0 96 H1440"/><path d="M0 128 H1440"/><path d="M0 160 H1440"/><path d="M0 192 H1440"/><path d="M0 224 H1440"/><path d="M0 256 H1440"/><path d="M0 288 H1440"/><path d="M0 320 H1440"/><path d="M0 352 H1440"/><path d="M0 384 H1440"/><path d="M0 416 H1440"/><path d="M0 448 H1440"/><path d="M0 480 H1440"/><path d="M0 512 H1440"/><path d="M0 544 H1440"/><path d="M0 576 H1440"/><path d="M0 608 H1440"/><path d="M0 640 H1440"/><path d="M0 672 H1440"/><path d="M0 704 H1440"/><path d="M0 736 H1440"/><path d="M0 768 H1440"/><path d="M0 800 H1440"/><path d="M0 832 H1440"/></g>
+<circle cx="1200" cy="250" r="90" fill="#f2a65a" opacity=".25"/>
+<g fill="#0d2a31" fill-opacity=".55" stroke="#8fd3d6" stroke-opacity=".55" stroke-width="2"><rect x="560" y="222" width="120" height="398"/><rect x="700" y="246" width="80" height="374"/><rect x="790" y="260" width="80" height="360"/><rect x="880" y="417" width="100" height="203"/><rect x="990" y="235" width="120" height="385"/><rect x="1120" y="363" width="120" height="257"/><rect x="1260" y="223" width="100" height="397"/><rect x="1380" y="305" width="80" height="315"/></g>
+<g fill="#f5b778"><rect class="hr-jan" style="animation-delay:-4.8s" x="614" y="238" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-2.7s" x="592" y="268" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-3.2s" x="614" y="268" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-0.2s" x="570" y="358" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-3.5s" x="570" y="388" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-1.4s" x="592" y="388" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-0.0s" x="614" y="388" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-3.9s" x="636" y="388" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-1.5s" x="636" y="418" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-3.4s" x="614" y="448" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-0.6s" x="636" y="448" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-0.4s" x="570" y="478" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-4.1s" x="592" y="478" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-5.6s" x="614" y="478" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-2.3s" x="636" y="478" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-4.0s" x="636" y="508" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-1.9s" x="570" y="538" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-2.5s" x="592" y="538" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-4.2s" x="636" y="538" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-2.8s" x="570" y="568" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-3.1s" x="636" y="568" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-2.5s" x="732" y="262" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-1.6s" x="754" y="262" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-5.3s" x="754" y="292" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-2.4s" x="710" y="322" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-5.9s" x="710" y="352" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-1.5s" x="732" y="352" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-1.8s" x="710" y="382" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-0.5s" x="732" y="382" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-3.6s" x="710" y="412" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-0.9s" x="732" y="472" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-1.1s" x="732" y="502" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-5.7s" x="732" y="532" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-0.2s" x="754" y="562" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-4.9s" x="800" y="276" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-1.1s" x="844" y="276" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-1.4s" x="822" y="306" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-5.5s" x="844" y="336" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-0.1s" x="800" y="366" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-2.7s" x="822" y="366" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-1.1s" x="844" y="366" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-2.2s" x="844" y="396" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-0.2s" x="844" y="456" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-5.5s" x="800" y="486" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-3.8s" x="800" y="516" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-6.0s" x="800" y="546" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-3.3s" x="822" y="546" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-3.8s" x="934" y="523" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-0.5s" x="1000" y="281" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-5.7s" x="1022" y="281" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-4.7s" x="1044" y="281" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-3.7s" x="1066" y="311" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-5.6s" x="1044" y="341" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-2.4s" x="1000" y="371" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-3.8s" x="1022" y="371" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-1.3s" x="1000" y="401" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-5.5s" x="1022" y="401" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-0.8s" x="1044" y="401" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-0.4s" x="1022" y="431" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-2.8s" x="1000" y="461" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-5.0s" x="1022" y="521" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-3.6s" x="1044" y="521" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-2.1s" x="1000" y="551" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-5.0s" x="1130" y="379" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-0.8s" x="1152" y="379" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-3.8s" x="1174" y="379" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-2.9s" x="1152" y="439" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-0.1s" x="1174" y="439" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-1.6s" x="1152" y="469" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-4.2s" x="1174" y="469" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-5.6s" x="1152" y="529" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-2.7s" x="1196" y="529" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-5.9s" x="1270" y="239" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-5.2s" x="1292" y="239" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-1.5s" x="1292" y="269" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-1.9s" x="1270" y="299" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-4.3s" x="1270" y="329" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-3.0s" x="1292" y="329" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-2.1s" x="1314" y="329" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-5.5s" x="1292" y="359" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-5.2s" x="1314" y="359" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-3.2s" x="1292" y="389" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-3.1s" x="1270" y="569" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-4.0s" x="1314" y="569" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-3.2s" x="1412" y="351" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-5.8s" x="1412" y="381" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-3.2s" x="1434" y="441" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-2.8s" x="1390" y="501" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-2.6s" x="1412" y="501" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-1.1s" x="1434" y="531" width="10" height="14"/><rect class="hr-jan" style="animation-delay:-4.7s" x="1434" y="561" width="10" height="14"/></g>
+<g class="hr-cota" fill="none" stroke="#f2a65a" stroke-width="2"><path d="M560 660 H1440" stroke-dasharray="6 6"/><path d="M560 650 v20 M1440 650 v20"/></g>
+<rect y="640" width="1440" height="220" fill="#0f3038"/>
+<g class="hr-agua" fill="none" stroke="#8fd3d6" stroke-opacity=".35" stroke-width="2"><path d="M600 700 h120 M820 730 h160 M1080 690 h100 M680 780 h200 M1200 760 h140"/></g>
+<g fill="#4fa3a8" opacity=".5"><path d="M1340 860 C1330 760 1360 700 1346 640 C1376 700 1366 780 1374 860z"/><path d="M1290 860 C1284 790 1306 750 1296 710 C1318 750 1312 800 1316 860z"/></g>
+<g transform="translate(1000 440) scale(1.25) translate(-220 -214)"><defs><clipPath id="pc"><circle cx="220" cy="214" r="176" /></clipPath>
+</defs>
+<g class="heron" transform="translate(226 150)">
+ <path d="M-30 92 L-30 218" stroke="#0d2a31" stroke-width="8" stroke-linecap="round" />
+ <path d="M-30 92 L-30 218" stroke="#f2a65a" stroke-width="4" stroke-linecap="round" />
+ <path class="perna2" d="M-16 92 L2 136 L-16 150" fill="none" stroke="#f2a65a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+ <path d="M-44 218 h28" stroke="#f2a65a" stroke-width="4" stroke-linecap="round" />
+ <path d="M-46 40 C-60 70 -34 104 4 100 C44 96 60 70 58 46 C56 20 30 6 2 8 C-24 10 -40 24 -46 40z" fill="#f3ecdc" stroke="#0d2a31" stroke-width="5" />
+ <path class="asa" d="M-40 44 C-30 30 10 26 40 40 C54 48 60 70 50 84 C30 70 -10 66 -40 44z" fill="#d9d0bd" stroke="#0d2a31" stroke-width="4" stroke-linejoin="round" />
+ <path d="M-46 40 L-78 60 L-50 52z" fill="#7cc6c9" stroke="#0d2a31" stroke-width="3" stroke-linejoin="round" />
+ <g class="pescoco">
+  <path d="M30 20 C40 -10 10 -30 18 -62" fill="none" stroke="#0d2a31" stroke-width="22" stroke-linecap="round" />
+  <path d="M30 20 C40 -10 10 -30 18 -62" fill="none" stroke="#f3ecdc" stroke-width="13" stroke-linecap="round" />
+  <g class="cabeca">
+   <ellipse cx="22" cy="-74" rx="22" ry="17" fill="#f3ecdc" stroke="#0d2a31" stroke-width="5" />
+   <path d="M6 -84 C-10 -92 -24 -88 -34 -96" fill="none" stroke="#0d2a31" stroke-width="4" stroke-linecap="round" />
+   <path d="M40 -78 L96 -70 L40 -66z" fill="#f2a65a" stroke="#0d2a31" stroke-width="4" stroke-linejoin="round" />
+   <g class="olho"><circle cx="28" cy="-78" r="6" fill="#0d2a31" /><circle cx="30" cy="-80" r="2" fill="#f3ecdc" /></g>
+   <path d="M8 -70 h-6" stroke="#7cc6c9" stroke-width="3" stroke-linecap="round" />
+  </g>
+ </g>
+</g>
+<g class="lapis" transform="translate(342 96) rotate(35)"><rect x="-5" y="-30" width="10" height="52" rx="2" fill="#f2a65a" stroke="#0d2a31" stroke-width="3" /><path d="M-5 22 L0 34 L5 22z" fill="#f3ecdc" stroke="#0d2a31" stroke-width="2.5" /></g>
+</g>
+</svg></div>
+    <div class="wrap cena-in">
       <div class="hero-txt">
         <p class="kicker"><a href="/code-fauna/">Code Fauna</a> / <span data-pt="Arquitetura de software" data-en="Software architecture">Arquitetura de software</span></p>
-        <h1 id="titulo">Heron<span>.arch</span></h1>
+        <h1 id="titulo" style="--letras:10">Heron<span>.arch</span></h1>
         <p class="slogan" lang="en">Design systems that last.</p>
         <p class="lead" data-pt="A cidade de Atrium cresceu rápido e os sistemas começaram a falhar. Com a garça Heron, você lê a planta, separa as partes que não deviam estar grudadas e reconstrói os serviços pesando cada escolha e o custo dela." data-en="The city of Atrium grew fast and its systems started to fail. With Heron the heron, you read the blueprint, pull apart the pieces that shouldn&#x27;t be stuck together and rebuild the services weighing every choice and its cost.">A cidade de Atrium cresceu rápido e os sistemas começaram a falhar. Com a garça Heron, você lê a planta, separa as partes que não deviam estar grudadas e reconstrói os serviços pesando cada escolha e o custo dela.</p>
         <div class="hero-acoes">
-          <a class="btn primario" href="#ementa"><span data-pt="Ver a ementa" data-en="See the syllabus">Ver a ementa</span></a>
+          <a class="btn primario" href="#jornada"><span data-pt="Ver a ementa" data-en="See the syllabus">Ver a ementa</span></a>
           <span class="status"><i aria-hidden="true"></i><span data-pt="Em desenho · jogo ainda não disponível" data-en="In design · game not available yet">Em desenho · jogo ainda não disponível</span></span>
         </div>
         <ul class="stats"><li><b>12</b><span data-pt="mundos" data-en="worlds">mundos</span></li><li><b>4</b><span data-pt="atos" data-en="acts">atos</span></li><li><b>PT/EN</b><span data-pt="bilíngue" data-en="bilingual">bilíngue</span></li><li><b>0</b><span data-pt="custo" data-en="cost">custo</span></li></ul>
       </div>
-      <div class="hero-arte">
-        <div class="mascote"><svg viewBox="0 0 440 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hr-t"><title id="hr-t">Heron, a garça arquiteta, encaixa módulos numa planta de Atrium</title>
-<defs><clipPath id="pc"><circle cx="220" cy="214" r="176"/></clipPath>
-</defs>
-<circle cx="220" cy="214" r="190" fill="none" stroke="#7cc6c9" stroke-opacity=".3" stroke-width="2" stroke-dasharray="4 10" class="orbita"/>
-<circle cx="220" cy="214" r="176" fill="#15414b" stroke="#f3ecdc" stroke-opacity=".5" stroke-width="3"/>
-<g clip-path="url(#pc)">
- <path d="M40 40H400M40 60H400M40 80H400M40 100H400M40 120H400M40 140H400M40 160H400M40 180H400M40 200H400M40 220H400M40 240H400M40 260H400M40 280H400M40 300H400M40 320H400M40 340H400M40 360H400M40 380H400M40 30V400M60 30V400M80 30V400M100 30V400M120 30V400M140 30V400M160 30V400M180 30V400M200 30V400M220 30V400M240 30V400M260 30V400M280 30V400M300 30V400M320 30V400M340 30V400M360 30V400M380 30V400" stroke="#f3ecdc" stroke-opacity=".09"/>
- <g fill="none" stroke="#7cc6c9" stroke-width="2.5" stroke-opacity=".8">
-  <rect x="70" y="250" width="70" height="50" rx="4"/><rect x="70" y="310" width="70" height="40" rx="4"/>
-  <rect x="300" y="250" width="70" height="50" rx="4"/><rect x="300" y="310" width="70" height="40" rx="4"/>
-  <path d="M140 275h160M110 226v24M105 300v10M335 300v10" stroke-dasharray="4 5" class="trilha"/>
- </g>
- <g font-family="Space Mono, monospace" font-size="10" fill="#7cc6c9" text-anchor="middle"><text x="105" y="279">reservas</text><text x="335" y="279">pagam.</text><text x="105" y="334">dados</text><text x="335" y="334">fila</text></g>
- <rect class="peca" x="72" y="180" width="76" height="46" rx="4" fill="#f2a65a" stroke="#0d2a31" stroke-width="3"/>
- <text class="peca" x="110" y="208" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="#0d2a31">porta</text>
- <path d="M60 370H380" stroke="#f3ecdc" stroke-opacity=".35" stroke-width="2"/>
- <g fill="#f3ecdc" fill-opacity=".5" font-family="Space Mono, monospace" font-size="9"><text x="64" y="388">ATRIUM · PLANTA 02</text></g>
-</g>
-<g class="heron" transform="translate(226 150)">
- <path d="M-30 92 L-30 218" stroke="#0d2a31" stroke-width="8" stroke-linecap="round"/>
- <path d="M-30 92 L-30 218" stroke="#f2a65a" stroke-width="4" stroke-linecap="round"/>
- <path class="perna2" d="M-16 92 L2 136 L-16 150" fill="none" stroke="#f2a65a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M-44 218 h28" stroke="#f2a65a" stroke-width="4" stroke-linecap="round"/>
- <path d="M-46 40 C-60 70 -34 104 4 100 C44 96 60 70 58 46 C56 20 30 6 2 8 C-24 10 -40 24 -46 40z" fill="#f3ecdc" stroke="#0d2a31" stroke-width="5"/>
- <path class="asa" d="M-40 44 C-30 30 10 26 40 40 C54 48 60 70 50 84 C30 70 -10 66 -40 44z" fill="#d9d0bd" stroke="#0d2a31" stroke-width="4" stroke-linejoin="round"/>
- <path d="M-46 40 L-78 60 L-50 52z" fill="#7cc6c9" stroke="#0d2a31" stroke-width="3" stroke-linejoin="round"/>
- <g class="pescoco">
-  <path d="M30 20 C40 -10 10 -30 18 -62" fill="none" stroke="#0d2a31" stroke-width="22" stroke-linecap="round"/>
-  <path d="M30 20 C40 -10 10 -30 18 -62" fill="none" stroke="#f3ecdc" stroke-width="13" stroke-linecap="round"/>
-  <g class="cabeca">
-   <ellipse cx="22" cy="-74" rx="22" ry="17" fill="#f3ecdc" stroke="#0d2a31" stroke-width="5"/>
-   <path d="M6 -84 C-10 -92 -24 -88 -34 -96" fill="none" stroke="#0d2a31" stroke-width="4" stroke-linecap="round"/>
-   <path d="M40 -78 L96 -70 L40 -66z" fill="#f2a65a" stroke="#0d2a31" stroke-width="4" stroke-linejoin="round"/>
-   <g class="olho"><circle cx="28" cy="-78" r="6" fill="#0d2a31"/><circle cx="30" cy="-80" r="2" fill="#f3ecdc"/></g>
-   <path d="M8 -70 h-6" stroke="#7cc6c9" stroke-width="3" stroke-linecap="round"/>
-  </g>
- </g>
-</g>
-<g class="lapis" transform="translate(342 96) rotate(35)"><rect x="-5" y="-30" width="10" height="52" rx="2" fill="#f2a65a" stroke="#0d2a31" stroke-width="3"/><path d="M-5 22 L0 34 L5 22z" fill="#f3ecdc" stroke="#0d2a31" stroke-width="2.5"/></g>
-</svg></div>
-        <figure class="widget" aria-label="Planta de Atrium · simulada" data-aria-pt="Planta de Atrium · simulada" data-aria-en="Atrium blueprint · simulated">
+      <figure class="widget" aria-label="Planta de Atrium · simulada" data-aria-pt="Planta de Atrium · simulada" data-aria-en="Atrium blueprint · simulated">
           <figcaption><span data-pt="Planta de Atrium · simulada" data-en="Atrium blueprint · simulated">Planta de Atrium · simulada</span><span class="w-luzes" aria-hidden="true"><i></i><i></i><i></i></span></figcaption>
           <ol class="w-linhas"><li class="w-alerta"><time>v1</time><b>CICLO</b><span data-pt="reservas → pagamentos → reservas" data-en="bookings → payments → bookings">reservas → pagamentos → reservas</span></li><li class="w-info"><time>v1</time><b>MEDIDA</b><span data-pt="acoplamento alto em 3 módulos" data-en="high coupling in 3 modules">acoplamento alto em 3 módulos</span></li><li class="w-ok"><time>v2</time><b>OK</b><span data-pt="porta de pagamento extraída" data-en="payment port extracted">porta de pagamento extraída</span></li><li class="w-alerta"><time>v2</time><b>FALHA</b><span data-pt="pagamentos fora do ar por 30 s" data-en="payments down for 30 s">pagamentos fora do ar por 30 s</span></li><li class="w-ok"><time>v2</time><b>OK</b><span data-pt="reservas seguem, fila guarda os pedidos" data-en="bookings carry on, queue keeps the requests">reservas seguem, fila guarda os pedidos</span></li><li class="w-info"><time>v2</time><b>ADR</b><span data-pt="0007 · monólito modular, por enquanto" data-en="0007 · modular monolith, for now">0007 · monólito modular, por enquanto</span></li></ol>
         </figure>
-      </div>
     </div>
   </section>
 
-  <section id="sobre" class="bloco faixa">
+  <section id="sobre" class="faixa f1">
+    <svg class="divisor " viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 80 V52 H90 V30 H150 V46 H230 V18 H290 V40 H380 V26 H430 V50 H520 V22 H600 V44 H680 V12 H730 V36 H820 V28 H900 V48 H980 V20 H1060 V40 H1130 V30 H1210 V50 H1290 V16 H1350 V38 H1440 V80Z"/></svg>
     <div class="wrap sobre">
       <div class="revela"><p class="rotulo" data-pt="Sobre o curso" data-en="About the course">Sobre o curso</p><p class="sobre-txt" data-pt="Ant.api ensina a construir um serviço; Gecko.test, a provar que ele funciona. Heron.arch dá um passo atrás e olha a cidade inteira: como as partes se encaixam, onde cortar, e quanto cada decisão vai custar daqui a um ano." data-en="Ant.api teaches you to build a service; Gecko.test, to prove it works. Heron.arch steps back and looks at the whole city: how the parts fit, where to cut, and what each decision will cost a year from now.">Ant.api ensina a construir um serviço; Gecko.test, a provar que ele funciona. Heron.arch dá um passo atrás e olha a cidade inteira: como as partes se encaixam, onde cortar, e quanto cada decisão vai custar daqui a um ano.</p></div>
       <dl class="revela">
@@ -230,206 +218,216 @@
     </div>
   </section>
 
-  <section id="jornada" class="bloco">
+  <section id="jornada" class="faixa f0">
+    <svg class="divisor " viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 80 V52 H90 V30 H150 V46 H230 V18 H290 V40 H380 V26 H430 V50 H520 V22 H600 V44 H680 V12 H730 V36 H820 V28 H900 V48 H980 V20 H1060 V40 H1130 V30 H1210 V50 H1290 V16 H1350 V38 H1440 V80Z"/></svg>
     <div class="wrap">
-      <h2><small><span data-pt="A jornada" data-en="The journey">A jornada</span></small><span data-pt="Quatro atos, da primeira planta à cidade que evolui" data-en="Four acts, from the first blueprint to a city that evolves">Quatro atos, da primeira planta à cidade que evolui</span></h2>
+      <h2><small><span data-pt="A jornada · ementa" data-en="The journey · syllabus">A jornada · ementa</span></small><span data-pt="Quatro atos, da primeira planta à cidade que evolui" data-en="Four acts, from the first blueprint to a city that evolves">Quatro atos, da primeira planta à cidade que evolui</span></h2>
       <p class="intro" data-pt="A ordem é sugerida e um diagnóstico pode indicar por onde começar. Cada ato termina com um desafio em que você explica o seu raciocínio." data-en="The order is a suggestion and a diagnostic can point you to a starting place. Each act ends with a challenge where you explain your reasoning.">A ordem é sugerida e um diagnóstico pode indicar por onde começar. Cada ato termina com um desafio em que você explica o seu raciocínio.</p>
-      <ol class="atos"><li class="revela"><span class="num">01</span><h3 data-pt="Descobrir" data-en="Discover">Descobrir</h3><p data-pt="Ler o que o sistema precisa garantir, achar onde ele está grudado e dividir responsabilidades." data-en="Read what the system has to guarantee, find where it is tangled and split responsibilities.">Ler o que o sistema precisa garantir, achar onde ele está grudado e dividir responsabilidades.</p><span class="a-mundos">Brief, Boundaries, Principles</span></li><li class="revela"><span class="num">02</span><h3 data-pt="Fundamentar" data-en="Lay foundations">Fundamentar</h3><p data-pt="Escolher padrões com consciência do custo, organizar camadas e desenhar o domínio." data-en="Choose patterns aware of their cost, organise layers and model the domain.">Escolher padrões com consciência do custo, organizar camadas e desenhar o domínio.</p><span class="a-mundos">Patterns, Layers, Domain</span></li><li class="revela"><span class="num">03</span><h3 data-pt="Investigar" data-en="Investigate">Investigar</h3><p data-pt="Decidir entre monólito e serviços, guardar dados com contrato e preparar a cidade para crescer." data-en="Decide between monolith and services, store data behind contracts and get the city ready to grow.">Decidir entre monólito e serviços, guardar dados com contrato e preparar a cidade para crescer.</p><span class="a-mundos">Data, Services, Scale</span></li><li class="revela"><span class="num">04</span><h3 data-pt="Entregar" data-en="Deliver">Entregar</h3><p data-pt="Registrar decisões, sobreviver a falhas e revisar uma arquitetura que precisa mudar." data-en="Record decisions, survive failures and review an architecture that has to change.">Registrar decisões, sobreviver a falhas e revisar uma arquitetura que precisa mudar.</p><span class="a-mundos">Decisions, Resilience, Review</span></li></ol>
+      <p class="intro dica" data-pt="São 12 mundos em 4 atos. Toque num mundo do mapa para ver a missão e o que você sai sabendo." data-en="12 worlds in 4 acts. Tap a world on the map to see its mission and what you leave able to do.">São 12 mundos em 4 atos. Toque num mundo do mapa para ver a missão e o que você sai sabendo.</p>
+
+      <div class="mapa" data-mapa>
+        <div class="mapa-palco" style="--ar:960/640">
+          <div class="mapa-arte" aria-hidden="true"><svg viewBox="0 0 960 640" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+<rect width="960" height="640" fill="#123a44"/>
+<g stroke="#8fd3d6" stroke-opacity=".08"><path d="M0 0 V640"/><path d="M24 0 V640"/><path d="M48 0 V640"/><path d="M72 0 V640"/><path d="M96 0 V640"/><path d="M120 0 V640"/><path d="M144 0 V640"/><path d="M168 0 V640"/><path d="M192 0 V640"/><path d="M216 0 V640"/><path d="M240 0 V640"/><path d="M264 0 V640"/><path d="M288 0 V640"/><path d="M312 0 V640"/><path d="M336 0 V640"/><path d="M360 0 V640"/><path d="M384 0 V640"/><path d="M408 0 V640"/><path d="M432 0 V640"/><path d="M456 0 V640"/><path d="M480 0 V640"/><path d="M504 0 V640"/><path d="M528 0 V640"/><path d="M552 0 V640"/><path d="M576 0 V640"/><path d="M600 0 V640"/><path d="M624 0 V640"/><path d="M648 0 V640"/><path d="M672 0 V640"/><path d="M696 0 V640"/><path d="M720 0 V640"/><path d="M744 0 V640"/><path d="M768 0 V640"/><path d="M792 0 V640"/><path d="M816 0 V640"/><path d="M840 0 V640"/><path d="M864 0 V640"/><path d="M888 0 V640"/><path d="M912 0 V640"/><path d="M936 0 V640"/><path d="M0 0 H960"/><path d="M0 24 H960"/><path d="M0 48 H960"/><path d="M0 72 H960"/><path d="M0 96 H960"/><path d="M0 120 H960"/><path d="M0 144 H960"/><path d="M0 168 H960"/><path d="M0 192 H960"/><path d="M0 216 H960"/><path d="M0 240 H960"/><path d="M0 264 H960"/><path d="M0 288 H960"/><path d="M0 312 H960"/><path d="M0 336 H960"/><path d="M0 360 H960"/><path d="M0 384 H960"/><path d="M0 408 H960"/><path d="M0 432 H960"/><path d="M0 456 H960"/><path d="M0 480 H960"/><path d="M0 504 H960"/><path d="M0 528 H960"/><path d="M0 552 H960"/><path d="M0 576 H960"/><path d="M0 600 H960"/><path d="M0 624 H960"/></g>
+<g fill="none" stroke="#8fd3d6" stroke-opacity=".28" stroke-width="2" stroke-dasharray="8 6"><rect x="60.0" y="125.0" width="180" height="140" rx="4"/><rect x="60.0" y="295.0" width="180" height="140" rx="4"/><rect x="60.0" y="465.0" width="180" height="140" rx="4"/><rect x="280.0" y="465.0" width="180" height="140" rx="4"/><rect x="280.0" y="295.0" width="180" height="140" rx="4"/><rect x="280.0" y="125.0" width="180" height="140" rx="4"/><rect x="500.0" y="125.0" width="180" height="140" rx="4"/><rect x="500.0" y="295.0" width="180" height="140" rx="4"/><rect x="500.0" y="465.0" width="180" height="140" rx="4"/><rect x="720.0" y="465.0" width="180" height="140" rx="4"/><rect x="720.0" y="295.0" width="180" height="140" rx="4"/><rect x="720.0" y="125.0" width="180" height="140" rx="4"/></g>
+<g fill="none" stroke="#8fd3d6" stroke-opacity=".18" stroke-width="1.5"><rect x="90.0" y="151.0" width="40" height="30"/><rect x="90.0" y="321.0" width="34" height="50"/><rect x="90.0" y="491.0" width="50" height="24"/><rect x="310.0" y="491.0" width="40" height="30"/><rect x="310.0" y="321.0" width="34" height="50"/><rect x="310.0" y="151.0" width="50" height="24"/><rect x="530.0" y="151.0" width="40" height="30"/><rect x="530.0" y="321.0" width="34" height="50"/><rect x="530.0" y="491.0" width="50" height="24"/><rect x="750.0" y="491.0" width="40" height="30"/><rect x="750.0" y="321.0" width="34" height="50"/><rect x="750.0" y="151.0" width="50" height="24"/></g>
+<g fill="none" stroke="#f2a65a" stroke-opacity=".22" stroke-width="2"><circle cx="900" cy="580" r="30"/><path d="M900 540 V620 M860 580 H940"/></g>
+<text x="900" y="544" text-anchor="middle" font-family="Space Mono, monospace" font-size="14" fill="#f2a65a" fill-opacity=".5">N</text>
+</svg></div>
+          <svg class="trilha" viewBox="0 0 960 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path class="t-base" d="M150 195 L150 195 L150 365 L150 365 L150 365 L150 535 L150 535 L260 535 L260 535 L370 535 L370 535 L370 365 L370 365 L370 365 L370 195 L370 195 L480 195 L480 195 L590 195 L590 195 L590 365 L590 365 L590 365 L590 535 L590 535 L700 535 L700 535 L810 535 L810 535 L810 365 L810 365 L810 365 L810 195 L810 195"/><path class="t-luz" d="M150 195 L150 195 L150 365 L150 365 L150 365 L150 535 L150 535 L260 535 L260 535 L370 535 L370 535 L370 365 L370 365 L370 365 L370 195 L370 195 L480 195 L480 195 L590 195 L590 195 L590 365 L590 365 L590 365 L590 535 L590 535 L700 535 L700 535 L810 535 L810 535 L810 365 L810 365 L810 365 L810 195 L810 195" pathLength="1"/><circle class="pulso" r="5" style="offset-path:path('M150 195 L150 195 L150 365 L150 365 L150 365 L150 535 L150 535 L260 535 L260 535 L370 535 L370 535 L370 365 L370 365 L370 365 L370 195 L370 195 L480 195 L480 195 L590 195 L590 195 L590 365 L590 365 L590 365 L590 535 L590 535 L700 535 L700 535 L810 535 L810 535 L810 365 L810 365 L810 365 L810 195 L810 195');animation-delay:0.0s"/><circle class="pulso" r="5" style="offset-path:path('M150 195 L150 195 L150 365 L150 365 L150 365 L150 535 L150 535 L260 535 L260 535 L370 535 L370 535 L370 365 L370 365 L370 365 L370 195 L370 195 L480 195 L480 195 L590 195 L590 195 L590 365 L590 365 L590 365 L590 535 L590 535 L700 535 L700 535 L810 535 L810 535 L810 365 L810 365 L810 365 L810 195 L810 195');animation-delay:-2.2s"/><circle class="pulso" r="5" style="offset-path:path('M150 195 L150 195 L150 365 L150 365 L150 365 L150 535 L150 535 L260 535 L260 535 L370 535 L370 535 L370 365 L370 365 L370 365 L370 195 L370 195 L480 195 L480 195 L590 195 L590 195 L590 365 L590 365 L590 365 L590 535 L590 535 L700 535 L700 535 L810 535 L810 535 L810 365 L810 365 L810 365 L810 195 L810 195');animation-delay:-4.4s"/></svg>
+          <ul class="atos-rot" aria-hidden="true"><li class="ato-rot" style="left:15.62%;top:6.88%"><b><span data-pt="Distrito 1" data-en="District 1">Distrito 1</span></b><span class="ato-nome" data-pt="Descobrir" data-en="Discover">Descobrir</span></li><li class="ato-rot" style="left:38.54%;top:6.88%"><b><span data-pt="Distrito 2" data-en="District 2">Distrito 2</span></b><span class="ato-nome" data-pt="Fundamentar" data-en="Lay foundations">Fundamentar</span></li><li class="ato-rot" style="left:61.46%;top:6.88%"><b><span data-pt="Distrito 3" data-en="District 3">Distrito 3</span></b><span class="ato-nome" data-pt="Investigar" data-en="Investigate">Investigar</span></li><li class="ato-rot" style="left:84.38%;top:6.88%"><b><span data-pt="Distrito 4" data-en="District 4">Distrito 4</span></b><span class="ato-nome" data-pt="Entregar" data-en="Deliver">Entregar</span></li></ul>
+          <ol class="nos" aria-label="Mundos" data-aria-pt="Mundos" data-aria-en="Worlds">
+          <li class="no-li" data-ato="1" style="--x:15.62%;--y:30.47%;--i:0">
+            <p class="no-ato"><span data-pt="Distrito 1 · Descobrir" data-en="District 1 · Discover">Distrito 1 · Descobrir</span></p>
+            <button type="button" class="no" data-mundo="1" aria-controls="placa" aria-pressed="true">
+              <span class="no-n" aria-hidden="true">01</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M12 6h17l9 9v27H12z'/><path d='M29 6v9h9M18 24h14M18 30h14M18 36h9'/></svg>
+              <span class="no-nome"><span class="sr"><span data-pt="Mundo 1: " data-en="World 1: ">Mundo 1: </span></span><span lang="en">Brief</span></span>
+            </button>
+          </li>
+          <li class="no-li" data-ato="1" style="--x:15.62%;--y:57.03%;--i:1">
+            
+            <button type="button" class="no" data-mundo="2" aria-controls="placa" aria-pressed="false">
+              <span class="no-n" aria-hidden="true">02</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx='12' cy='14' r='5'/><circle cx='36' cy='12' r='5'/><circle cx='24' cy='36' r='5'/><path d='M16 16l6 16M32 15l-6 17M17 14h14'/></svg>
+              <span class="no-nome"><span class="sr"><span data-pt="Mundo 2: " data-en="World 2: ">Mundo 2: </span></span><span lang="en">Boundaries</span></span>
+            </button>
+          </li>
+          <li class="no-li" data-ato="1" style="--x:15.62%;--y:83.59%;--i:2">
+            
+            <button type="button" class="no" data-mundo="3" aria-controls="placa" aria-pressed="false">
+              <span class="no-n" aria-hidden="true">03</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M24 6 39 12v10c0 10-7 17-15 20C16 39 9 32 9 22V12z'/><path d='m17 23 5 5 9-10'/></svg>
+              <span class="no-nome"><span class="sr"><span data-pt="Mundo 3: " data-en="World 3: ">Mundo 3: </span></span><span lang="en">Principles</span></span>
+            </button>
+          </li>
+          <li class="no-li" data-ato="2" style="--x:38.54%;--y:83.59%;--i:3">
+            <p class="no-ato"><span data-pt="Distrito 2 · Fundamentar" data-en="District 2 · Lay foundations">Distrito 2 · Fundamentar</span></p>
+            <button type="button" class="no" data-mundo="4" aria-controls="placa" aria-pressed="false">
+              <span class="no-n" aria-hidden="true">04</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x='6' y='8' width='36' height='32' rx='2'/><path d='M6 20h14v20M20 28h22M30 8v12'/></svg>
+              <span class="no-nome"><span class="sr"><span data-pt="Mundo 4: " data-en="World 4: ">Mundo 4: </span></span><span lang="en">Patterns</span></span>
+            </button>
+          </li>
+          <li class="no-li" data-ato="2" style="--x:38.54%;--y:57.03%;--i:4">
+            
+            <button type="button" class="no" data-mundo="5" aria-controls="placa" aria-pressed="false">
+              <span class="no-n" aria-hidden="true">05</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='m24 6 18 9-18 9-18-9z'/><path d='m6 24 18 9 18-9M6 33l18 9 18-9'/></svg>
+              <span class="no-nome"><span class="sr"><span data-pt="Mundo 5: " data-en="World 5: ">Mundo 5: </span></span><span lang="en">Layers</span></span>
+            </button>
+          </li>
+          <li class="no-li" data-ato="2" style="--x:38.54%;--y:30.47%;--i:5">
+            
+            <button type="button" class="no" data-mundo="6" aria-controls="placa" aria-pressed="false">
+              <span class="no-n" aria-hidden="true">06</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx='24' cy='24' r='17'/><circle cx='24' cy='24' r='10'/><circle cx='24' cy='24' r='3'/></svg>
+              <span class="no-nome"><span class="sr"><span data-pt="Mundo 6: " data-en="World 6: ">Mundo 6: </span></span><span lang="en">Domain</span></span>
+            </button>
+          </li>
+          <li class="no-li" data-ato="3" style="--x:61.46%;--y:30.47%;--i:6">
+            <p class="no-ato"><span data-pt="Distrito 3 · Investigar" data-en="District 3 · Investigate">Distrito 3 · Investigar</span></p>
+            <button type="button" class="no" data-mundo="7" aria-controls="placa" aria-pressed="false">
+              <span class="no-n" aria-hidden="true">07</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx='24' cy='12' rx='14' ry='5'/><path d='M10 12v24c0 3 6 5 14 5s14-2 14-5V12M10 24c0 3 6 5 14 5s14-2 14-5'/></svg>
+              <span class="no-nome"><span class="sr"><span data-pt="Mundo 7: " data-en="World 7: ">Mundo 7: </span></span><span lang="en">Data</span></span>
+            </button>
+          </li>
+          <li class="no-li" data-ato="3" style="--x:61.46%;--y:57.03%;--i:7">
+            
+            <button type="button" class="no" data-mundo="8" aria-controls="placa" aria-pressed="false">
+              <span class="no-n" aria-hidden="true">08</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M24 42V26M24 26 12 12M24 26l12-14'/><path d='M7 14l5-2 1 5M41 14l-5-2-1 5'/></svg>
+              <span class="no-nome"><span class="sr"><span data-pt="Mundo 8: " data-en="World 8: ">Mundo 8: </span></span><span lang="en">Services</span></span>
+            </button>
+          </li>
+          <li class="no-li" data-ato="3" style="--x:61.46%;--y:83.59%;--i:8">
+            
+            <button type="button" class="no" data-mundo="9" aria-controls="placa" aria-pressed="false">
+              <span class="no-n" aria-hidden="true">09</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M27 4 10 27h12l-3 17 19-25H26z'/></svg>
+              <span class="no-nome"><span class="sr"><span data-pt="Mundo 9: " data-en="World 9: ">Mundo 9: </span></span><span lang="en">Scale</span></span>
+            </button>
+          </li>
+          <li class="no-li" data-ato="4" style="--x:84.38%;--y:83.59%;--i:9">
+            <p class="no-ato"><span data-pt="Distrito 4 · Entregar" data-en="District 4 · Deliver">Distrito 4 · Entregar</span></p>
+            <button type="button" class="no" data-mundo="10" aria-controls="placa" aria-pressed="false">
+              <span class="no-n" aria-hidden="true">10</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M17 30a12 12 0 1 1 14 0v5H17z'/><path d='M19 40h10M21 44h6'/></svg>
+              <span class="no-nome"><span class="sr"><span data-pt="Mundo 10: " data-en="World 10: ">Mundo 10: </span></span><span lang="en">Decisions</span></span>
+            </button>
+          </li>
+          <li class="no-li" data-ato="4" style="--x:84.38%;--y:57.03%;--i:10">
+            
+            <button type="button" class="no" data-mundo="11" aria-controls="placa" aria-pressed="false">
+              <span class="no-n" aria-hidden="true">11</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M4 26h9l4-10 6 18 5-14 4 6h12'/></svg>
+              <span class="no-nome"><span class="sr"><span data-pt="Mundo 11: " data-en="World 11: ">Mundo 11: </span></span><span lang="en">Resilience</span></span>
+            </button>
+          </li>
+          <li class="no-li" data-ato="4" style="--x:84.38%;--y:30.47%;--i:11">
+            
+            <button type="button" class="no" data-mundo="12" aria-controls="placa" aria-pressed="false">
+              <span class="no-n" aria-hidden="true">12</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M6 36 17 26l8 6 17-18'/><path d='M34 14h8v8'/><path d='M6 42h36' stroke-dasharray='3 4'/></svg>
+              <span class="no-nome"><span class="sr"><span data-pt="Mundo 12: " data-en="World 12: ">Mundo 12: </span></span><span lang="en">Review</span></span>
+            </button>
+          </li>
+          </ol>
+        </div>
+        <div class="placa" id="placa" aria-live="polite">
+          <div class="placa-guia" aria-hidden="true"><div class="guia"><svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M30 76 C24 56 30 44 40 40" fill="none" stroke="#0d2a31" stroke-width="14" stroke-linecap="round"/><path d="M30 76 C24 56 30 44 40 40" fill="none" stroke="#f3ecdc" stroke-width="8" stroke-linecap="round"/><ellipse cx="40" cy="32" rx="18" ry="14" fill="#f3ecdc" stroke="#0d2a31" stroke-width="3.5"/><path d="M54 30 L78 34 L54 38z" fill="#f2a65a" stroke="#0d2a31" stroke-width="2.5" stroke-linejoin="round"/><circle cx="46" cy="29" r="4" fill="#0d2a31"/><path d="M26 24 C16 18 10 22 4 16" fill="none" stroke="#0d2a31" stroke-width="3" stroke-linecap="round"/></svg></div><p class="balao"><span data-balao>01</span> / 12</p></div>
+          
+          <article class="m-det" id="mundo-01" data-mundo="1" aria-labelledby="mt-1">
+            <p class="m-ato"><span data-pt="Distrito 1 · Descobrir" data-en="District 1 · Discover">Distrito 1 · Descobrir</span></p>
+            <h3 id="mt-1"><span class="m-num"><span data-pt="Mundo 01" data-en="World 01">Mundo 01</span></span> <span lang="en">Brief</span></h3>
+            <p class="m-comp" data-pt="Requisitos e atributos de qualidade" data-en="Requirements and quality attributes">Requisitos e atributos de qualidade</p>
+            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Ler o pedido da prefeitura e listar o que o sistema precisa garantir." data-en="Read the city hall&#x27;s request and list what the system has to guarantee.">Ler o pedido da prefeitura e listar o que o sistema precisa garantir.</span></p>
+            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Transformar um pedido vago em requisitos e atributos de qualidade mensuráveis." data-en="Turn a vague request into measurable requirements and quality attributes.">Transformar um pedido vago em requisitos e atributos de qualidade mensuráveis.</span></p>
+          </article>
+          <article class="m-det" id="mundo-02" data-mundo="2" aria-labelledby="mt-2">
+            <p class="m-ato"><span data-pt="Distrito 1 · Descobrir" data-en="District 1 · Discover">Distrito 1 · Descobrir</span></p>
+            <h3 id="mt-2"><span class="m-num"><span data-pt="Mundo 02" data-en="World 02">Mundo 02</span></span> <span lang="en">Boundaries</span></h3>
+            <p class="m-comp" data-pt="Coesão, acoplamento e modularidade" data-en="Cohesion, coupling and modularity">Coesão, acoplamento e modularidade</p>
+            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Desfazer a dependência circular entre reservas e pagamentos." data-en="Untangle the circular dependency between bookings and payments.">Desfazer a dependência circular entre reservas e pagamentos.</span></p>
+            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Medir acoplamento e coesão e desenhar módulos com fronteiras claras." data-en="Measure coupling and cohesion and draw modules with clear boundaries.">Medir acoplamento e coesão e desenhar módulos com fronteiras claras.</span></p>
+          </article>
+          <article class="m-det" id="mundo-03" data-mundo="3" aria-labelledby="mt-3">
+            <p class="m-ato"><span data-pt="Distrito 1 · Descobrir" data-en="District 1 · Discover">Distrito 1 · Descobrir</span></p>
+            <h3 id="mt-3"><span class="m-num"><span data-pt="Mundo 03" data-en="World 03">Mundo 03</span></span> <span lang="en">Principles</span></h3>
+            <p class="m-comp" data-pt="SOLID e responsabilidades" data-en="SOLID and responsibilities">SOLID e responsabilidades</p>
+            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Dividir uma classe que faz tudo em responsabilidades claras." data-en="Split a do-everything class into clear responsibilities.">Dividir uma classe que faz tudo em responsabilidades claras.</span></p>
+            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Aplicar SOLID sabendo quando um princípio ajuda e quando atrapalha." data-en="Apply SOLID knowing when a principle helps and when it gets in the way.">Aplicar SOLID sabendo quando um princípio ajuda e quando atrapalha.</span></p>
+          </article>
+          <article class="m-det" id="mundo-04" data-mundo="4" aria-labelledby="mt-4">
+            <p class="m-ato"><span data-pt="Distrito 2 · Fundamentar" data-en="District 2 · Lay foundations">Distrito 2 · Fundamentar</span></p>
+            <h3 id="mt-4"><span class="m-num"><span data-pt="Mundo 04" data-en="World 04">Mundo 04</span></span> <span lang="en">Patterns</span></h3>
+            <p class="m-comp" data-pt="Padrões e trade-offs" data-en="Patterns and trade-offs">Padrões e trade-offs</p>
+            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Escolher um padrão para notificações e listar o que ele custa." data-en="Choose a pattern for notifications and list what it costs.">Escolher um padrão para notificações e listar o que ele custa.</span></p>
+            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Reconhecer padrões de projeto e justificar o uso pelo problema, não pela moda." data-en="Recognise design patterns and justify them by the problem, not by fashion.">Reconhecer padrões de projeto e justificar o uso pelo problema, não pela moda.</span></p>
+          </article>
+          <article class="m-det" id="mundo-05" data-mundo="5" aria-labelledby="mt-5">
+            <p class="m-ato"><span data-pt="Distrito 2 · Fundamentar" data-en="District 2 · Lay foundations">Distrito 2 · Fundamentar</span></p>
+            <h3 id="mt-5"><span class="m-num"><span data-pt="Mundo 05" data-en="World 05">Mundo 05</span></span> <span lang="en">Layers</span></h3>
+            <p class="m-comp" data-pt="Arquitetura em camadas e hexagonal" data-en="Layered and hexagonal architecture">Arquitetura em camadas e hexagonal</p>
+            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Isolar o núcleo das reservas do banco e da interface." data-en="Isolate the bookings core from the database and the interface.">Isolar o núcleo das reservas do banco e da interface.</span></p>
+            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Organizar um sistema em camadas ou em portas e adaptadores, e trocar uma peça sem mexer no resto." data-en="Organise a system in layers or ports and adapters, and swap one piece without touching the rest.">Organizar um sistema em camadas ou em portas e adaptadores, e trocar uma peça sem mexer no resto.</span></p>
+          </article>
+          <article class="m-det" id="mundo-06" data-mundo="6" aria-labelledby="mt-6">
+            <p class="m-ato"><span data-pt="Distrito 2 · Fundamentar" data-en="District 2 · Lay foundations">Distrito 2 · Fundamentar</span></p>
+            <h3 id="mt-6"><span class="m-num"><span data-pt="Mundo 06" data-en="World 06">Mundo 06</span></span> <span lang="en">Domain</span></h3>
+            <p class="m-comp" data-pt="DDD e contextos delimitados" data-en="DDD and bounded contexts">DDD e contextos delimitados</p>
+            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Separar o que “reserva” significa para o hotel e para o financeiro." data-en="Separate what “booking” means to the hotel and to finance.">Separar o que “reserva” significa para o hotel e para o financeiro.</span></p>
+            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Modelar o domínio com linguagem comum e dividir contextos delimitados." data-en="Model the domain with a shared language and split bounded contexts.">Modelar o domínio com linguagem comum e dividir contextos delimitados.</span></p>
+          </article>
+          <article class="m-det" id="mundo-07" data-mundo="7" aria-labelledby="mt-7">
+            <p class="m-ato"><span data-pt="Distrito 3 · Investigar" data-en="District 3 · Investigate">Distrito 3 · Investigar</span></p>
+            <h3 id="mt-7"><span class="m-num"><span data-pt="Mundo 07" data-en="World 07">Mundo 07</span></span> <span lang="en">Data</span></h3>
+            <p class="m-comp" data-pt="Persistência e contratos" data-en="Persistence and contracts">Persistência e contratos</p>
+            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Decidir quem é dono de cada dado entre dois módulos." data-en="Decide who owns each piece of data between two modules.">Decidir quem é dono de cada dado entre dois módulos.</span></p>
+            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Escolher como guardar dados e expor contratos que outros módulos podem usar." data-en="Choose how to store data and expose contracts other modules can rely on.">Escolher como guardar dados e expor contratos que outros módulos podem usar.</span></p>
+          </article>
+          <article class="m-det" id="mundo-08" data-mundo="8" aria-labelledby="mt-8">
+            <p class="m-ato"><span data-pt="Distrito 3 · Investigar" data-en="District 3 · Investigate">Distrito 3 · Investigar</span></p>
+            <h3 id="mt-8"><span class="m-num"><span data-pt="Mundo 08" data-en="World 08">Mundo 08</span></span> <span lang="en">Services</span></h3>
+            <p class="m-comp" data-pt="Monólitos e microsserviços" data-en="Monoliths and microservices">Monólitos e microsserviços</p>
+            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Comparar um monólito modular com serviços separados para Atrium." data-en="Compare a modular monolith with separate services for Atrium.">Comparar um monólito modular com serviços separados para Atrium.</span></p>
+            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Pesar monólito e microsserviços pelo contexto, pelo custo e pela equipe." data-en="Weigh monolith and microservices by context, cost and team.">Pesar monólito e microsserviços pelo contexto, pelo custo e pela equipe.</span></p>
+          </article>
+          <article class="m-det" id="mundo-09" data-mundo="9" aria-labelledby="mt-9">
+            <p class="m-ato"><span data-pt="Distrito 3 · Investigar" data-en="District 3 · Investigate">Distrito 3 · Investigar</span></p>
+            <h3 id="mt-9"><span class="m-num"><span data-pt="Mundo 09" data-en="World 09">Mundo 09</span></span> <span lang="en">Scale</span></h3>
+            <p class="m-comp" data-pt="Disponibilidade, filas e cache" data-en="Availability, queues and caching">Disponibilidade, filas e cache</p>
+            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Aguentar o pico de inscrições sem derrubar o sistema." data-en="Handle the sign-up peak without bringing the system down.">Aguentar o pico de inscrições sem derrubar o sistema.</span></p>
+            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Usar filas e cache para disponibilidade e saber o que eles trazem de risco." data-en="Use queues and caching for availability and know the risks they bring.">Usar filas e cache para disponibilidade e saber o que eles trazem de risco.</span></p>
+          </article>
+          <article class="m-det" id="mundo-10" data-mundo="10" aria-labelledby="mt-10">
+            <p class="m-ato"><span data-pt="Distrito 4 · Entregar" data-en="District 4 · Deliver">Distrito 4 · Entregar</span></p>
+            <h3 id="mt-10"><span class="m-num"><span data-pt="Mundo 10" data-en="World 10">Mundo 10</span></span> <span lang="en">Decisions</span></h3>
+            <p class="m-comp" data-pt="ADRs e dívida técnica" data-en="ADRs and technical debt">ADRs e dívida técnica</p>
+            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Registrar uma decisão em um ADR, com as alternativas recusadas." data-en="Record a decision in an ADR, with the rejected alternatives.">Registrar uma decisão em um ADR, com as alternativas recusadas.</span></p>
+            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Escrever ADRs e tratar dívida técnica como escolha consciente, com prazo." data-en="Write ADRs and treat technical debt as a conscious choice, with a deadline.">Escrever ADRs e tratar dívida técnica como escolha consciente, com prazo.</span></p>
+          </article>
+          <article class="m-det" id="mundo-11" data-mundo="11" aria-labelledby="mt-11">
+            <p class="m-ato"><span data-pt="Distrito 4 · Entregar" data-en="District 4 · Deliver">Distrito 4 · Entregar</span></p>
+            <h3 id="mt-11"><span class="m-num"><span data-pt="Mundo 11" data-en="World 11">Mundo 11</span></span> <span lang="en">Resilience</span></h3>
+            <p class="m-comp" data-pt="Falhas, observabilidade e segurança" data-en="Failures, observability and security">Falhas, observabilidade e segurança</p>
+            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Simular a queda de um serviço e manter a cidade funcionando." data-en="Simulate a service outage and keep the city running.">Simular a queda de um serviço e manter a cidade funcionando.</span></p>
+            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Planejar para a falha com timeouts, observabilidade e segurança desde o desenho." data-en="Plan for failure with timeouts, observability and security from the design up.">Planejar para a falha com timeouts, observabilidade e segurança desde o desenho.</span></p>
+          </article>
+          <article class="m-det" id="mundo-12" data-mundo="12" aria-labelledby="mt-12">
+            <p class="m-ato"><span data-pt="Distrito 4 · Entregar" data-en="District 4 · Deliver">Distrito 4 · Entregar</span></p>
+            <h3 id="mt-12"><span class="m-num"><span data-pt="Mundo 12" data-en="World 12">Mundo 12</span></span> <span lang="en">Review</span></h3>
+            <p class="m-comp" data-pt="Evolução arquitetural" data-en="Architectural evolution">Evolução arquitetural</p>
+            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Revisar a arquitetura de Atrium um ano depois e propor o próximo passo." data-en="Review Atrium&#x27;s architecture a year later and propose the next step.">Revisar a arquitetura de Atrium um ano depois e propor o próximo passo.</span></p>
+            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Avaliar uma arquitetura existente e planejar a evolução sem reescrever tudo." data-en="Assess an existing architecture and plan its evolution without rewriting everything.">Avaliar uma arquitetura existente e planejar a evolução sem reescrever tudo.</span></p>
+          </article>
+          <div class="placa-nav">
+            <button type="button" class="btn" data-passo="-1"><span data-pt="← Anterior" data-en="← Previous">← Anterior</span></button>
+            <button type="button" class="btn primario" data-passo="1"><span data-pt="Próximo →" data-en="Next →">Próximo →</span></button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="ementa" class="bloco">
-    <div class="wrap">
-      <h2><small><span data-pt="Ementa" data-en="Syllabus">Ementa</span></small><span data-pt="12 mundos, do primeiro passo à entrega" data-en="12 worlds, from first step to delivery">12 mundos, do primeiro passo à entrega</span></h2>
-      <p class="intro" data-pt="Cada mundo tem introdução, prática guiada, um desafio independente e uma situação nova para aplicar o que aprendeu. A ordem é sugerida: um diagnóstico no começo pode indicar por onde entrar. Abra um mundo para ver a missão." data-en="Each world has an introduction, guided practice, an independent challenge and a new situation to apply what you learned. The order is a suggestion: a diagnostic at the start can point you to where to begin. Open a world to see its mission.">Cada mundo tem introdução, prática guiada, um desafio independente e uma situação nova para aplicar o que aprendeu. A ordem é sugerida: um diagnóstico no começo pode indicar por onde entrar. Abra um mundo para ver a missão.</p>
-      <div class="filtros" role="group" aria-label="Filtrar por ato" data-aria-pt="Filtrar por ato" data-aria-en="Filter by act"><button type="button" data-filtro="todos" aria-pressed="true"><span data-pt="Todos" data-en="All">Todos</span></button><button type="button" data-filtro="1" aria-pressed="false"><span data-pt="Ato 1 · Descobrir" data-en="Act 1 · Discover">Ato 1 · Descobrir</span></button><button type="button" data-filtro="2" aria-pressed="false"><span data-pt="Ato 2 · Fundamentar" data-en="Act 2 · Lay foundations">Ato 2 · Fundamentar</span></button><button type="button" data-filtro="3" aria-pressed="false"><span data-pt="Ato 3 · Investigar" data-en="Act 3 · Investigate">Ato 3 · Investigar</span></button><button type="button" data-filtro="4" aria-pressed="false"><span data-pt="Ato 4 · Entregar" data-en="Act 4 · Deliver">Ato 4 · Entregar</span></button></div>
-      <ol class="mundos" id="lista-mundos">
-        <li class="mundo" data-ato="1" style="--i:0">
-          <details>
-            <summary>
-              <span class="m-num" aria-hidden="true">01</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M12 6h17l9 9v27H12z'/><path d='M29 6v9h9M18 24h14M18 30h14M18 36h9'/></svg>
-              <span class="m-txt"><span class="sr"><span data-pt="Mundo 1: " data-en="World 1: ">Mundo 1: </span></span><h3 class="m-nome" lang="en">Brief</h3><span class="m-comp" data-pt="Requisitos e atributos de qualidade" data-en="Requirements and quality attributes">Requisitos e atributos de qualidade</span></span>
-              <span class="m-ato" data-pt="Ato 1" data-en="Act 1">Ato 1</span>
-              <span class="m-abrir" aria-hidden="true"></span>
-            </summary>
-            <div class="m-corpo">
-              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Ler o pedido da prefeitura e listar o que o sistema precisa garantir." data-en="Read the city hall&#x27;s request and list what the system has to guarantee.">Ler o pedido da prefeitura e listar o que o sistema precisa garantir.</span></p>
-              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Transformar um pedido vago em requisitos e atributos de qualidade mensuráveis." data-en="Turn a vague request into measurable requirements and quality attributes.">Transformar um pedido vago em requisitos e atributos de qualidade mensuráveis.</span></p>
-            </div>
-          </details>
-        </li>
-        <li class="mundo" data-ato="1" style="--i:1">
-          <details>
-            <summary>
-              <span class="m-num" aria-hidden="true">02</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx='12' cy='14' r='5'/><circle cx='36' cy='12' r='5'/><circle cx='24' cy='36' r='5'/><path d='M16 16l6 16M32 15l-6 17M17 14h14'/></svg>
-              <span class="m-txt"><span class="sr"><span data-pt="Mundo 2: " data-en="World 2: ">Mundo 2: </span></span><h3 class="m-nome" lang="en">Boundaries</h3><span class="m-comp" data-pt="Coesão, acoplamento e modularidade" data-en="Cohesion, coupling and modularity">Coesão, acoplamento e modularidade</span></span>
-              <span class="m-ato" data-pt="Ato 1" data-en="Act 1">Ato 1</span>
-              <span class="m-abrir" aria-hidden="true"></span>
-            </summary>
-            <div class="m-corpo">
-              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Desfazer a dependência circular entre reservas e pagamentos." data-en="Untangle the circular dependency between bookings and payments.">Desfazer a dependência circular entre reservas e pagamentos.</span></p>
-              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Medir acoplamento e coesão e desenhar módulos com fronteiras claras." data-en="Measure coupling and cohesion and draw modules with clear boundaries.">Medir acoplamento e coesão e desenhar módulos com fronteiras claras.</span></p>
-            </div>
-          </details>
-        </li>
-        <li class="mundo" data-ato="1" style="--i:2">
-          <details>
-            <summary>
-              <span class="m-num" aria-hidden="true">03</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M24 6 39 12v10c0 10-7 17-15 20C16 39 9 32 9 22V12z'/><path d='m17 23 5 5 9-10'/></svg>
-              <span class="m-txt"><span class="sr"><span data-pt="Mundo 3: " data-en="World 3: ">Mundo 3: </span></span><h3 class="m-nome" lang="en">Principles</h3><span class="m-comp" data-pt="SOLID e responsabilidades" data-en="SOLID and responsibilities">SOLID e responsabilidades</span></span>
-              <span class="m-ato" data-pt="Ato 1" data-en="Act 1">Ato 1</span>
-              <span class="m-abrir" aria-hidden="true"></span>
-            </summary>
-            <div class="m-corpo">
-              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Dividir uma classe que faz tudo em responsabilidades claras." data-en="Split a do-everything class into clear responsibilities.">Dividir uma classe que faz tudo em responsabilidades claras.</span></p>
-              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Aplicar SOLID sabendo quando um princípio ajuda e quando atrapalha." data-en="Apply SOLID knowing when a principle helps and when it gets in the way.">Aplicar SOLID sabendo quando um princípio ajuda e quando atrapalha.</span></p>
-            </div>
-          </details>
-        </li>
-        <li class="mundo" data-ato="2" style="--i:3">
-          <details>
-            <summary>
-              <span class="m-num" aria-hidden="true">04</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x='6' y='8' width='36' height='32' rx='2'/><path d='M6 20h14v20M20 28h22M30 8v12'/></svg>
-              <span class="m-txt"><span class="sr"><span data-pt="Mundo 4: " data-en="World 4: ">Mundo 4: </span></span><h3 class="m-nome" lang="en">Patterns</h3><span class="m-comp" data-pt="Padrões e trade-offs" data-en="Patterns and trade-offs">Padrões e trade-offs</span></span>
-              <span class="m-ato" data-pt="Ato 2" data-en="Act 2">Ato 2</span>
-              <span class="m-abrir" aria-hidden="true"></span>
-            </summary>
-            <div class="m-corpo">
-              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Escolher um padrão para notificações e listar o que ele custa." data-en="Choose a pattern for notifications and list what it costs.">Escolher um padrão para notificações e listar o que ele custa.</span></p>
-              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Reconhecer padrões de projeto e justificar o uso pelo problema, não pela moda." data-en="Recognise design patterns and justify them by the problem, not by fashion.">Reconhecer padrões de projeto e justificar o uso pelo problema, não pela moda.</span></p>
-            </div>
-          </details>
-        </li>
-        <li class="mundo" data-ato="2" style="--i:4">
-          <details>
-            <summary>
-              <span class="m-num" aria-hidden="true">05</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='m24 6 18 9-18 9-18-9z'/><path d='m6 24 18 9 18-9M6 33l18 9 18-9'/></svg>
-              <span class="m-txt"><span class="sr"><span data-pt="Mundo 5: " data-en="World 5: ">Mundo 5: </span></span><h3 class="m-nome" lang="en">Layers</h3><span class="m-comp" data-pt="Arquitetura em camadas e hexagonal" data-en="Layered and hexagonal architecture">Arquitetura em camadas e hexagonal</span></span>
-              <span class="m-ato" data-pt="Ato 2" data-en="Act 2">Ato 2</span>
-              <span class="m-abrir" aria-hidden="true"></span>
-            </summary>
-            <div class="m-corpo">
-              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Isolar o núcleo das reservas do banco e da interface." data-en="Isolate the bookings core from the database and the interface.">Isolar o núcleo das reservas do banco e da interface.</span></p>
-              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Organizar um sistema em camadas ou em portas e adaptadores, e trocar uma peça sem mexer no resto." data-en="Organise a system in layers or ports and adapters, and swap one piece without touching the rest.">Organizar um sistema em camadas ou em portas e adaptadores, e trocar uma peça sem mexer no resto.</span></p>
-            </div>
-          </details>
-        </li>
-        <li class="mundo" data-ato="2" style="--i:5">
-          <details>
-            <summary>
-              <span class="m-num" aria-hidden="true">06</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx='24' cy='24' r='17'/><circle cx='24' cy='24' r='10'/><circle cx='24' cy='24' r='3'/></svg>
-              <span class="m-txt"><span class="sr"><span data-pt="Mundo 6: " data-en="World 6: ">Mundo 6: </span></span><h3 class="m-nome" lang="en">Domain</h3><span class="m-comp" data-pt="DDD e contextos delimitados" data-en="DDD and bounded contexts">DDD e contextos delimitados</span></span>
-              <span class="m-ato" data-pt="Ato 2" data-en="Act 2">Ato 2</span>
-              <span class="m-abrir" aria-hidden="true"></span>
-            </summary>
-            <div class="m-corpo">
-              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Separar o que “reserva” significa para o hotel e para o financeiro." data-en="Separate what “booking” means to the hotel and to finance.">Separar o que “reserva” significa para o hotel e para o financeiro.</span></p>
-              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Modelar o domínio com linguagem comum e dividir contextos delimitados." data-en="Model the domain with a shared language and split bounded contexts.">Modelar o domínio com linguagem comum e dividir contextos delimitados.</span></p>
-            </div>
-          </details>
-        </li>
-        <li class="mundo" data-ato="3" style="--i:6">
-          <details>
-            <summary>
-              <span class="m-num" aria-hidden="true">07</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx='24' cy='12' rx='14' ry='5'/><path d='M10 12v24c0 3 6 5 14 5s14-2 14-5V12M10 24c0 3 6 5 14 5s14-2 14-5'/></svg>
-              <span class="m-txt"><span class="sr"><span data-pt="Mundo 7: " data-en="World 7: ">Mundo 7: </span></span><h3 class="m-nome" lang="en">Data</h3><span class="m-comp" data-pt="Persistência e contratos" data-en="Persistence and contracts">Persistência e contratos</span></span>
-              <span class="m-ato" data-pt="Ato 3" data-en="Act 3">Ato 3</span>
-              <span class="m-abrir" aria-hidden="true"></span>
-            </summary>
-            <div class="m-corpo">
-              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Decidir quem é dono de cada dado entre dois módulos." data-en="Decide who owns each piece of data between two modules.">Decidir quem é dono de cada dado entre dois módulos.</span></p>
-              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Escolher como guardar dados e expor contratos que outros módulos podem usar." data-en="Choose how to store data and expose contracts other modules can rely on.">Escolher como guardar dados e expor contratos que outros módulos podem usar.</span></p>
-            </div>
-          </details>
-        </li>
-        <li class="mundo" data-ato="3" style="--i:7">
-          <details>
-            <summary>
-              <span class="m-num" aria-hidden="true">08</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M24 42V26M24 26 12 12M24 26l12-14'/><path d='M7 14l5-2 1 5M41 14l-5-2-1 5'/></svg>
-              <span class="m-txt"><span class="sr"><span data-pt="Mundo 8: " data-en="World 8: ">Mundo 8: </span></span><h3 class="m-nome" lang="en">Services</h3><span class="m-comp" data-pt="Monólitos e microsserviços" data-en="Monoliths and microservices">Monólitos e microsserviços</span></span>
-              <span class="m-ato" data-pt="Ato 3" data-en="Act 3">Ato 3</span>
-              <span class="m-abrir" aria-hidden="true"></span>
-            </summary>
-            <div class="m-corpo">
-              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Comparar um monólito modular com serviços separados para Atrium." data-en="Compare a modular monolith with separate services for Atrium.">Comparar um monólito modular com serviços separados para Atrium.</span></p>
-              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Pesar monólito e microsserviços pelo contexto, pelo custo e pela equipe." data-en="Weigh monolith and microservices by context, cost and team.">Pesar monólito e microsserviços pelo contexto, pelo custo e pela equipe.</span></p>
-            </div>
-          </details>
-        </li>
-        <li class="mundo" data-ato="3" style="--i:8">
-          <details>
-            <summary>
-              <span class="m-num" aria-hidden="true">09</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M27 4 10 27h12l-3 17 19-25H26z'/></svg>
-              <span class="m-txt"><span class="sr"><span data-pt="Mundo 9: " data-en="World 9: ">Mundo 9: </span></span><h3 class="m-nome" lang="en">Scale</h3><span class="m-comp" data-pt="Disponibilidade, filas e cache" data-en="Availability, queues and caching">Disponibilidade, filas e cache</span></span>
-              <span class="m-ato" data-pt="Ato 3" data-en="Act 3">Ato 3</span>
-              <span class="m-abrir" aria-hidden="true"></span>
-            </summary>
-            <div class="m-corpo">
-              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Aguentar o pico de inscrições sem derrubar o sistema." data-en="Handle the sign-up peak without bringing the system down.">Aguentar o pico de inscrições sem derrubar o sistema.</span></p>
-              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Usar filas e cache para disponibilidade e saber o que eles trazem de risco." data-en="Use queues and caching for availability and know the risks they bring.">Usar filas e cache para disponibilidade e saber o que eles trazem de risco.</span></p>
-            </div>
-          </details>
-        </li>
-        <li class="mundo" data-ato="4" style="--i:9">
-          <details>
-            <summary>
-              <span class="m-num" aria-hidden="true">10</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M17 30a12 12 0 1 1 14 0v5H17z'/><path d='M19 40h10M21 44h6'/></svg>
-              <span class="m-txt"><span class="sr"><span data-pt="Mundo 10: " data-en="World 10: ">Mundo 10: </span></span><h3 class="m-nome" lang="en">Decisions</h3><span class="m-comp" data-pt="ADRs e dívida técnica" data-en="ADRs and technical debt">ADRs e dívida técnica</span></span>
-              <span class="m-ato" data-pt="Ato 4" data-en="Act 4">Ato 4</span>
-              <span class="m-abrir" aria-hidden="true"></span>
-            </summary>
-            <div class="m-corpo">
-              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Registrar uma decisão em um ADR, com as alternativas recusadas." data-en="Record a decision in an ADR, with the rejected alternatives.">Registrar uma decisão em um ADR, com as alternativas recusadas.</span></p>
-              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Escrever ADRs e tratar dívida técnica como escolha consciente, com prazo." data-en="Write ADRs and treat technical debt as a conscious choice, with a deadline.">Escrever ADRs e tratar dívida técnica como escolha consciente, com prazo.</span></p>
-            </div>
-          </details>
-        </li>
-        <li class="mundo" data-ato="4" style="--i:10">
-          <details>
-            <summary>
-              <span class="m-num" aria-hidden="true">11</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M4 26h9l4-10 6 18 5-14 4 6h12'/></svg>
-              <span class="m-txt"><span class="sr"><span data-pt="Mundo 11: " data-en="World 11: ">Mundo 11: </span></span><h3 class="m-nome" lang="en">Resilience</h3><span class="m-comp" data-pt="Falhas, observabilidade e segurança" data-en="Failures, observability and security">Falhas, observabilidade e segurança</span></span>
-              <span class="m-ato" data-pt="Ato 4" data-en="Act 4">Ato 4</span>
-              <span class="m-abrir" aria-hidden="true"></span>
-            </summary>
-            <div class="m-corpo">
-              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Simular a queda de um serviço e manter a cidade funcionando." data-en="Simulate a service outage and keep the city running.">Simular a queda de um serviço e manter a cidade funcionando.</span></p>
-              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Planejar para a falha com timeouts, observabilidade e segurança desde o desenho." data-en="Plan for failure with timeouts, observability and security from the design up.">Planejar para a falha com timeouts, observabilidade e segurança desde o desenho.</span></p>
-            </div>
-          </details>
-        </li>
-        <li class="mundo" data-ato="4" style="--i:11">
-          <details>
-            <summary>
-              <span class="m-num" aria-hidden="true">12</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M6 36 17 26l8 6 17-18'/><path d='M34 14h8v8'/><path d='M6 42h36' stroke-dasharray='3 4'/></svg>
-              <span class="m-txt"><span class="sr"><span data-pt="Mundo 12: " data-en="World 12: ">Mundo 12: </span></span><h3 class="m-nome" lang="en">Review</h3><span class="m-comp" data-pt="Evolução arquitetural" data-en="Architectural evolution">Evolução arquitetural</span></span>
-              <span class="m-ato" data-pt="Ato 4" data-en="Act 4">Ato 4</span>
-              <span class="m-abrir" aria-hidden="true"></span>
-            </summary>
-            <div class="m-corpo">
-              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Revisar a arquitetura de Atrium um ano depois e propor o próximo passo." data-en="Review Atrium&#x27;s architecture a year later and propose the next step.">Revisar a arquitetura de Atrium um ano depois e propor o próximo passo.</span></p>
-              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Avaliar uma arquitetura existente e planejar a evolução sem reescrever tudo." data-en="Assess an existing architecture and plan its evolution without rewriting everything.">Avaliar uma arquitetura existente e planejar a evolução sem reescrever tudo.</span></p>
-            </div>
-          </details>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="missao" class="bloco">
+  <section id="missao" class="faixa f2">
+    <svg class="divisor " viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 80 V52 H90 V30 H150 V46 H230 V18 H290 V40 H380 V26 H430 V50 H520 V22 H600 V44 H680 V12 H730 V36 H820 V28 H900 V48 H980 V20 H1060 V40 H1130 V30 H1210 V50 H1290 V16 H1350 V38 H1440 V80Z"/></svg>
     <div class="wrap">
       <h2><small><span data-pt="Ciclo de jogo" data-en="Game loop">Ciclo de jogo</span></small><span data-pt="Como funciona uma missão" data-en="How a mission works">Como funciona uma missão</span></h2>
-      <ol class="ciclo" style="--passos:5"><li class="revela"><span class="c-n">01</span><b data-pt="Observar" data-en="Observe">Observar</b><span data-pt="Ler a planta e achar o problema." data-en="Read the blueprint and spot the problem.">Ler a planta e achar o problema.</span></li><li class="revela"><span class="c-n">02</span><b data-pt="Prever" data-en="Predict">Prever</b><span data-pt="Dizer o que deve acontecer se mudar." data-en="Say what should happen if it changes.">Dizer o que deve acontecer se mudar.</span></li><li class="revela"><span class="c-n">03</span><b data-pt="Experimentar" data-en="Experiment">Experimentar</b><span data-pt="Mexer no simulador de serviços e falhas." data-en="Play with the service and failure simulator.">Mexer no simulador de serviços e falhas.</span></li><li class="revela"><span class="c-n">04</span><b data-pt="Interpretar" data-en="Interpret">Interpretar</b><span data-pt="Explicar o resultado, o custo e o limite." data-en="Explain the result, the cost and the limit.">Explicar o resultado, o custo e o limite.</span></li><li class="revela"><span class="c-n">05</span><b data-pt="Transferir" data-en="Transfer">Transferir</b><span data-pt="Resolver um caso novo com menos ajuda." data-en="Solve a new case with less help.">Resolver um caso novo com menos ajuda.</span></li></ol>
+      <div class="ciclo-wrap"><svg class="ciclo-linha" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M10.0 30 30.0 70 50.0 30 70.0 70 90.0 30"/></svg><ol class="ciclo" style="--passos:5"><li class="revela"><span class="c-n">01</span><b data-pt="Observar" data-en="Observe">Observar</b><span data-pt="Ler a planta e achar o problema." data-en="Read the blueprint and spot the problem.">Ler a planta e achar o problema.</span></li><li class="revela"><span class="c-n">02</span><b data-pt="Prever" data-en="Predict">Prever</b><span data-pt="Dizer o que deve acontecer se mudar." data-en="Say what should happen if it changes.">Dizer o que deve acontecer se mudar.</span></li><li class="revela"><span class="c-n">03</span><b data-pt="Experimentar" data-en="Experiment">Experimentar</b><span data-pt="Mexer no simulador de serviços e falhas." data-en="Play with the service and failure simulator.">Mexer no simulador de serviços e falhas.</span></li><li class="revela"><span class="c-n">04</span><b data-pt="Interpretar" data-en="Interpret">Interpretar</b><span data-pt="Explicar o resultado, o custo e o limite." data-en="Explain the result, the cost and the limit.">Explicar o resultado, o custo e o limite.</span></li><li class="revela"><span class="c-n">05</span><b data-pt="Transferir" data-en="Transfer">Transferir</b><span data-pt="Resolver um caso novo com menos ajuda." data-en="Solve a new case with less help.">Resolver um caso novo com menos ajuda.</span></li></ol></div>
 
       <div class="demo revela">
-        <div class="demo-cab"><span class="demo-tag"><span data-pt="Missão de exemplo" data-en="Sample mission">Missão de exemplo</span></span><h3 data-pt="As reservas que dependiam de si mesmas" data-en="The bookings that depended on themselves">As reservas que dependiam de si mesmas</h3></div>
-        <div class="demo-grade">
-          <div class="demo-passo"><h4 data-pt="A situação" data-en="The situation">A situação</h4><p data-pt="O sistema de reservas de Atrium tem dependências cíclicas: reservas chama pagamentos, que chama reservas de volta. Qualquer mudança quebra as duas pontas." data-en="Atrium&#x27;s booking system has circular dependencies: bookings calls payments, which calls bookings back. Any change breaks both ends.">O sistema de reservas de Atrium tem dependências cíclicas: reservas chama pagamentos, que chama reservas de volta. Qualquer mudança quebra as duas pontas.</p></div>
-          <div class="demo-passo"><h4 data-pt="O que você faz" data-en="What you do">O que você faz</h4><p data-pt="Você reorganiza o sistema e compara uma solução modular com serviços separados, simulando a queda de pagamentos." data-en="You reorganise the system and compare a modular solution with separate services, simulating a payments outage.">Você reorganiza o sistema e compara uma solução modular com serviços separados, simulando a queda de pagamentos.</p></div>
-          <div class="demo-passo ok"><h4 data-pt="Como sabe que acertou" data-en="How you know you got it">Como sabe que acertou</h4><p data-pt="O ciclo desaparece, uma falha em pagamentos não derruba as reservas e a escolha vem justificada em um ADR com pelo menos uma limitação." data-en="The cycle is gone, a payments failure doesn&#x27;t bring bookings down and the choice is justified in an ADR with at least one limitation.">O ciclo desaparece, uma falha em pagamentos não derruba as reservas e a escolha vem justificada em um ADR com pelo menos uma limitação.</p></div>
-          <div class="demo-passo"><h4 data-pt="E se mudar?" data-en="What if it changes?">E se mudar?</h4><p data-pt="Agora a cidade ganha um módulo de eventos. Onde ele entra sem criar um novo ciclo?" data-en="Now the city gets an events module. Where does it go without creating a new cycle?">Agora a cidade ganha um módulo de eventos. Onde ele entra sem criar um novo ciclo?</p></div>
-        </div>
-        <svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <div class="demo-arte"><svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <g font-family="Space Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">
 <rect x="20" y="40" width="80" height="40" rx="4" fill="#15414b" stroke="#7cc6c9" stroke-width="2.5"/><text x="60" y="64" fill="#f3ecdc">reservas</text>
 <rect x="160" y="40" width="80" height="40" rx="4" fill="#15414b" stroke="#7cc6c9" stroke-width="2.5"/><text x="200" y="64" fill="#f3ecdc">pagam.</text>
@@ -437,28 +435,47 @@
 <g class="porta"><rect x="90" y="120" width="80" height="36" rx="4" fill="#f2a65a" stroke="#0d2a31" stroke-width="3"/><text x="130" y="143" fill="#0d2a31">porta</text>
 <path d="M60 80 L110 120M200 80 L150 120" stroke="#f2a65a" stroke-width="3"/></g>
 <g class="selo" transform="translate(222 140)"><circle r="20" fill="#7cc6c9" stroke="#0d2a31" stroke-width="3.5"/><path d="m-8 0 6 6 11-12" fill="none" stroke="#0d2a31" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-</g></svg>
+</g></svg></div>
+        <div class="demo-txt">
+          <p class="demo-tag"><span data-pt="Missão de exemplo" data-en="Sample mission">Missão de exemplo</span></p>
+          <h3 data-pt="As reservas que dependiam de si mesmas" data-en="The bookings that depended on themselves">As reservas que dependiam de si mesmas</h3>
+          <ol class="demo-linha">
+            <li><h4 data-pt="A situação" data-en="The situation">A situação</h4><p data-pt="O sistema de reservas de Atrium tem dependências cíclicas: reservas chama pagamentos, que chama reservas de volta. Qualquer mudança quebra as duas pontas." data-en="Atrium&#x27;s booking system has circular dependencies: bookings calls payments, which calls bookings back. Any change breaks both ends.">O sistema de reservas de Atrium tem dependências cíclicas: reservas chama pagamentos, que chama reservas de volta. Qualquer mudança quebra as duas pontas.</p></li>
+            <li><h4 data-pt="O que você faz" data-en="What you do">O que você faz</h4><p data-pt="Você reorganiza o sistema e compara uma solução modular com serviços separados, simulando a queda de pagamentos." data-en="You reorganise the system and compare a modular solution with separate services, simulating a payments outage.">Você reorganiza o sistema e compara uma solução modular com serviços separados, simulando a queda de pagamentos.</p></li>
+            <li class="ok"><h4 data-pt="Como sabe que acertou" data-en="How you know you got it">Como sabe que acertou</h4><p data-pt="O ciclo desaparece, uma falha em pagamentos não derruba as reservas e a escolha vem justificada em um ADR com pelo menos uma limitação." data-en="The cycle is gone, a payments failure doesn&#x27;t bring bookings down and the choice is justified in an ADR with at least one limitation.">O ciclo desaparece, uma falha em pagamentos não derruba as reservas e a escolha vem justificada em um ADR com pelo menos uma limitação.</p></li>
+            <li><h4 data-pt="E se mudar?" data-en="What if it changes?">E se mudar?</h4><p data-pt="Agora a cidade ganha um módulo de eventos. Onde ele entra sem criar um novo ciclo?" data-en="Now the city gets an events module. Where does it go without creating a new cycle?">Agora a cidade ganha um módulo de eventos. Onde ele entra sem criar um novo ciclo?</p></li>
+          </ol>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="personagens" class="bloco">
+  <section id="personagens" class="faixa f0">
+    <svg class="divisor " viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 80 V52 H90 V30 H150 V46 H230 V18 H290 V40 H380 V26 H430 V50 H520 V22 H600 V44 H680 V12 H730 V36 H820 V28 H900 V48 H980 V20 H1060 V40 H1130 V30 H1210 V50 H1290 V16 H1350 V38 H1440 V80Z"/></svg>
     <div class="wrap">
       <h2><small><span data-pt="Personagens" data-en="Characters">Personagens</span></small><span data-pt="Quem está com você em Atrium" data-en="Who is with you in Atrium">Quem está com você em Atrium</span></h2>
-      <ul class="pers"><li class="revela" style="--c:#f3ecdc">
+      <div class="palco">
+        <div class="palco-arte" aria-hidden="true"><svg viewBox="0 0 1600 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+<g fill="none" stroke="#8fd3d6" stroke-opacity=".25" stroke-width="2"><path d="M0 190 H1600"/><path d="M0 200 H1600" stroke-dasharray="10 8"/></g>
+<rect y="210" width="1600" height="90" fill="#0f3038"/>
+<g stroke="#8fd3d6" stroke-opacity=".3" stroke-width="2"><path d="M200 240 h80 M700 260 h120 M1200 236 h90"/></g>
+</svg></div>
+        <ul class="pers"><li class="revela" style="--c:#f3ecdc">
           <div class="p-rosto"><svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M30 76 C24 56 30 44 40 40" fill="none" stroke="#0d2a31" stroke-width="14" stroke-linecap="round"/><path d="M30 76 C24 56 30 44 40 40" fill="none" stroke="#f3ecdc" stroke-width="8" stroke-linecap="round"/><ellipse cx="40" cy="32" rx="18" ry="14" fill="#f3ecdc" stroke="#0d2a31" stroke-width="3.5"/><path d="M54 30 L78 34 L54 38z" fill="#f2a65a" stroke="#0d2a31" stroke-width="2.5" stroke-linejoin="round"/><circle cx="46" cy="29" r="4" fill="#0d2a31"/><path d="M26 24 C16 18 10 22 4 16" fill="none" stroke="#0d2a31" stroke-width="3" stroke-linecap="round"/></svg></div>
-          <h3>Heron</h3><p class="p-papel" data-pt="Guia · arquiteta-chefe" data-en="Guide · chief architect">Guia · arquiteta-chefe</p><p data-pt="Olha de cima, com calma, antes de mexer em qualquer coisa. Pergunta o que muda se a cidade dobrar de tamanho, mas deixa a decisão com você." data-en="Looks from above, calmly, before touching anything. She asks what changes if the city doubles in size, but leaves the decision to you.">Olha de cima, com calma, antes de mexer em qualquer coisa. Pergunta o que muda se a cidade dobrar de tamanho, mas deixa a decisão com você.</p>
+          <h3>Heron</h3><p class="p-papel" data-pt="Guia · arquiteta-chefe" data-en="Guide · chief architect">Guia · arquiteta-chefe</p><p class="p-desc" data-pt="Olha de cima, com calma, antes de mexer em qualquer coisa. Pergunta o que muda se a cidade dobrar de tamanho, mas deixa a decisão com você." data-en="Looks from above, calmly, before touching anything. She asks what changes if the city doubles in size, but leaves the decision to you.">Olha de cima, com calma, antes de mexer em qualquer coisa. Pergunta o que muda se a cidade dobrar de tamanho, mas deixa a decisão com você.</p>
         </li><li class="revela" style="--c:#f2a65a">
           <div class="p-rosto"><svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14 74c2-16 12-24 26-24s24 8 26 24z" fill="#f2a65a" stroke="#0d2a31" stroke-width="3"/><circle cx="40" cy="35" r="17" fill="#e8b994" stroke="#0d2a31" stroke-width="3"/><path d="M22 32c-2-14 10-20 18-20s20 4 18 20c-4-6-10-8-18-8s-14 2-18 8z" fill="#6b3f26"/><circle cx="34" cy="37" r="2.6" fill="#0d2a31"/><circle cx="46" cy="37" r="2.6" fill="#0d2a31"/><path d="M34 45c4 3 8 3 12 0" fill="none" stroke="#0d2a31" stroke-width="2.5" stroke-linecap="round"/><path d="M52 52l12-12 4 4-12 12z" fill="#7cc6c9" stroke="#0d2a31" stroke-width="2"/></svg></div>
-          <h3>Bento</h3><p class="p-papel" data-pt="Aprendiz · desenvolvedor novo" data-en="Apprentice · new developer">Aprendiz · desenvolvedor novo</p><p data-pt="Quer microsserviços para tudo e uma camada para cada coisa. As soluções exageradas dele são o ponto de partida das missões." data-en="Wants microservices for everything and a layer for each thing. His over-engineered solutions are where missions start.">Quer microsserviços para tudo e uma camada para cada coisa. As soluções exageradas dele são o ponto de partida das missões.</p>
+          <h3>Bento</h3><p class="p-papel" data-pt="Aprendiz · desenvolvedor novo" data-en="Apprentice · new developer">Aprendiz · desenvolvedor novo</p><p class="p-desc" data-pt="Quer microsserviços para tudo e uma camada para cada coisa. As soluções exageradas dele são o ponto de partida das missões." data-en="Wants microservices for everything and a layer for each thing. His over-engineered solutions are where missions start.">Quer microsserviços para tudo e uma camada para cada coisa. As soluções exageradas dele são o ponto de partida das missões.</p>
         </li><li class="revela" style="--c:#7cc6c9">
           <div class="p-rosto"><svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 74c2-16 12-24 28-24s26 8 28 24z" fill="#7cc6c9" stroke="#0d2a31" stroke-width="3"/><circle cx="40" cy="34" r="17" fill="#b98060" stroke="#0d2a31" stroke-width="3"/><path d="M24 28c2-10 30-12 32 0" fill="none" stroke="#e8e6df" stroke-width="5" stroke-linecap="round"/><circle cx="33" cy="35" r="2.5" fill="#0d2a31"/><circle cx="47" cy="35" r="2.5" fill="#0d2a31"/><path d="M30 44c4 4 16 4 20 0" fill="#e8e6df" stroke="#0d2a31" stroke-width="2"/><rect x="22" y="12" width="36" height="7" rx="2" fill="#f2a65a" stroke="#0d2a31" stroke-width="2"/></svg></div>
-          <h3>Mestre Celso</h3><p class="p-papel" data-pt="Mentor de campo · engenheiro veterano" data-en="Field mentor · veteran engineer">Mentor de campo · engenheiro veterano</p><p data-pt="Manteve os sistemas antigos de Atrium por vinte anos. Questiona toda escolha: quem vai manter isso? Quanto custa operar?" data-en="Kept Atrium&#x27;s old systems running for twenty years. He questions every choice: who will maintain this? What does it cost to run?">Manteve os sistemas antigos de Atrium por vinte anos. Questiona toda escolha: quem vai manter isso? Quanto custa operar?</p>
+          <h3>Mestre Celso</h3><p class="p-papel" data-pt="Mentor de campo · engenheiro veterano" data-en="Field mentor · veteran engineer">Mentor de campo · engenheiro veterano</p><p class="p-desc" data-pt="Manteve os sistemas antigos de Atrium por vinte anos. Questiona toda escolha: quem vai manter isso? Quanto custa operar?" data-en="Kept Atrium&#x27;s old systems running for twenty years. He questions every choice: who will maintain this? What does it cost to run?">Manteve os sistemas antigos de Atrium por vinte anos. Questiona toda escolha: quem vai manter isso? Quanto custa operar?</p>
         </li></ul>
+      </div>
     </div>
   </section>
 
-  <section id="projeto" class="bloco">
+  <section id="projeto" class="faixa f1">
+    <svg class="divisor " viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 80 V52 H90 V30 H150 V46 H230 V18 H290 V40 H380 V26 H430 V50 H520 V22 H600 V44 H680 V12 H730 V36 H820 V28 H900 V48 H980 V20 H1060 V40 H1130 V30 H1210 V50 H1290 V16 H1350 V38 H1440 V80Z"/></svg>
     <div class="wrap final">
       <div class="revela">
         <h2><small><span data-pt="Projeto final" data-en="Final project">Projeto final</span></small><span data-pt="A arquitetura das inscrições de Atrium" data-en="The architecture of Atrium&#x27;s sign-ups">A arquitetura das inscrições de Atrium</span></h2>
@@ -474,20 +491,25 @@
     </div>
   </section>
 
-  <section id="principios" class="bloco">
+  <section id="principios" class="faixa f0">
+    <svg class="divisor " viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 80 V52 H90 V30 H150 V46 H230 V18 H290 V40 H380 V26 H430 V50 H520 V22 H600 V44 H680 V12 H730 V36 H820 V28 H900 V48 H980 V20 H1060 V40 H1130 V30 H1210 V50 H1290 V16 H1350 V38 H1440 V80Z"/></svg>
     <div class="wrap">
       <h2><small><span data-pt="Princípios" data-en="Principles">Princípios</span></small><span data-pt="Contexto antes de moda" data-en="Context before fashion">Contexto antes de moda</span></h2>
-      <ul class="princ"><li class="revela"><b data-pt="Sem resposta da moda" data-en="No fashionable answer">Sem resposta da moda</b><span data-pt="Microsserviço não ganha ponto por ser microsserviço. A avaliação olha contexto, custo, complexidade e manutenção." data-en="Microservices earn no points for being microservices. Assessment looks at context, cost, complexity and maintenance.">Microsserviço não ganha ponto por ser microsserviço. A avaliação olha contexto, custo, complexidade e manutenção.</span></li><li class="revela"><b data-pt="Simulador determinístico" data-en="Deterministic simulator">Simulador determinístico</b><span data-pt="Serviços, dependências e falhas de mentira, que você reinicia quando quiser sem perder a jornada." data-en="Pretend services, dependencies and failures you can restart any time without losing your journey.">Serviços, dependências e falhas de mentira, que você reinicia quando quiser sem perder a jornada.</span></li><li class="revela"><b data-pt="Sem pressa artificial" data-en="No artificial rush">Sem pressa artificial</b><span data-pt="Sem cronômetro obrigatório, sem perder progresso por ficar dias fora." data-en="No mandatory timer, no lost progress for being away for days.">Sem cronômetro obrigatório, sem perder progresso por ficar dias fora.</span></li><li class="revela"><b data-pt="Acessível" data-en="Accessible">Acessível</b><span data-pt="Teclado e foco visível, diagramas com alternativa em texto, movimento reduzido e feedback que não depende só de cor." data-en="Keyboard and visible focus, diagrams with a text alternative, reduced motion and feedback that never relies on colour alone.">Teclado e foco visível, diagramas com alternativa em texto, movimento reduzido e feedback que não depende só de cor.</span></li></ul>
+      <ul class="princ"><li class="revela"><span class="pr-n" aria-hidden="true">01</span><b data-pt="Sem resposta da moda" data-en="No fashionable answer">Sem resposta da moda</b><span data-pt="Microsserviço não ganha ponto por ser microsserviço. A avaliação olha contexto, custo, complexidade e manutenção." data-en="Microservices earn no points for being microservices. Assessment looks at context, cost, complexity and maintenance.">Microsserviço não ganha ponto por ser microsserviço. A avaliação olha contexto, custo, complexidade e manutenção.</span></li><li class="revela"><span class="pr-n" aria-hidden="true">02</span><b data-pt="Simulador determinístico" data-en="Deterministic simulator">Simulador determinístico</b><span data-pt="Serviços, dependências e falhas de mentira, que você reinicia quando quiser sem perder a jornada." data-en="Pretend services, dependencies and failures you can restart any time without losing your journey.">Serviços, dependências e falhas de mentira, que você reinicia quando quiser sem perder a jornada.</span></li><li class="revela"><span class="pr-n" aria-hidden="true">03</span><b data-pt="Sem pressa artificial" data-en="No artificial rush">Sem pressa artificial</b><span data-pt="Sem cronômetro obrigatório, sem perder progresso por ficar dias fora." data-en="No mandatory timer, no lost progress for being away for days.">Sem cronômetro obrigatório, sem perder progresso por ficar dias fora.</span></li><li class="revela"><span class="pr-n" aria-hidden="true">04</span><b data-pt="Acessível" data-en="Accessible">Acessível</b><span data-pt="Teclado e foco visível, diagramas com alternativa em texto, movimento reduzido e feedback que não depende só de cor." data-en="Keyboard and visible focus, diagrams with a text alternative, reduced motion and feedback that never relies on colour alone.">Teclado e foco visível, diagramas com alternativa em texto, movimento reduzido e feedback que não depende só de cor.</span></li></ul>
     </div>
   </section>
 </main>
 
 <footer class="rodape">
+  <svg class="divisor " viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 80 V52 H90 V30 H150 V46 H230 V18 H290 V40 H380 V26 H430 V50 H520 V22 H600 V44 H680 V12 H730 V36 H820 V28 H900 V48 H980 V20 H1060 V40 H1130 V30 H1210 V50 H1290 V16 H1350 V38 H1440 V80Z"/></svg>
   <div class="wrap rodape-in">
+    <div class="rodape-guia" aria-hidden="true"><svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M30 76 C24 56 30 44 40 40" fill="none" stroke="#0d2a31" stroke-width="14" stroke-linecap="round"/><path d="M30 76 C24 56 30 44 40 40" fill="none" stroke="#f3ecdc" stroke-width="8" stroke-linecap="round"/><ellipse cx="40" cy="32" rx="18" ry="14" fill="#f3ecdc" stroke="#0d2a31" stroke-width="3.5"/><path d="M54 30 L78 34 L54 38z" fill="#f2a65a" stroke="#0d2a31" stroke-width="2.5" stroke-linejoin="round"/><circle cx="46" cy="29" r="4" fill="#0d2a31"/><path d="M26 24 C16 18 10 22 4 16" fill="none" stroke="#0d2a31" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div>
     <p><a class="marca" href="#inicio"><img src="img/favicon.svg" alt="" width="28" height="28"><span>Heron<b>.arch</b></span></a></p>
     <p data-pt="Heron.arch faz parte da Code Fauna, uma coleção gratuita e open source de jogos para aprender tecnologia. O jogo ainda está em desenho: esta ementa vem do documento de design e pode mudar." data-en="Heron.arch is part of Code Fauna, a free and open source collection of games to learn technology. The game is still being designed: this syllabus comes from the design document and may change.">Heron.arch faz parte da Code Fauna, uma coleção gratuita e open source de jogos para aprender tecnologia. O jogo ainda está em desenho: esta ementa vem do documento de design e pode mudar.</p>
     <p class="links"><a href="/code-fauna/"><span data-pt="Todos os jogos da Code Fauna" data-en="All Code Fauna games">Todos os jogos da Code Fauna</span></a><a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/heron-arch.md"><span data-pt="Documento de design (GDD)" data-en="Design document (GDD)">Documento de design (GDD)</span></a><a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a><a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a></p>
     <p class="licenca" data-pt="Código sob AGPL-3.0, conteúdo e arte sob CC BY-NC-SA 4.0." data-en="Code under AGPL-3.0, content and art under CC BY-NC-SA 4.0.">Código sob AGPL-3.0, conteúdo e arte sob CC BY-NC-SA 4.0.</p>
+    </div>
   </div>
 </footer>
 <script src="js/site.js?v=1"></script>

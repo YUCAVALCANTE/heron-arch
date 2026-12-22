@@ -50,5 +50,15 @@ h1 { font-weight: 700; letter-spacing: -.03em; }
 @keyframes carimbo { 0%, 55% { transform: translate(222px, 140px) scale(0); } 65% { transform: translate(222px, 140px) scale(1.15); } 70%, 100% { transform: translate(222px, 140px) scale(1); } }
 
 /* cartões da ementa lembram blocos de planta */
-.mundo details { border-radius: 2px; border-style: dashed; }
-.atos .num { border-radius: 2px; }
+
+/* ---------- Cenário (v2) ---------- */
+:root { --mapa-fundo: #123a44; --trilha-base: rgba(143, 211, 214, .25); --trilha-luz: #f2a65a; --trilha-larg: 6; --trilha-dash: .01 .012;
+  --pulso: #f5b778; --no-fundo: #0d2a31; --no-borda: #8fd3d6; --no-raio: 8px; --rodape: #0a2026; --vidro: 74%; --raio-mapa: 6px; }
+.hr-jan { animation: cf-acende 5s ease-in-out infinite; }
+.hr-agua path { animation: hr-agua 6s ease-in-out infinite; }
+.hr-agua path:nth-child(2n) { animation-delay: -3s; }
+@keyframes hr-agua { 0%, 100% { transform: translateX(0); opacity: .4; } 50% { transform: translateX(24px); opacity: 1; } }
+.no[aria-pressed="true"] { box-shadow: 0 0 0 8px rgba(242, 166, 90, .25), 0 0 28px #f2a65a; }
+.placa { border-radius: 6px; background: #0d2a31; box-shadow: 0 0 0 2px #8fd3d6, 0 24px 60px rgba(0,0,0,.3); background-image: linear-gradient(rgba(143,211,214,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(143,211,214,.06) 1px, transparent 1px); background-size: 24px 24px; }
+.hero-txt { border-radius: 6px; box-shadow: 0 0 0 1px rgba(143, 211, 214, .4); }
+.c-n { border-radius: 8px; }
