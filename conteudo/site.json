@@ -6,7 +6,7 @@
  "slogan": "Design systems that last.",
  "num": 10,
  "linha": "Core Learning Games",
- "versao_css": 1,
+ "versao_css": 2,
  "esquema": "dark",
  "cores": {
   "fundo": "#0d2a31"
@@ -53,14 +53,20 @@
   "linhas": [
    {
     "t": "v1",
-    "rotulo": "CICLO",
+    "rotulo": {
+     "pt": "CICLO",
+     "en": "CYCLE"
+    },
     "nivel": "alerta",
     "pt": "reservas → pagamentos → reservas",
     "en": "bookings → payments → bookings"
    },
    {
     "t": "v1",
-    "rotulo": "MEDIDA",
+    "rotulo": {
+     "pt": "MEDIDA",
+     "en": "METRIC"
+    },
     "nivel": "info",
     "pt": "acoplamento alto em 3 módulos",
     "en": "high coupling in 3 modules"
@@ -74,7 +80,10 @@
    },
    {
     "t": "v2",
-    "rotulo": "FALHA",
+    "rotulo": {
+     "pt": "FALHA",
+     "en": "FAILURE"
+    },
     "nivel": "alerta",
     "pt": "pagamentos fora do ar por 30 s",
     "en": "payments down for 30 s"
@@ -105,8 +114,8 @@
    "en": "People with programming logic and some development background who want to understand why some systems age well and others don't."
   },
   "lugar": {
-   "pt": "Trilha de Engenharia de Software, depois do Gecko.test e antes do Koala.app.",
-   "en": "Software Engineering track, after Gecko.test and before Koala.app."
+   "pt": "Trilha de Engenharia de software, depois do Gecko.test e antes do Termite.cicd.",
+   "en": "Software engineering track, after Gecko.test and before Termite.cicd."
   }
  },
  "jornada": {
@@ -611,5 +620,14 @@
     "en": "Keyboard and visible focus, diagrams with a text alternative, reduced motion and feedback that never relies on colour alone."
    }
   }
- ]
+ ],
+ "enquanto": {
+  "slug": "hermit-rs",
+  "nome": "Hermit.rs",
+  "texto": {
+   "pt": "O Hermit.rs já está no ar e é gratuito: Rust e engenharia de software.",
+   "en": "Hermit.rs is already live and free: Rust and software engineering."
+  }
+ },
+ "nivel": "Intermediário"
 }
