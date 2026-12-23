@@ -66,7 +66,8 @@ h1 { font-weight: 700; letter-spacing: -.03em; }
 
 /* ---------- Mapa, pergunta e personagens deste curso ---------- */
 /* planta da cidade: obras em elevação nos lotes, nome em etiqueta de desenho técnico */
-.trilha { display: none; } .mapa-moldura { border-radius: 4px; }
+.trilha { display: none; } .mapa-moldura.mapa-moldura, .mapa-celular.mapa-celular .mapa-palco { border-radius: 0; } .hero-txt { background: #0f3039; }
+.pg-balao::before { background: #113841; border: solid #4fa3a8; border-width: 0 0 2px 2px; }
 .com-lugares .no { width: 164px; background: none; box-shadow: none !important; } .com-lugares .no .lugar { width: 118px; }
 .com-lugares .no-nome { font: 700 1rem/1.2 var(--mono); padding: 4px 10px; margin-top: 3px; background: #f3ecdc; color: #0d2a31; border-radius: 0; box-shadow: none; }
 .com-lugares .no { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; row-gap: 3px; } .com-lugares .no .lugar { flex: none; margin: 0 13px; } .com-lugares .no-nome { margin-top: 0; order: 2; } .com-lugares .no-n { order: 1; position: static; height: auto; min-width: 0; font: 700 1rem/1.2 var(--mono); padding: 4px 7px; background: #0d2a31; color: #8fd3d6; border-radius: 0; box-shadow: inset 0 0 0 2px #f3ecdc; }
