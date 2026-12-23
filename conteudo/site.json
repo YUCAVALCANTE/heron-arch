@@ -6,7 +6,7 @@
  "slogan": "Design systems that last.",
  "num": 10,
  "linha": "Core Learning Games",
- "versao_css": 2,
+ "versao_css": 3,
  "esquema": "dark",
  "cores": {
   "fundo": "#0d2a31"
@@ -120,12 +120,16 @@
  },
  "jornada": {
   "titulo": {
-   "pt": "Quatro atos, da primeira planta à cidade que evolui",
-   "en": "Four acts, from the first blueprint to a city that evolves"
+   "pt": "Quatro distritos ligados por pontes, da primeira planta à cidade que evolui",
+   "en": "Four districts linked by bridges, from the first plan to a city that evolves"
   },
   "texto": {
-   "pt": "A ordem é sugerida e um diagnóstico pode indicar por onde começar. Cada ato termina com um desafio em que você explica o seu raciocínio.",
-   "en": "The order is a suggestion and a diagnostic can point you to a starting place. Each act ends with a challenge where you explain your reasoning."
+   "pt": "A ordem é sugerida, e um diagnóstico pode indicar por onde começar. Cada distrito fecha com um desafio em que você explica o seu raciocínio.",
+   "en": "The order is a suggestion, and a diagnostic can point you to a starting place. Each district closes with a challenge where you explain your reasoning."
+  },
+  "toque": {
+   "pt": "Toque numa obra da planta",
+   "en": "Tap a building on the plan"
   }
  },
  "atos": [
@@ -187,7 +191,8 @@
    "sabe": {
     "pt": "Transformar um pedido vago em requisitos e atributos de qualidade mensuráveis.",
     "en": "Turn a vague request into measurable requirements and quality attributes."
-   }
+   },
+   "nome_pt": "Pedido"
   },
   {
    "n": 2,
@@ -205,7 +210,8 @@
    "sabe": {
     "pt": "Medir acoplamento e coesão e desenhar módulos com fronteiras claras.",
     "en": "Measure coupling and cohesion and draw modules with clear boundaries."
-   }
+   },
+   "nome_pt": "Fronteiras"
   },
   {
    "n": 3,
@@ -223,7 +229,8 @@
    "sabe": {
     "pt": "Aplicar SOLID sabendo quando um princípio ajuda e quando atrapalha.",
     "en": "Apply SOLID knowing when a principle helps and when it gets in the way."
-   }
+   },
+   "nome_pt": "Princípios"
   },
   {
    "n": 4,
@@ -241,7 +248,8 @@
    "sabe": {
     "pt": "Reconhecer padrões de projeto e justificar o uso pelo problema, não pela moda.",
     "en": "Recognise design patterns and justify them by the problem, not by fashion."
-   }
+   },
+   "nome_pt": "Padrões"
   },
   {
    "n": 5,
@@ -259,7 +267,8 @@
    "sabe": {
     "pt": "Organizar um sistema em camadas ou em portas e adaptadores, e trocar uma peça sem mexer no resto.",
     "en": "Organise a system in layers or ports and adapters, and swap one piece without touching the rest."
-   }
+   },
+   "nome_pt": "Camadas"
   },
   {
    "n": 6,
@@ -277,7 +286,8 @@
    "sabe": {
     "pt": "Modelar o domínio com linguagem comum e dividir contextos delimitados.",
     "en": "Model the domain with a shared language and split bounded contexts."
-   }
+   },
+   "nome_pt": "Domínio"
   },
   {
    "n": 7,
@@ -295,7 +305,8 @@
    "sabe": {
     "pt": "Escolher como guardar dados e expor contratos que outros módulos podem usar.",
     "en": "Choose how to store data and expose contracts other modules can rely on."
-   }
+   },
+   "nome_pt": "Dados"
   },
   {
    "n": 8,
@@ -313,7 +324,8 @@
    "sabe": {
     "pt": "Pesar monólito e microsserviços pelo contexto, pelo custo e pela equipe.",
     "en": "Weigh monolith and microservices by context, cost and team."
-   }
+   },
+   "nome_pt": "Serviços"
   },
   {
    "n": 9,
@@ -331,7 +343,8 @@
    "sabe": {
     "pt": "Usar filas e cache para disponibilidade e saber o que eles trazem de risco.",
     "en": "Use queues and caching for availability and know the risks they bring."
-   }
+   },
+   "nome_pt": "Escala"
   },
   {
    "n": 10,
@@ -349,7 +362,8 @@
    "sabe": {
     "pt": "Escrever ADRs e tratar dívida técnica como escolha consciente, com prazo.",
     "en": "Write ADRs and treat technical debt as a conscious choice, with a deadline."
-   }
+   },
+   "nome_pt": "Decisões"
   },
   {
    "n": 11,
@@ -367,7 +381,8 @@
    "sabe": {
     "pt": "Planejar para a falha com timeouts, observabilidade e segurança desde o desenho.",
     "en": "Plan for failure with timeouts, observability and security from the design up."
-   }
+   },
+   "nome_pt": "Resiliência"
   },
   {
    "n": 12,
@@ -385,7 +400,8 @@
    "sabe": {
     "pt": "Avaliar uma arquitetura existente e planejar a evolução sem reescrever tudo.",
     "en": "Assess an existing architecture and plan its evolution without rewriting everything."
-   }
+   },
+   "nome_pt": "Revisão"
   }
  ],
  "ciclo": [
@@ -629,5 +645,194 @@
    "en": "Hermit.rs is already live and free: Rust and software engineering."
   }
  },
- "nivel": "Intermediário"
+ "nivel": "Intermediário",
+ "slogan_par": {
+  "pt": "Projete sistemas que duram.",
+  "en": "Design systems that last."
+ },
+ "pergunta": {
+  "tipo": "rodadas",
+  "amigo": "p-aprendiz",
+  "nome_rodada": {
+   "pt": "Planta",
+   "en": "Plan"
+  },
+  "aviso": {
+   "pt": "Sistema de reservas de Atrium",
+   "en": "Atrium's booking system"
+  },
+  "convite": {
+   "pt": "O Bento desenhou o sistema de reservas e ele já dá problema. Corrija três plantas. Em cada uma, pese o ganho e o custo.",
+   "en": "Bento drew the booking system and it is already causing trouble. Fix three plans. In each one, weigh the gain and the cost."
+  },
+  "comeco": {
+   "pt": "Siga as setas da planta. Quem depende de quem? O que para se uma peça parar?",
+   "en": "Follow the arrows on the plan. Who depends on whom? What stops if one piece stops?"
+  },
+  "rodadas": [
+   {
+    "arte": "leitura-1",
+    "arte_fim": "leitura-1b",
+    "situacao": {
+     "pt": "Reservas chama Pagamentos, e Pagamentos chama Reservas de volta. Quem muda um precisa mexer no outro.",
+     "en": "Bookings calls Payments, and Payments calls Bookings back. Whoever changes one has to touch the other."
+    },
+    "situacao_fim": {
+     "pt": "A dependência agora tem um sentido só. Pagamentos deixa o aviso, e quem quiser escuta.",
+     "en": "The dependency now goes one way. Payments leaves the notice, and whoever wants to listens."
+    },
+    "pergunta": {
+     "pt": "Como desfazer o nó?",
+     "en": "How do you untie the knot?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Criar um terceiro módulo que chama os dois",
+       "en": "Create a third module that calls both"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "As duas setas continuam lá, e agora há mais uma peça para manter. Tente outra saída.",
+       "en": "Both arrows are still there, and now there is one more piece to maintain. Try another way."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Pagamentos só avisa “pago”, e Reservas escuta",
+       "en": "Payments only announces “paid”, and Bookings listens"
+      },
+      "certa": true,
+      "porque": {
+       "pt": "Isso. O ciclo some. O custo: o aviso pode atrasar, e é preciso saber lidar com isso.",
+       "en": "That's it. The cycle is gone. The cost: the notice can be late, and you need to handle that."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Juntar os dois num módulo só",
+       "en": "Merge both into one module"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "O nó não some, só fica escondido dentro de um bloco maior. Tente outra saída.",
+       "en": "The knot does not go away, it just hides inside a bigger block. Try another way."
+      }
+     }
+    ]
+   },
+   {
+    "arte": "leitura-2",
+    "arte_fim": "leitura-2b",
+    "situacao": {
+     "pt": "São três pessoas na equipe e duzentas reservas por dia. O Bento desenhou doze serviços separados.",
+     "en": "There are three people on the team and two hundred bookings a day. Bento drew twelve separate services."
+    },
+    "situacao_fim": {
+     "pt": "Um prédio só, com paredes entre os módulos e portas bem definidas.",
+     "en": "A single building, with walls between modules and well defined doors."
+    },
+    "pergunta": {
+     "pt": "Qual planta cabe nesta cidade?",
+     "en": "Which plan fits this city?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Um sistema só, com módulos bem separados",
+       "en": "A single system, with well separated modules"
+      },
+      "certa": true,
+      "porque": {
+       "pt": "Isso. Três pessoas conseguem cuidar dele. O custo: tudo é publicado junto. Se um módulo crescer muito, a parede já está pronta para separar.",
+       "en": "That's it. Three people can look after it. The cost: everything ships together. If a module grows a lot, the wall is ready to split it."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Os doze serviços, para já nascer grande",
+       "en": "The twelve services, to start out big"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "São doze coisas para publicar, vigiar e consertar, com três pessoas. Tente outra saída.",
+       "en": "That is twelve things to ship, watch and repair, with three people. Try another way."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Um sistema só, sem nenhuma divisão",
+       "en": "A single system, with no divisions"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "Começa rápido, mas em um ano ninguém sabe onde mexer. Tente outra saída.",
+       "en": "It starts fast, but in a year nobody knows where to touch. Try another way."
+      }
+     }
+    ]
+   },
+   {
+    "arte": "leitura-3",
+    "arte_fim": "leitura-3b",
+    "situacao": {
+     "pt": "O provedor de pagamentos saiu do ar. Quem tenta reservar vê um erro e perde tudo o que preencheu.",
+     "en": "The payments provider went down. Anyone trying to book sees an error and loses everything they filled in."
+    },
+    "situacao_fim": {
+     "pt": "A reserva fica guardada na fila e é cobrada quando Pagamentos voltar.",
+     "en": "The booking waits in the queue and is charged when Payments comes back."
+    },
+    "pergunta": {
+     "pt": "Como a cidade continua funcionando?",
+     "en": "How does the city keep running?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Repetir o pedido sem parar até responder",
+       "en": "Repeat the request nonstop until it answers"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "Mil pedidos repetidos atrapalham ainda mais quem está tentando voltar. Tente outra saída.",
+       "en": "A thousand repeated requests make it even harder to recover. Try another way."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Confirmar como paga e ver depois",
+       "en": "Confirm as paid and check later"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "Aí a cidade promete um dinheiro que ninguém recebeu. Tente outra saída.",
+       "en": "Then the city promises money nobody received. Try another way."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Guardar como “aguardando pagamento” e cobrar na volta",
+       "en": "Store as “awaiting payment” and charge later"
+      },
+      "certa": true,
+      "porque": {
+       "pt": "Isso. Pagamentos caiu, mas Reservas continua de pé. O custo: explicar para a pessoa que a confirmação vem depois.",
+       "en": "That's it. Payments is down, but Bookings still stands. The cost: telling people that confirmation comes later."
+      }
+     }
+    ]
+   }
+  ],
+  "fim": {
+   "titulo": {
+    "pt": "Planta aprovada",
+    "en": "Plan approved"
+   },
+   "texto": {
+    "pt": "Falta uma coisa: escrever por que você escolheu assim e o que recusou. Esse registro se chama ADR, e no jogo você defende o seu diante do Mestre Celso.",
+    "en": "One thing is missing: writing down why you chose this and what you turned down. That record is called an ADR, and in the game you defend yours before Master Celso."
+   }
+  }
+ }
 }

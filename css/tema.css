@@ -63,3 +63,21 @@ h1 { font-weight: 700; letter-spacing: -.03em; }
 .placa { border-radius: 6px; background: #0d2a31; box-shadow: 0 0 0 2px #8fd3d6, 0 24px 60px rgba(0,0,0,.3); background-image: linear-gradient(rgba(143,211,214,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(143,211,214,.06) 1px, transparent 1px); background-size: 24px 24px; }
 .hero-txt { border-radius: 6px; box-shadow: 0 0 0 1px rgba(143, 211, 214, .4); }
 .c-n { border-radius: 8px; }
+
+/* ---------- Mapa, pergunta e personagens deste curso ---------- */
+/* planta da cidade: obras em elevação nos lotes, nome em etiqueta de desenho técnico */
+.trilha { display: none; } .mapa-moldura { border-radius: 4px; }
+.com-lugares .no { width: 164px; background: none; box-shadow: none !important; } .com-lugares .no .lugar { width: 118px; }
+.com-lugares .no-nome { font: 700 1rem/1.2 var(--mono); padding: 4px 10px; margin-top: 3px; background: #f3ecdc; color: #0d2a31; border-radius: 0; box-shadow: none; }
+.com-lugares .no { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; row-gap: 3px; } .com-lugares .no .lugar { flex: none; margin: 0 13px; } .com-lugares .no-nome { margin-top: 0; order: 2; } .com-lugares .no-n { order: 1; position: static; height: auto; min-width: 0; font: 700 1rem/1.2 var(--mono); padding: 4px 7px; background: #0d2a31; color: #8fd3d6; border-radius: 0; box-shadow: inset 0 0 0 2px #f3ecdc; }
+.com-lugares .no[aria-pressed="true"] .no-nome { background: #f2a65a; color: #0d2a31; box-shadow: 0 0 0 3px #0d2a31, 0 0 0 5px #f2a65a; } .com-lugares .no[aria-pressed="true"] .no-n { background: #0d2a31; color: #f5b778; box-shadow: 0 0 0 3px #0d2a31, 0 0 0 5px #f2a65a; }
+.atos-rot .ato-rot { background: #0d2a31; border: 2px solid #f2a65a; border-radius: 0; padding: 6px 14px; box-shadow: none; color: #f3ecdc; white-space: nowrap; } .atos-rot .ato-rot b { color: #f5b778; } .atos-rot .ato-nome { color: #f3ecdc; font-weight: 700; text-shadow: none; }
+/* prancheta: planta grande à esquerda, saídas à direita */
+.pg-rodada { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } .pg-tela { background: #113841; border: 2px solid #8fd3d6; border-radius: 0; padding: 20px; }
+.pg-aviso { text-align: left; margin: 0 0 12px; font: 700 1.05rem var(--mono); color: #8fd3d6; } .pg-situacao { font-size: 1.2rem; }
+.pg-op { border-radius: 4px; } .pg-balao { border-radius: 4px; background: #113841; box-shadow: inset 0 0 0 2px #4fa3a8; } .pg-fala { grid-template-columns: 170px 1fr; } .pg-guia { background: none; }
+/* prancha de aves: as três na mesma linha de terra, com ficha embaixo */
+.palco-arte { display: none; } .p-desc { background: none; }
+.pers li { text-align: left; } .pers li .p-rosto { width: 100% !important; max-width: none; height: 320px; box-sizing: border-box; margin: 0 0 16px; padding: 20px 16px 14px; background: linear-gradient(rgba(143, 211, 214, .1) 1px, transparent 1px) 0 0/20px 20px, linear-gradient(90deg, rgba(143, 211, 214, .1) 1px, transparent 1px) 0 0/20px 20px, #113841; border: 2px solid #8fd3d6; border-radius: 0; filter: none; animation: none; display: flex; align-items: flex-end; } .pers li:nth-child(2) .p-rosto { padding-top: 90px; }
+.pers .p-papel { color: #8fd3d6; background: none; box-shadow: none; padding: 0; } .pers li .p-desc { padding: 0; margin: 0; max-width: none; } .pers h3 { color: #f5b778; }
+@media (max-width: 880px) { .com-lugares .no { width: 164px; } .com-lugares .no .lugar { width: 116px; } .pg-rodada { grid-template-columns: minmax(0, 1fr); } .pg-tela { padding: 14px; } .pg-fala { grid-template-columns: 100px 1fr; } .pers li .p-rosto { height: 290px; } }
