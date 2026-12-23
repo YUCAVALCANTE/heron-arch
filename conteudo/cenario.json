@@ -1,7 +1,13 @@
 {
  "hero": {
   "lado": "esquerda",
-  "widget": false
+  "widget": false,
+  "celular": {
+   "x": 533,
+   "y": 117,
+   "w": 907,
+   "h": 698
+  }
  },
  "divisor": "M0 80 V52 H90 V30 H150 V46 H230 V18 H290 V40 H380 V26 H430 V50 H520 V22 H600 V44 H680 V12 H730 V36 H820 V28 H900 V48 H980 V20 H1060 V40 H1130 V30 H1210 V50 H1290 V16 H1350 V38 H1440 V80Z",
  "guia": "p-heron",
