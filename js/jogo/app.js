@@ -190,7 +190,7 @@ function telaMundo(n) {
       h('section', { class: 'mundo-cab' },
         h('span', { class: 'mundo-predio', 'aria-hidden': 'true' }, h('img', { src: `img/predio-${String(m.numero).padStart(2, '0')}.webp`, alt: '', width: 200, height: 310 })),
         h('div', { class: 'mundo-tit' },
-          h('p', { class: 'kicker' }, `${L(`Distrito\u00a0${m.ato}`, `District\u00a0${m.ato}`)}\u00a0·\u00a0${tx(ato.nome).replace(/ /g, '\u00a0')} `, h('span', { class: 'sem-quebra' }, `·\u00a0${t('mundo', { n: m.numero }).replace(/ /g, '\u00a0')}`)),
+          h('p', { class: 'kicker' }, `${L(`Distrito\u00a0${m.ato}`, `District\u00a0${m.ato}`)}\u00a0·\u00a0${tx(ato.nome).replace(/ /g, '\u00a0')} `, h('span', { class: 'sem-quebra' }, h('span', { class: 'sep' }, '·\u00a0'), t('mundo', { n: m.numero }).replace(/ /g, '\u00a0'))),
           h('h1', { tabindex: '-1' }, h('span', { lang: 'en' }, m.nome), h('small', {}, tx(m.tema))),
           rico(m.missao, 'p', { class: 'lead' }))),
       h('section', { class: 'mundo-sabe ficha-nota' }, h('h2', {}, t('vaiSaber')), rico(m.sabe)),
@@ -262,7 +262,7 @@ function chaoComHeron(estado, texto) {
     const ob = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { ob.disconnect(); setTimeout(() => vivo.reagir(estado), 300); } }, { threshold: .6 });
     ob.observe(vivo.el);
   }
-  return h('div', { class: 'chao-heron chao-planta' }, texto ? h('p', { class: 'balao balao-chao' }, texto) : null, vivo.el);
+  return h('div', { class: 'chao-heron chao-planta' }, h('div', { class: 'mundo-heron' }, texto ? h('p', { class: 'balao balao-chao' }, texto) : null, vivo.el));
 }
 
 // ---------- carimbos: aprovações que o jogo consegue ver você conquistar, numa folha da prancha ----------

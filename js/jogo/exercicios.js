@@ -332,7 +332,7 @@ function labGrafo(ex) {
     });
     figura.replaceChildren(desenharGrafo(ex.nos, arestas, { alerta: noCiclo, destaque: ex.meta.nucleo, roda: true }), legendaGrafo());
     const itens = [];
-    if (ex.meta.sem_ciclo) itens.push([!r.ciclo, r.ciclo ? L(`Ciclo: ${[...r.ciclo, r.ciclo[0]].map(id => nomeNo(ex, id)).join(' → ')}`, `Cycle: ${[...r.ciclo, r.ciclo[0]].map(id => nomeNo(ex, id)).join(' → ')}`) : L('Nenhum ciclo', 'No cycle')]);
+    if (ex.meta.sem_ciclo) itens.push([!r.ciclo, r.ciclo ? L(`Ciclo: ${[...r.ciclo, r.ciclo[0]].map(id => nomeNo(ex, id)).join('\u00a0→ ')}`, `Cycle: ${[...r.ciclo, r.ciclo[0]].map(id => nomeNo(ex, id)).join('\u00a0→ ')}`) : L('Nenhum ciclo', 'No cycle')]);
     for (const [a, b] of ex.meta.manter || []) {
       const perdeu = r.motivos.includes(`perdeu ${a}-${b}`);
       itens.push([!perdeu, perdeu ? L(`${nomeNo(ex, a)} e ${nomeNo(ex, b)} pararam de conversar`, `${nomeNo(ex, a)} and ${nomeNo(ex, b)} stopped talking`) : L(`${nomeNo(ex, a)} e ${nomeNo(ex, b)} seguem conversando`, `${nomeNo(ex, a)} and ${nomeNo(ex, b)} still talk`)]);

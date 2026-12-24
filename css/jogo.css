@@ -1228,3 +1228,34 @@ html[lang="en"] :checked + .chave-txt::before { content: "ON"; }
   .carimbo-ok { top: auto; bottom: 8px; left: 50%; transform: translateX(-50%) rotate(-10deg); }
   .mundo-chao { justify-content: center; }
 }
+
+/* =====================================================================================================
+   Rodada 7 do crítico
+   ===================================================================================================== */
+.chao-heron { display: flex; justify-content: flex-end; }
+.chao-heron .mundo-heron { width: 340px; }
+.chao-heron .balao-chao { margin: 0 0 -6px; max-width: 300px; align-self: stretch; }
+.chao-heron .balao-chao::after { left: auto; right: 70px; }
+.foco-lado .lado-base .balao { max-width: none; }
+.painel-op dd.neutro small { font: 600 .95rem var(--sans) !important; color: var(--marfim); }
+.obras-diario img { width: 34px; filter: brightness(2.2) contrast(1.2); }
+.obras-diario h2 small { font-size: .875rem !important; }
+@media (max-width: 760px) {
+  .sem-quebra { display: block; }
+  .sem-quebra .sep { display: none; }
+  .lab-sistema .lab-grade > figure { order: -1; }
+  .linha-tempo li.marco-vao { padding-left: 13px; }
+  .linha-tempo li.marco-vao::after { left: -16px; width: 8px; }
+  .projeto-marcas { flex-direction: row; white-space: nowrap; font-size: .66rem; gap: 3px; }
+  .chao-heron .mundo-heron { width: 260px; }
+  .chao-heron .balao-chao { margin: 0 0 -6px; max-width: none; }
+  .chao-heron .balao-chao::after { right: 56px; }
+  /* o ajudante de pé num chão hachurado, como nas outras cenas */
+  .fala-chao { padding-bottom: 9px; }
+  .fala-chao::after { left: auto; right: 4px; width: 170px; bottom: 0; height: 9px; background: repeating-linear-gradient(-55deg, rgba(239, 230, 209, .5) 0 1.5px, transparent 1.5px 7px); border-top: 2px solid var(--marfim); }
+  .fala-corpo, .fala-bento .fala-corpo { width: 86px; }
+  .fala-celso .fala-corpo, .fala-celso-junto { width: 70px; }
+}
+.painel-op dd.neutro { display: block; white-space: nowrap; }
+.painel-op dd.neutro small { display: block !important; white-space: nowrap; }
+@media (max-width: 760px) { .fala { margin-top: -14px; } }
