@@ -1296,3 +1296,5 @@ html[lang="en"] :checked + .chave-txt::before { content: "ON"; }
   .lado-base { padding-bottom: 26px; }
 }
 @media (min-width: 761px) { .lado-base .heron-viva.no-palco { width: 190px; } .lado-base { margin-top: 6px; } }
+@media (min-width: 761px) { .fala-chao .fala-celso-junto { margin-bottom: 6px; } }
+@media (max-width: 760px) { .fala-chao { margin-bottom: 14px; } }
