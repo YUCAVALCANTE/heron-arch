@@ -26,7 +26,7 @@ export function proximaMissao(C) {
 export function dominio(C, id) {
   const m = E.estado().missoes[id], mi = C.missoes[id];
   if (!m?.concluida) return 0;
-  const etapas = mi.etapas.map((_, i) => m.etapas[i]);
+  const etapas = mi.etapas.map((_, i) => (m.etapas || [])[i]);
   if (etapas.some(e => !e || e.demo)) return 1;
   if (!m.transf || m.transf.demo || m.transf.pista > 0) return 2;
   return 3;

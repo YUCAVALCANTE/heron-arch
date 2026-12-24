@@ -83,8 +83,8 @@ function telaInicio() {
   const prox = proximaMissao(C);
   const nv = E.nivel();
   const novo = !Object.keys(st.missoes).length;
+  // na capa ela aponta o ciclo (a pergunta da cena é "quem depende de quem?"): nada de comemorar um alerta
   const vivo = heronVivo({ classe: 'na-cena' });
-  setTimeout(() => vivo.reagir('feliz'), 900);
   const lg = getLang() === 'en' ? 'en' : 'pt';
   const cena = h('figure', { class: 'cena' }, h('div', { class: 'cena-in' }, h('div', { class: 'cena-quadro' },
     h('img', { class: 'cena-fundo', src: `img/cena-fundo-${lg}.webp`, width: 1440, height: 860, alt: L('Planta de serviços da prefeitura de Atrium, em azul de cianotipia: os prédios Agenda, Reservas, Pagamentos e Avisos, com Reservas, Pagamentos e Avisos fora do ar e ligados por setas laranja num ciclo; Inscrições ainda em obra. O Mestre Celso, uma cegonha-maguari de capacete, conta que Reservas caiu às 18h02 e levou os outros junto; o Bento, um martim-pescador, se assusta no telhado da Agenda; a Heron, uma garça-moura, aponta o ciclo e pergunta quem depende de quem.', 'Atrium city hall\'s service plan, in cyanotype blue: the Schedule, Bookings, Payments and Notices buildings, with Bookings, Payments and Notices down and linked by orange arrows in a cycle; Enrolment still under construction. Master Celso, a maguari stork in a hard hat, says Bookings went down at 6:02 pm and took the others with it; Bento, a kingfisher, is startled on the Schedule roof; Heron, a cocoi heron, points at the cycle and asks who depends on whom.') }),
@@ -107,15 +107,17 @@ function telaInicio() {
   nivelBarra.style.width = `${(nivelFrac * 100).toFixed(0)}%`; // pelo CSSOM: a CSP não deixa atributo style
   // o placar é o carimbo da folha: a mesma grade de quadros do carimbo de uma planta
   const placar = h('section', { class: 'placar carimbo', 'aria-label': L('Seu placar', 'Your score') },
-    h('p', { class: 'carimbo-tit' }, L('Prefeitura de Atrium · ficha da arquiteta', 'Atrium city hall · architect\'s record')),
+    h('span', { class: 'fita fita-a', 'aria-hidden': 'true' }), h('span', { class: 'fita fita-b', 'aria-hidden': 'true' }),
+    h('div', { class: 'carimbo-grade' },
+    h('p', { class: 'carimbo-tit' }, h('span', { class: 'so-largo' }, L('Prefeitura de Atrium · ', 'Atrium city hall · ')), L('Ficha da arquiteta', 'Architect\'s record')),
     h('dl', {},
-      h('div', {}, h('dt', {}, t('xp')), h('dd', {}, String(st.xp || 0))),
+      h('div', {}, h('dt', {}, t('xp')), h('dd', {}, String(st.xp || 0), h('small', {}, L('pontos de experiência', 'experience points')))),
       h('div', {}, h('dt', {}, t('nivel')), h('dd', {}, `${nv.n}`, h('small', {}, t(`nivelNome${nv.n}`)))),
-      h('div', {}, h('dt', {}, t('sequencia')), h('dd', {}, String(E.sequencia())))),
+      h('div', {}, h('dt', {}, t('sequencia')), h('dd', {}, String(E.sequencia()), h('small', {}, E.sequencia() ? L('não deixe parar', 'keep it going') : L('comece hoje', 'start today'))))),
     h('div', { class: 'nivel-cota', 'aria-hidden': 'true' }, nivelBarra),
     h('div', { class: 'meta' }, h('span', { id: 'meta-rot' }, t('meta')),
       h('div', { class: 'seg', role: 'group', 'aria-labelledby': 'meta-rot' }, [2, 3, 5].map(n => h('button', { type: 'button', 'aria-pressed': String(meta === n), onclick: () => { E.definirMeta(meta === n ? 0 : n); rota(); } }, L(`${n} dias`, `${n} days`)))),
-      meta ? h('p', { class: 'small' }, t('metaDias', { a: Math.min(E.diasNaSemana(), meta), b: meta })) : null));
+      meta ? h('p', { class: 'small' }, t('metaDias', { a: Math.min(E.diasNaSemana(), meta), b: meta })) : null)));
   const dev = itensDevidos(C).length;
   const conq = calcularConquistas(C, st);
   // prancheta: etiquetas de planta presas na borda, cada uma um atalho
@@ -125,19 +127,23 @@ function telaInicio() {
     atalho('#/diario', 'folha', t('diario'), t('diarioTx', { n: totalFeitas(C) })),
     atalho('#/conquistas', 'carimbo', t('conquistas'), t('conquistasTx', { a: conq.filter(c => c.ganha).length, b: conq.length })),
     atalho('#/diagnostico', 'alvo', t('jaSei'), t('jaSeiTx')),
-    atalho('#/certificado', 'estrela', t('certificado'), t('certificadoTx', { a: totalFeitas(C), b: C.ordem.length }))));
-  limpar(raiz).append(h('div', { class: 'casa' }, cena, h('div', { class: 'casa-faixa' }, entrada, placar), prancheta, mapaCidade(), rodape()));
+    atalho('#/certificado', 'estrela', t('certificado'), t('certificadoTx', { a: totalFeitas(C), b: C.ordem.length })),
+    atalho('ementa/', 'mapa', L('Ementa', 'Syllabus'), L('Os 12 mundos, mundo a mundo', 'The 12 worlds, one by one'))));
+  // no computador a cena e a folha de entrada dividem o primeiro quadro (título e botão sempre à vista); o carimbo vem logo abaixo
+  limpar(raiz).append(h('div', { class: 'casa' }, h('div', { class: 'casa-abre' }, cena, entrada), placar, prancheta, mapaCidade(), rodape()));
 }
 
 // ---------- a planta da cidade: cada ato é um distrito; cada mundo, um prédio (em obra até abrir) ----------
 function mapaCidade() {
   const projetoFeito = C.projeto && E.estado().missoes[C.projeto.id]?.concluida;
   const tudo = totalFeitas(C) >= C.ordem.length;
+  const prox = proximaMissao(C);
+  const atual = prox ? C.mundos.find(m => m.missoes.includes(prox))?.numero : null;
   const projeto = () => {
-    const cls = `predio projeto${tudo ? '' : ' travado'}${projetoFeito ? ' completo' : ''}`;
+    const cls = `predio projeto${tudo ? '' : ' travado'}${projetoFeito ? ' completo' : ''}${tudo && !projetoFeito ? ' atual' : ''}`;
     const corpo = [h('span', { class: 'predio-img', 'aria-hidden': 'true' }, h('img', { src: `img/predio-projeto${tudo ? '' : '-obra'}.webp`, alt: '', width: 200, height: 310, loading: 'lazy' }),
-      projetoFeito ? h('span', { class: 'carimbo-ok' }, L('Aprovado', 'Approved')) : null),
-      h('span', { class: 'predio-placa' }, h('span', { class: 'predio-num' }, L('Final', 'Final')), h('span', { class: 'predio-nome' }, L('Inscrições', 'Enrolment')), h('span', { class: 'predio-tema' }, tx(C.projeto.titulo))),
+      projetoFeito ? h('span', { class: 'carimbo-ok' }, L('Aprovado', 'Approved')) : null, tudo && !projetoFeito ? aqui() : null),
+      h('span', { class: 'predio-placa' }, h('span', { class: 'predio-num' }, '13'), h('span', { class: 'predio-nome', lang: 'en' }, 'Enrolment'), h('span', { class: 'predio-tema' }, L('Projeto final: inscrições', 'Final project: enrolment'))),
       h('span', { class: 'visualmente-oculto' }, `. ${tudo ? L('Projeto final', 'Final project') : L('Abre quando todas as missões estiverem concluídas', 'Opens when every mission is complete')}`)];
     return h('li', { class: cls, 'data-projeto': '' }, tudo ? h('a', { href: '#/projeto' }, corpo) : h('span', { class: 'predio-in', 'aria-disabled': 'true' }, corpo));
   };
@@ -145,21 +151,23 @@ function mapaCidade() {
     h('div', { class: 'mapa-cab' }, h('h2', { id: 'mapa-t' }, t('estante')), h('p', { class: 'sub' }, t('estanteTx'))),
     h('div', { class: 'distritos' }, C.atos.map((a, ai) => h('section', { class: `distrito ato-${ai + 1}`, 'aria-labelledby': `ato-${ai + 1}` },
       h('h3', { id: `ato-${ai + 1}`, class: 'distrito-placa' }, h('span', {}, L(`Distrito ${ai + 1}`, `District ${ai + 1}`)), ' ', tx(a.nome)),
-      h('ul', { class: 'predios' }, C.mundos.filter(m => m.ato === ai + 1).map(predio),
+      h('ul', { class: 'predios' }, C.mundos.filter(m => m.ato === ai + 1).map(m => predio(m, m.numero === atual)),
         ai === C.atos.length - 1 && C.projeto ? projeto() : null)))));
 }
 
-function predio(m) {
+// o prédio da próxima missão ganha a placa "você está aqui" e o Bento de pé na calçada, ao lado da porta
+const aqui = () => [h('span', { class: 'aqui' }, L('Você está aqui', 'You are here')), h('img', { class: 'aqui-bento', src: 'img/bento-normal.webp', alt: '', width: 330, height: 310, loading: 'lazy' })];
+function predio(m, ehAtual) {
   const lib = mundoLiberado(C, m);
   const f = feitasNoMundo(m), n = m.missoes.length;
   const marcas = h('span', { class: 'predio-marcas', 'aria-hidden': 'true' }, m.missoes.map(id => h('i', { class: situacao(C, id) === 'concluida' ? 'cheia' : '' })));
   const corpo = [
     h('span', { class: 'predio-img', 'aria-hidden': 'true' }, h('img', { src: lib ? `img/predio-${String(m.numero).padStart(2, '0')}.webp` : 'img/predio-obra.webp', alt: '', width: 200, height: 310, loading: 'lazy' }),
-      f === n ? h('span', { class: 'carimbo-ok' }, L('Pronto', 'Done')) : null),
+      f === n ? h('span', { class: 'carimbo-ok' }, L('Pronto', 'Done')) : null, ehAtual ? aqui() : null),
     h('span', { class: 'predio-placa' }, h('span', { class: 'predio-num' }, String(m.numero).padStart(2, '0')), h('span', { class: 'predio-nome', lang: 'en' }, m.nome),
       h('span', { class: 'predio-tema' }, tx(m.tema)), marcas),
     h('span', { class: 'visualmente-oculto' }, `. ${lib ? t('missoesDe', { a: f, b: n }) : t('travado', { n: m.numero - 1 })}`)];
-  return h('li', { class: `predio${lib ? '' : ' travado'}${f === n ? ' completo' : f ? ' meio' : ''}`, 'data-mundo': m.numero },
+  return h('li', { class: `predio${lib ? '' : ' travado'}${f === n ? ' completo' : f ? ' meio' : ''}${ehAtual ? ' atual' : ''}`, 'data-mundo': m.numero },
     lib ? h('a', { href: `#/mundo/${m.numero}` }, corpo) : h('span', { class: 'predio-in', 'aria-disabled': 'true' }, corpo));
 }
 
@@ -202,46 +210,57 @@ function telaMundo(n) {
   raiz.querySelector('h1').focus();
 }
 
-// ---------- diário de obra: as regras das missões concluídas, uma folha por prédio ----------
+// ---------- diário de obra: as regras das missões concluídas, uma folha por prédio (os que faltam, em obra) ----------
 function telaDiario() {
   const feitas = C.ordem.filter(id => E.estado().missoes[id]?.concluida);
-  limpar(raiz).append(h('div', { class: 'volume' },
+  const falta = C.ordem.length - feitas.length;
+  const fitas = () => [h('span', { class: 'fita fita-a', 'aria-hidden': 'true' }), h('span', { class: 'fita fita-b', 'aria-hidden': 'true' })];
+  const folha = m => {
+    const minhas = m.missoes.filter(id => feitas.includes(id));
+    const num = String(m.numero).padStart(2, '0');
+    const cab = h('div', { class: 'diario-cab' },
+      h('img', { class: 'diario-predio', src: minhas.length ? `img/predio-${num}.webp` : 'img/predio-obra.webp', alt: '', width: 200, height: 310, loading: 'lazy' }),
+      h('h2', {}, h('span', { class: 'placa-n' }, num), ' ', h('span', { lang: 'en' }, m.nome), h('small', {}, tx(m.tema))));
+    if (!minhas.length) return h('section', { class: 'folha folha-diario em-obra', id: `diario-${m.numero}` }, cab,
+      h('p', { class: 'obra-tx' }, L('Em obra: as regras deste prédio aparecem quando você concluir as missões dele.', 'Under construction: this building\'s rules show up when you finish its missions.')));
+    return h('section', { class: 'folha folha-diario', id: `diario-${m.numero}` }, fitas(), cab,
+      h('ul', {}, minhas.map(id => h('li', {}, h('b', {}, tx(C.missoes[id].titulo)), rico(C.missoes[id].regra, 'span')))));
+  };
+  limpar(raiz).append(h('div', { class: 'volume largo' },
     h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
     h('article', { class: 'diario' }, h('h1', { tabindex: '-1' }, t('diario')),
       h('p', { class: 'sub' }, L('Cada missão concluída anota a sua regra na folha do prédio, como nota de obra.', 'Each mission you complete writes its rule on the building\'s sheet, like a site note.')),
-      feitas.length ? h('div', { class: 'folhas-diario' }, C.mundos.filter(m => m.missoes.some(id => feitas.includes(id))).map(m => h('section', { class: 'folha folha-diario' },
-        h('img', { class: 'diario-predio', src: `img/predio-${String(m.numero).padStart(2, '0')}.webp`, alt: '', width: 200, height: 310, loading: 'lazy' }),
-        h('h2', {}, h('span', { class: 'placa-n' }, String(m.numero).padStart(2, '0')), ' ', h('span', { lang: 'en' }, m.nome), h('small', {}, tx(m.tema))),
-        h('ul', {}, m.missoes.filter(id => feitas.includes(id)).map(id => h('li', {}, h('b', {}, tx(C.missoes[id].titulo)), rico(C.missoes[id].regra, 'span')))))))
-        : h('div', { class: 'vazio folha' }, retrato('heron'),
-          h('p', {}, L('O diário ainda está vazio. Cada missão concluída deixa aqui a sua regra.', 'The journal is still empty. Each mission you complete leaves its rule here.')))),
-    chaoComHeron(feitas.length ? 'feliz' : 'pensa'),
+      h('nav', { class: 'indice', 'aria-label': L('Prédios', 'Buildings') }, h('ol', {}, C.mundos.map(m => h('li', { class: m.missoes.some(id => feitas.includes(id)) ? '' : 'obra' },
+        h('a', { href: `#diario-${m.numero}`, onclick: e => { e.preventDefault(); document.getElementById(`diario-${m.numero}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 'aria-label': `${String(m.numero).padStart(2, '0')} · ${m.nome}` }, String(m.numero).padStart(2, '0')))))),
+      h('div', { class: 'folhas-diario' }, C.mundos.map(folha))),
+    chaoComHeron(feitas.length ? 'feliz' : 'pensa', falta ? L(`Faltam ${falta} regras para fechar a planta.`, `${falta} rules to go before the plan is complete.`) : L('A planta inteira está anotada. Bela obra!', 'The whole plan is written down. Fine work!')),
     rodape()));
   raiz.querySelector('h1').focus();
 }
 
-// a Heron no chão hachurado do fim da página (diário e carimbos); reage quando você chega até ela
-function chaoComHeron(estado) {
+// a Heron no chão hachurado do fim da página (diário e carimbos), com uma fala sobre o que falta; reage quando você chega até ela
+function chaoComHeron(estado, texto) {
   const vivo = heronVivo({ classe: 'no-chao', repouso: 'normal' });
   if (estado && 'IntersectionObserver' in window) {
     const ob = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { ob.disconnect(); setTimeout(() => vivo.reagir(estado), 300); } }, { threshold: .6 });
     ob.observe(vivo.el);
   }
-  return h('div', { class: 'chao-heron chao-planta' }, vivo.el);
+  return h('div', { class: 'chao-heron chao-planta' }, texto ? h('p', { class: 'balao balao-chao' }, texto) : null, vivo.el);
 }
 
-// ---------- carimbos: aprovações que o jogo consegue ver você conquistar ----------
+// ---------- carimbos: aprovações que o jogo consegue ver você conquistar, numa folha da prancha ----------
 function telaConquistas() {
   const lista = calcularConquistas(C, E.estado());
   const n = lista.filter(c => c.ganha).length;
-  limpar(raiz).append(h('div', { class: 'volume' },
+  limpar(raiz).append(h('div', { class: 'volume largo' },
     h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
     h('article', { class: 'selos-pag' }, h('h1', { tabindex: '-1' }, t('conquistas')),
       h('p', { class: 'sub' }, L(`Carimbos por coisas que o jogo consegue ver você fazer. Não liberam nada: só ficam na folha. ${n} de ${lista.length} carimbados.`, `Stamps for things the game can see you do. They unlock nothing: they just stay on the sheet. ${n} of ${lista.length} stamped.`)),
-      h('ul', { class: 'selos' }, lista.map(c => h('li', { class: c.ganha ? 'ganho' : '' }, selo(c, c.ganha),
-        h('p', { class: 'selo-nome' }, L(c.nome.pt, c.nome.en)), h('p', { class: 'small' }, L(c.desc.pt, c.desc.en)),
-        h('p', { class: 'selo-prog' }, c.ganha ? L('Carimbado', 'Stamped') : `${c.a}/${c.b}`))))),
-    chaoComHeron(n ? 'feliz' : null),
+      h('div', { class: 'folha folha-selos' }, h('span', { class: 'fita fita-a', 'aria-hidden': 'true' }), h('span', { class: 'fita fita-b', 'aria-hidden': 'true' }),
+        h('ul', { class: 'selos' }, lista.map(c => h('li', { class: c.ganha ? 'ganho' : '' }, selo(c, c.ganha),
+          h('p', { class: 'selo-nome' }, L(c.nome.pt, c.nome.en)), h('p', { class: 'small selo-desc' }, L(c.desc.pt, c.desc.en)),
+          h('p', { class: 'selo-prog' }, c.ganha ? L('Carimbado', 'Stamped') : `${c.a}/${c.b}`)))))),
+    chaoComHeron(n ? 'feliz' : null, n < lista.length ? L(`Faltam ${lista.length - n} carimbos. Nenhum libera nada: são só para você ver o caminho.`, `${lista.length - n} stamps to go. None of them unlocks anything: they just show the way.`) : L('Todos os carimbos na folha!', 'Every stamp on the sheet!')),
     rodape()));
   raiz.querySelector('h1').focus();
 }

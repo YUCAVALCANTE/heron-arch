@@ -24,7 +24,8 @@ export function contexto(c) {
   if (c.tipo === 'fluxo') return fluxo(c);
   if (c.tipo === 'codigo') return h('figure', { class: 'codigo' }, c.titulo ? h('figcaption', {}, tx(c.titulo)) : null,
     h('pre', { tabindex: '0', 'aria-label': tx(c.titulo) || L('Trecho de código', 'Code excerpt') }, h('code', { lang: 'en' }, tx(c.texto))));
-  if (c.tipo === 'grafo') return h('figure', { class: 'planta-grafo' }, desenharGrafo(c.nos, c.arestas.map(a => ({ de: a.de, para: a.para, tipo: a.tipo }))),
+  // no celular o desenho rola para o lado: precisa receber foco pelo teclado
+  if (c.tipo === 'grafo') return h('figure', { class: 'planta-grafo', tabindex: '0', 'aria-label': L('Diagrama de dependências', 'Dependency diagram') }, desenharGrafo(c.nos, c.arestas.map(a => ({ de: a.de, para: a.para, tipo: a.tipo }))),
     c.legenda ? h('figcaption', {}, tx(c.legenda)) : null);
   return null;
 }
@@ -187,38 +188,46 @@ export function montarExercicio(ex) {
 
 // ---------- desenho de dependências (planta) ----------
 // arestas: { de, para, tipo: 'chamada' | 'evento' | 'dado', alerta }; a seta sai de quem depende (chamada) ou de quem publica (evento)
-const LARG = 118, ALT = 36;
+const ALT = 52, FUNDO = 8;
+let LARG = 124;
 export function desenharGrafo(nos, arestas, opcoes = {}) {
-  const n = nos.length, W = 520, H = n > 4 ? 340 : 280, cx = W / 2, cy = H / 2;
-  const rx = W / 2 - LARG / 2 - 14, ry = H / 2 - ALT / 2 - 14;
+  // no celular a prancha é estreita e alta, para os nomes ficarem do tamanho do texto sem rolar para o lado
+  const estreito = typeof matchMedia === 'function' && matchMedia('(max-width: 760px)').matches;
+  LARG = estreito ? 108 : 124;
+  const n = nos.length, W = estreito ? 340 : 540, H = estreito ? (n > 4 ? 470 : 400) : (n > 4 ? 370 : 310), cx = W / 2, cy = H / 2 + 4;
+  const rx = W / 2 - LARG / 2 - 16, ry = H / 2 - ALT / 2 - 18;
   const pos = new Map(nos.map((no, i) => {
     const ang = -Math.PI / 2 + i * 2 * Math.PI / n;
     return [no.id, { x: cx + rx * Math.cos(ang), y: cy + ry * Math.sin(ang) }];
   }));
   const idSeta = novoId('seta'), idAlerta = novoId('seta');
   const marca = (id, cls) => s('marker', { id, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, s('path', { d: 'M0,0 L10,5 L0,10 z', class: cls }));
-  const corte = (a, b) => { // ponto onde a linha de a para b sai do retângulo de b
+  const corte = (a, b, folga) => { // ponto onde a linha que vem de a encosta na fachada de b
     const dx = a.x - b.x, dy = a.y - b.y;
-    const t = Math.min((LARG / 2 + 4) / Math.abs(dx || 1e-6), (ALT / 2 + 4) / Math.abs(dy || 1e-6));
+    const t = Math.min((LARG / 2 + folga) / Math.abs(dx || 1e-6), (ALT / 2 + folga) / Math.abs(dy || 1e-6));
     return { x: b.x + dx * t, y: b.y + dy * t };
   };
-  const pares = new Set(arestas.map(a => `${a.de}>${a.para}`));
+  // setas curvas, como as da cena: cada uma arqueia para o seu lado esquerdo, então ida e volta nunca se sobrepõem
   const linhas = arestas.map(a => {
     const p = pos.get(a.de), q = pos.get(a.para);
-    let A = corte(q, p), B = corte(p, q);
-    if (pares.has(`${a.para}>${a.de}`)) { // ida e volta: afasta as duas linhas
-      const len = Math.hypot(B.x - A.x, B.y - A.y) || 1, ox = -(B.y - A.y) / len * 7, oy = (B.x - A.x) / len * 7;
-      A = { x: A.x + ox, y: A.y + oy }; B = { x: B.x + ox, y: B.y + oy };
-    }
-    return s('line', { x1: A.x.toFixed(1), y1: A.y.toFixed(1), x2: B.x.toFixed(1), y2: B.y.toFixed(1),
+    const len = Math.hypot(q.x - p.x, q.y - p.y) || 1, nx = -(q.y - p.y) / len, ny = (q.x - p.x) / len, curva = Math.min(30, len * .14);
+    const ctl = { x: (p.x + q.x) / 2 + nx * curva, y: (p.y + q.y) / 2 + ny * curva };
+    const A = corte(ctl, p, 3), B = corte(ctl, q, 5);
+    return s('path', { d: `M${A.x.toFixed(1)},${A.y.toFixed(1)} Q${ctl.x.toFixed(1)},${ctl.y.toFixed(1)} ${B.x.toFixed(1)},${B.y.toFixed(1)}`,
       class: `aresta aresta-${a.tipo}${a.alerta ? ' alerta' : ''}`, 'marker-end': `url(#${a.alerta ? idAlerta : idSeta})` });
   });
+  // cada módulo é um prediozinho da planta: fachada, lateral em perspectiva, platibanda e uma fileira de janelas
   const caixas = nos.map(no => {
     const p = pos.get(no.id);
     const alerta = opcoes.alerta && opcoes.alerta.has(no.id), destaque = opcoes.destaque === no.id;
+    const x = p.x - LARG / 2, y = p.y - ALT / 2;
+    const janelas = (LARG > 110 ? [0, 1, 2, 3, 4] : [0, 1, 2, 3]).map(k => s('rect', { x: (x + 14 + k * 21).toFixed(1), y: (y + 9).toFixed(1), width: 11, height: 7, class: 'janela' }));
     return s('g', { class: `no-planta${alerta ? ' alerta' : ''}${destaque ? ' destaque' : ''}` },
-      s('rect', { x: (p.x - LARG / 2).toFixed(1), y: (p.y - ALT / 2).toFixed(1), width: LARG, height: ALT, rx: 3 }),
-      s('text', { x: p.x.toFixed(1), y: (p.y + 5).toFixed(1), 'text-anchor': 'middle' }, tx(no.nome)));
+      s('path', { d: `M${(x + LARG).toFixed(1)},${y.toFixed(1)} l${FUNDO},${-FUNDO} v${ALT} l${-FUNDO},${FUNDO} z`, class: 'lado' }),
+      s('path', { d: `M${x.toFixed(1)},${y.toFixed(1)} l${FUNDO},${-FUNDO} h${LARG} l${-FUNDO},${FUNDO} z`, class: 'lado' }),
+      s('rect', { x: x.toFixed(1), y: y.toFixed(1), width: LARG, height: ALT, class: 'fachada' }),
+      ...janelas,
+      s('text', { x: p.x.toFixed(1), y: (y + 38).toFixed(1), 'text-anchor': 'middle' }, tx(no.nome)));
   });
   const desc = arestas.map(a => {
     const de = tx(nos.find(x => x.id === a.de).nome), para = tx(nos.find(x => x.id === a.para).nome);
@@ -227,6 +236,14 @@ export function desenharGrafo(nos, arestas, opcoes = {}) {
   }).join('; ');
   return s('svg', { class: 'grafo-svg', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${L('Diagrama', 'Diagram')}: ${desc || L('sem ligações', 'no connections')}.` },
     s('defs', {}, marca(idSeta, 'ponta'), marca(idAlerta, 'ponta alerta')), ...linhas, ...caixas);
+}
+
+// legenda com amostras do traço: cheia, tracejada e laranja
+function legendaGrafo() {
+  return h('figcaption', { class: 'legenda-grafo' },
+    h('span', { class: 'lg lg-cheia' }, L('depende de (síncrono)', 'depends on (synchronous)')),
+    h('span', { class: 'lg lg-trac' }, L('evento por fila (assíncrono)', 'event through a queue (asynchronous)')),
+    h('span', { class: 'lg lg-alerta' }, L('ciclo', 'cycle')));
 }
 
 // ---------- laboratório: mesa de dependências e bancada de operação ----------
@@ -257,13 +274,19 @@ function rotuloEstado(ex, l, e) {
 function labGrafo(ex) {
   const estados = ex.ligacoes.map(l => l.estados[0]);
   let travado = false, okAntes = false;
-  const figura = h('figure', { class: 'planta-grafo lab-planta' });
+  const figura = h('figure', { class: 'planta-grafo lab-planta', tabindex: '0', 'aria-label': L('Desenho das dependências', 'Dependency drawing') });
   const status = h('p', { class: 'lab-status', 'aria-live': 'polite' });
+  // cada ligação é uma régua de opções curtas (chama, evento, interface, remove); a frase inteira fica no nome acessível
+  const CURTO = { chamada: L('chama', 'calls'), evento: L('evento', 'event'), inverter: L('interface', 'interface'), remover: L('remove', 'remove') };
   const campos = ex.ligacoes.map((l, i) => {
-    const id = novoId('lig');
-    const sel = h('select', { id, onchange: () => { estados[i] = l.estados[+sel.value]; atualizar(true); } },
-      l.estados.map((e, k) => h('option', { value: String(k) }, rotuloEstado(ex, l, e))));
-    return { sel, el: h('div', { class: 'lab-campo' }, h('label', { for: id }, `${nomeNo(ex, l.de)} → ${nomeNo(ex, l.para)}`), sel) };
+    const nome = novoId('lig');
+    const radios = l.estados.map((e, k) => {
+      const id = `${nome}-${k}`;
+      const r = h('input', { type: 'radio', id, name: nome, value: String(k), class: 'visualmente-oculto', 'aria-label': rotuloEstado(ex, l, e), onchange: () => { estados[i] = e; atualizar(true); } });
+      r.checked = k === 0;
+      return { r, el: h('label', { for: id, title: rotuloEstado(ex, l, e) }, r, h('span', { 'aria-hidden': 'true' }, CURTO[e])) };
+    });
+    return { sel: radios[0].r, radios, el: h('fieldset', { class: 'lab-seg' }, h('legend', {}, `${nomeNo(ex, l.de)} → ${nomeNo(ex, l.para)}`), h('div', { class: 'seg-opcoes' }, radios.map(x => x.el))) };
   });
   const lista = h('ul', { class: 'lab-metas' });
   function atualizar(mexeu) {
@@ -277,8 +300,7 @@ function labGrafo(ex) {
       else if (e === 'inverter') arestas.push({ de: l.para, para: l.de, tipo: 'chamada', alerta: passo.has(`${l.para}>${l.de}`) });
       else if (e === 'evento') arestas.push({ de: l.de, para: l.para, tipo: 'evento', alerta: passo.has(`${l.para}>${l.de}`) });
     });
-    figura.replaceChildren(desenharGrafo(ex.nos, arestas, { alerta: noCiclo, destaque: ex.meta.nucleo }),
-      h('figcaption', {}, L('Seta cheia: depende de (síncrono). Tracejada: evento por fila (assíncrono). Laranja: ciclo.', 'Solid arrow: depends on (synchronous). Dashed: event through a queue (asynchronous). Orange: cycle.')));
+    figura.replaceChildren(desenharGrafo(ex.nos, arestas, { alerta: noCiclo, destaque: ex.meta.nucleo }), legendaGrafo());
     const itens = [];
     if (ex.meta.sem_ciclo) itens.push([!r.ciclo, r.ciclo ? L(`Ciclo: ${[...r.ciclo, r.ciclo[0]].map(id => nomeNo(ex, id)).join(' → ')}`, `Cycle: ${[...r.ciclo, r.ciclo[0]].map(id => nomeNo(ex, id)).join(' → ')}`) : L('Nenhum ciclo', 'No cycle')]);
     for (const [a, b] of ex.meta.manter || []) {
@@ -295,14 +317,12 @@ function labGrafo(ex) {
     okAntes = r.ok;
     return r;
   }
+  // a meta é a própria lista de conferência, ao lado do desenho; as ligações ficam embaixo, na largura toda
   const area = h('div', { class: 'lab lab-grafo' },
-    h('p', { class: 'lab-meta' }, h('b', {}, L('Meta: ', 'Goal: ')), metaGrafo(ex).join('; '), '.'),
-    h('div', { class: 'lab-grade' },
-      h('div', { class: 'lab-ajustes' }, h('fieldset', {}, h('legend', {}, L('Cada ligação', 'Each connection')), campos.map(c => c.el)), lista),
-      figura),
+    h('div', { class: 'lab-topo' }, figura, h('section', { class: 'lab-meta-lista', 'aria-label': L('Meta', 'Goal') }, h('p', { class: 'nota-tit' }, L('Meta', 'Goal')), lista)),
+    h('div', { class: 'lab-ligacoes' }, campos.map(c => c.el)),
     status);
   atualizar(false);
-  status.textContent = L('Mude as ligações: o desenho e a meta se atualizam na hora.', 'Change the connections: the drawing and the goal update immediately.');
   return {
     el: area, focar: () => campos[0]?.sel,
     conferir() {
@@ -310,7 +330,7 @@ function labGrafo(ex) {
       if (r.ok) return { ok: true, detalhe: `lab ${estados.join(',')}` };
       return { ok: false, msg: L('A meta ainda não foi cumprida: veja o que está marcado como falta.', 'The goal isn\'t met yet: see what\'s marked as missing.'), detalhe: `lab ${estados.join(',')}` };
     },
-    travar() { travado = true; campos.forEach(c => { c.sel.disabled = true; }); },
+    travar() { travado = true; campos.forEach(c => c.radios.forEach(x => { x.r.disabled = true; })); },
   };
 }
 
@@ -328,7 +348,7 @@ function metaSistema(m) {
   const p = [];
   if (m.disp_min != null) p.push(L(`disponibilidade de pelo menos ${pctBR(m.disp_min, 1)}`, `availability of at least ${pctBR(m.disp_min, 1)}`));
   if (m.lat_max != null) p.push(L(`até ${m.lat_max} ms`, `within ${m.lat_max} ms`));
-  if (m.custo_max != null) p.push(L(`custo até ${m.custo_max}`, `cost up to ${m.custo_max}`));
+  if (m.custo_max != null) p.push(L(`custo até ${m.custo_max} créditos por mês`, `cost up to ${m.custo_max} credits a month`));
   return p.join(', ');
 }
 
@@ -366,7 +386,7 @@ function labSistema(ex) {
     painel.replaceChildren(
       ...item(L('Disponibilidade', 'Availability'), pctBR(r.disp), r.disp >= (m.disp_min ?? 0)),
       ...item(L('Tempo de resposta', 'Response time'), `${numeroBR(r.lat)} ms`, r.lat <= (m.lat_max ?? 1e9)),
-      ...item(L('Custo por mês', 'Monthly cost'), String(r.custo), r.custo <= (m.custo_max ?? 1e9)));
+      ...item(L('Custo por mês', 'Monthly cost'), `${r.custo} ${L('créditos', 'credits')}`, r.custo <= (m.custo_max ?? 1e9)));
     if (mexeu) {
       const sat = r.saturados.map(id => tx(ex.servicos.find(x => x.id === id).nome));
       status.textContent = (sat.length ? L(`Saturado: ${sat.join(', ')}. `, `Saturated: ${sat.join(', ')}. `) : '') +

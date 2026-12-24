@@ -56,7 +56,7 @@ ok(await p.locator('.mapa [data-mundo].completo').count() === 12, 'os 12 prédio
 await p.goto(`${BASE}#/mundo/5`);
 ok(await p.locator('.cap.concluida').count() === 3, 'mundo 5 com as 3 missões concluídas');
 await p.goto(`${BASE}#/diario`);
-ok(await p.locator('.diario li').count() === 36, 'diário com 36 regras');
+ok(await p.locator('.folha-diario li').count() === 36, 'diário com 36 regras');
 
 // projeto final e certificado
 await fazerProjeto(p, BASE);

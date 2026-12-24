@@ -29,11 +29,8 @@ export function telaMissao(C, raiz, id) {
   const vivo = heronVivo({ classe: 'no-palco' });
   const reagir = tipo => vivo.reagir(tipo);
   const balao = h('div', { class: 'balao', role: 'status' });
-  // ao lado: quem acompanha o caso (Bento empoleirado numa viga, Mestre Celso de capacete) e, nas perguntas,
-  // as palavras do caso em fichas presas com fita; embaixo, a Heron no chão da planta
-  const quem = mi.quem === 'celso' ? 'celso' : 'bento';
-  const figura = h('div', { class: `figura figura-${quem}`, 'aria-hidden': 'true' },
-    h('img', quem === 'celso' ? { src: 'img/celso-explica.webp', alt: '', width: 390, height: 450 } : { src: 'img/bento-normal.webp', alt: '', width: 330, height: 310 }));
+  // ao lado: as palavras do caso em fichas e, embaixo, a Heron no chão da planta. Quem abre o caso (Bento ou
+  // Mestre Celso) aparece de corpo inteiro na fala da abertura; quando é a Heron, a fala é a do balão grande.
   const etiquetas = h('div', { class: 'etiquetas', role: 'region', tabindex: '0', 'aria-label': L('Palavras do caso', 'Words in this case') });
   const notaTermos = mostrar => {
     limpar(etiquetas);
@@ -42,7 +39,7 @@ export function telaMissao(C, raiz, id) {
       h('dl', { class: 'nota-termos' }, mi.termos.map(tm => h('div', { class: 'etiqueta' }, h('dt', {}, tx(tm.t)), h('dd', {}, rico(tm.d, 'span'))))));
   };
   const base = h('div', { class: 'lado-base' }, balao, vivo.el);
-  F.lado.append(figura, etiquetas, base);
+  F.lado.append(etiquetas, base);
   // o laboratório avisa quando a meta passa a valer (ou deixa de valer): a Heron comemora ou pensa junto
   F.corpo.addEventListener('lab-mudou', e => {
     if (e.detail.ok) { dizer(L('Fechou! A planta cumpre a meta: aperte Verificar.', 'That works! The plan meets the goal: press Check.')); reagir('feliz'); }
@@ -50,7 +47,8 @@ export function telaMissao(C, raiz, id) {
   });
   ev('licao_inicio', { licao: id });
 
-  const kicker = extra => h('p', { class: 'kicker' }, `${t('mundo', { n: mundo.numero })} · `, h('span', { lang: 'en' }, mundo.nome), ` · ${posNoMundo}/${mundo.missoes.length}${extra ? ` · ${extra}` : ''}`);
+  // o separador fica preso à palavra de antes: a linha nunca começa com "·"
+  const kicker = extra => h('p', { class: 'kicker' }, `${t('mundo', { n: mundo.numero })}\u00a0· `, h('span', { lang: 'en' }, mundo.nome), `\u00a0· ${posNoMundo}/${mundo.missoes.length}${extra ? `\u00a0· ${extra}` : ''}`);
   const dizer = (txt) => { limpar(balao).append(typeof txt === 'string' ? h('p', {}, txt) : rico(txt)); mostrarBalao(); };
   // no celular a Heron fica presa embaixo; ao rolar a página o balão recolhe para não cobrir o texto,
   // e volta quando ele tem algo novo a dizer (ou quando você toca nele)
@@ -78,7 +76,7 @@ export function telaMissao(C, raiz, id) {
   function ir(n) {
     passo = n;
     E.salvarPasso(id, Math.min(passo, total - 1));
-    F.progresso(passo / total);
+    F.progresso(passo / total, total);
     som.pagina();
     const p = passos[passo];
     if (p === 'abertura') return abertura();
@@ -88,16 +86,23 @@ export function telaMissao(C, raiz, id) {
   }
   function focarTitulo() { const t1 = F.corpo.querySelector('h1'); if (t1) { t1.focus({ preventScroll: true }); scrollTo({ top: 0 }); } }
 
+  // a abertura é a narração do caso (em terceira pessoa): a ficha diz "O caso" e mostra quem está nele
+  function casoAberto() {
+    const f = fala(mi.quem || 'heron', rico(mi.abertura));
+    f.querySelector('.fala-quem').textContent = L('O caso', 'The case');
+    return f;
+  }
   function abertura() {
     notaTermos(false);
     limpar(F.corpo).append(
       kicker(mi.desafio ? t('desafioAto') : ''),
       rico(mi.titulo, 'h1', { tabindex: '-1' }),
-      fala(mi.quem || 'heron', rico(mi.abertura)),
+      casoAberto(),
       h('section', { class: 'ideia' }, h('h2', {}, t('ideia')), rico(mi.ideia)),
       mi.termos?.length ? h('section', { class: 'termos' }, h('h2', {}, t('termos')),
         h('dl', {}, mi.termos.map(x => h('div', { class: 'termo' }, h('dt', {}, tx(x.t)), h('dd', {}, rico(x.d, 'span')))))) : null);
     dizer(retomou && passo === 0 ? t('retomando') : L('Leia o caso com calma. Depois é com você.', 'Read the case calmly. Then it\'s your turn.'));
+    vivo.repouso('aponta');
     limpar(F.botoes).append(botao(t('comecarMissao'), 'ouro', () => ir(1)));
     focarTitulo();
   }
@@ -105,6 +110,7 @@ export function telaMissao(C, raiz, id) {
   function exercicio(ex, transf, indice) {
     notaTermos(true);
     reagir(null);
+    vivo.repouso('pensa');
     const x = montarExercicio(ex);
     const retorno = h('div', { class: 'retorno', hidden: true });
     let pista = 0, demo = false, resolvido = false, certeza = null;
@@ -118,7 +124,7 @@ export function telaMissao(C, raiz, id) {
       ex.apoio ? rico(ex.apoio, 'p', { class: 'apoio' }) : null,
       (ex.contexto || []).map(contexto),
       x.el, certezaEl, retorno);
-    dizer(ex.fala || (transf ? L('Caso novo. Mesma ideia, outro lugar.', 'New case. Same idea, different place.') : ex.tipo === 'lab' ? L('É uma simulação de Atrium: mude e veja o resultado na hora. Dá para testar quantas vezes quiser.', 'It\'s a simulation of Atrium: change things and see the result right away. Try as many times as you like.') : L('Escolha com calma; dá para tentar de novo.', 'Take your time; you can try again.')));
+    dizer(ex.fala || (transf ? L('Caso novo. Mesma ideia, outro lugar.', 'New case. Same idea, different place.') : ex.tipo === 'lab' && ex.modo === 'grafo' ? L('Mexa em cada ligação e olhe as setas: laranja é ciclo. Quando a lista ficar toda marcada, verifique.', 'Change each connection and watch the arrows: orange is a cycle. When the list is all ticked, check.') : ex.tipo === 'lab' ? L('É uma simulação de Atrium: mude e veja o resultado na hora. Dá para testar quantas vezes quiser.', 'It\'s a simulation of Atrium: change things and see the result right away. Try as many times as you like.') : L('Escolha com calma; dá para tentar de novo.', 'Take your time; you can try again.')));
 
     const bDica = botao(t('pedirDica'), 'couro', () => {
       if (pista < npistas) {
@@ -134,6 +140,18 @@ export function telaMissao(C, raiz, id) {
       anunciar(balao.textContent);
     });
     const bVer = botao(t('verificar'), 'ouro', conferir);
+    // o Verificar fica tracejado até haver resposta (continua clicável: avisa o que falta)
+    const pronto = () => {
+      const c = F.corpo;
+      if (c.querySelector('.fichas') && !c.querySelector('.fichas input:checked')) return false;
+      if ([...c.querySelectorAll('fieldset.item-cl')].some(f => !f.querySelector('input:checked'))) return false;
+      const n = c.querySelector('input.num-campo');
+      if (n && !n.value.trim()) return false;
+      return true;
+    };
+    const marcarPronto = () => { if (bVer.isConnected) bVer.classList.toggle('espera', !pronto()); };
+    F.corpo.onchange = F.corpo.oninput = marcarPronto;
+    marcarPronto();
     limpar(F.botoes).append(bDica, bVer);
     focarTitulo();
 

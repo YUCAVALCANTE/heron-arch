@@ -16,8 +16,8 @@ export function telaDiagnostico(C, raiz, ato) {
   F.lado.append(h('div', { class: 'lado-base' }, balao, vivo.el));
   const dizer = txt => limpar(balao).append(h('p', {}, txt));
   if (!ato) {
-    limpar(F.corpo).append(h('p', { class: 'kicker' }, t('jaSei')), h('h1', { tabindex: '-1' }, L('Por qual ato você quer começar?', 'Which act do you want to start from?')),
-      h('p', { class: 'sub' }, L('Quatro perguntas do ato. Com três certas, as missões dele ficam abertas para você ir direto ao que não sabe. O certificado continua pedindo cada missão.', 'Four questions from the act. Get three right and its missions open, so you can go straight to what you don\'t know. The certificate still asks for every mission.')),
+    limpar(F.corpo).append(h('p', { class: 'kicker' }, t('jaSei')), h('h1', { tabindex: '-1' }, L('Por qual distrito você quer começar?', 'Which district do you want to start from?')),
+      h('p', { class: 'sub' }, L('Quatro perguntas do distrito. Com três certas, as missões dele ficam abertas para você ir direto ao que não sabe. O certificado continua pedindo cada missão.', 'Four questions from the act. Get three right and its missions open, so you can go straight to what you don\'t know. The certificate still asks for every mission.')),
       h('ul', { class: 'lista-atos' }, C.atos.map((a, i) => h('li', {}, h('a', { class: 'btn couro largo', href: `#/diagnostico/${i + 1}` }, `${t('ato', { n: i + 1 })} · ${tx(a.nome)}`)))));
     dizer(L('Ninguém precisa recomeçar do zero.', 'Nobody needs to start from scratch.'));
     F.corpo.querySelector('h1').focus();
@@ -48,8 +48,8 @@ export function telaDiagnostico(C, raiz, ato) {
     E.registrarAtividade(); E.salvar();
     passou ? (som.fim(), vivo.reagir('feliz')) : vivo.reagir('pensa');
     limpar(F.corpo).append(h('p', { class: 'kicker' }, `${t('jaSei')} · ${t('ato', { n: ato })}`), h('h1', { tabindex: '-1' }, L(`${certas} de 4 certas`, `${certas} of 4 right`)),
-      h('p', { class: 'sub' }, passou ? L('As missões deste ato estão abertas. Vá direto ao que parecer novo.', 'This act\'s missions are open. Go straight to whatever looks new.')
-        : L('Melhor fazer as missões deste ato na ordem; elas são curtas no começo.', 'Better to play this act\'s missions in order; they start short.')));
+      h('p', { class: 'sub' }, passou ? L('As missões deste distrito estão abertas. Vá direto ao que parecer novo.', 'This district\'s missions are open. Go straight to whatever looks new.')
+        : L('Melhor fazer as missões deste distrito na ordem; elas são curtas no começo.', 'Better to play this district\'s missions in order; they start short.')));
     dizer(passou ? L('Pode pular o que já sabe.', 'Skip what you already know.') : L('Sem problema. Vamos juntos.', 'No problem. We\'ll go together.'));
     limpar(F.botoes).append(h('a', { class: 'btn ouro', href: '#/' }, t('paraEstante')));
     F.corpo.querySelector('h1').focus();

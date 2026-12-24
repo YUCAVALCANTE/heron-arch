@@ -16,6 +16,8 @@ export function heronVivo({ classe = '', repouso = 'aponta' } = {}) {
   Promise.all(imgs.map(i => (i.decode ? i.decode() : Promise.resolve()).catch(() => {}))).then(() => el.classList.remove('hr-esperando'));
   return {
     el,
+    // a pose de quando ela está parada: aponta (lição), pensa (pergunta), normal
+    repouso(nome) { el.classList.remove(...POSES.map(p => `repouso-${p}`)); el.classList.add(`repouso-${nome}`); },
     reagir(tipo) {
       const minha = ++vez;
       el.classList.remove(...ESTADOS);

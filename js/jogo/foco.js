@@ -18,14 +18,28 @@ export function abrirFoco(raiz, { fechar = '#/', rotuloFechar } = {}) {
       caixa,
       h('a', { class: 'foco-fechar', href: fechar, 'aria-label': rotuloFechar || L('Fechar e voltar à planta', 'Close and go back to the plan') }, h('span', { 'aria-hidden': 'true' }, '✕'))),
     h('div', { class: 'palco' }, corpo, lado),
-    h('div', { class: 'piso' }, piso)));
+    h('div', { class: 'piso', 'data-mais': L('▾ role para ver mais', '▾ scroll for more') }, piso)));
+  // no celular, uma faixa acima dos botões avisa quando ainda há conteúdo embaixo
+  const conferirMais = () => {
+    if (!document.body.classList.contains('em-foco')) { removeEventListener('scroll', conferirMais); return; }
+    document.body.classList.toggle('ha-mais', innerHeight + scrollY < document.documentElement.scrollHeight - 12);
+  };
+  addEventListener('scroll', conferirMais, { passive: true });
+  new ResizeObserver(conferirMais).observe(corpo);
   return {
     corpo, lado, botoes, piso,
-    progresso(frac) {
-      const p = Math.max(0.03, Math.min(1, frac)); // um fio de luz já no começo: a barra nunca parece um campo vazio
+    // com total, a barra vira uma cota em trechos numerados (como os passos de uma prancha): cheio = feito, hachurado = agora
+    progresso(frac, total) {
+      const p = Math.max(0.03, Math.min(1, frac));
+      caixa.setAttribute('aria-valuenow', String(Math.round(Math.min(1, frac) * 100)));
+      if (total) {
+        const atual = Math.round(frac * total);
+        caixa.classList.add('segmentada');
+        caixa.replaceChildren(...Array.from({ length: total }, (_, k) => h('span', { class: k < atual ? 'feita' : k === atual ? 'atual' : '' }, String(k + 1))));
+        return;
+      }
       barra.style.width = `${(p * 100).toFixed(1)}%`;
-      caixa.setAttribute('aria-valuenow', String(Math.round(p * 100)));
     },
   };
 }
-export function fecharFoco() { document.body.classList.remove('em-foco'); }
+export function fecharFoco() { document.body.classList.remove('em-foco', 'ha-mais'); }

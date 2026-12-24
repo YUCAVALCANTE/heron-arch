@@ -32,9 +32,9 @@ export async function responder(p, ex, certo = true) {
       }
     }
   } else if (ex.tipo === 'lab' && ex.modo === 'grafo') {
-    // mesa de dependências: um select por ligação, na ordem de ex.ligacoes; options na ordem de l.estados
+    // mesa de dependências: uma régua de opções por ligação, na ordem de ex.ligacoes; opções na ordem de l.estados
     for (const [i, l] of ex.ligacoes.entries()) {
-      await corpo.locator('.lab-grafo .lab-campo select').nth(i).selectOption({ value: String(l.estados.indexOf(ex.solucao[i])) });
+      await corpo.locator('.lab-grafo fieldset.lab-seg').nth(i).locator('label').nth(l.estados.indexOf(ex.solucao[i])).click();
     }
     await corpo.locator('.lab-status', { hasText: /Meta cumprida|Goal met/ }).waitFor({ timeout: 5000 });
   } else if (ex.tipo === 'lab') {

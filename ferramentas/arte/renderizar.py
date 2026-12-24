@@ -46,7 +46,21 @@ def svg(vb, w, h, corpo):
 
 
 # ---------- papel de fundo das telas e fita ----------
-foto("papel", svg("0 0 1440 900", 1440, 900, defs("p", 2) + papel("p", 1440, 900, True, False, 3)), 1440, 900, 1, False, 78, "jpg")
+def papel_tela():
+    """Papel das telas: ladrilho de 720 px que emenda sem costura (grão uniforme e a grade fina da planta, sem manchas)."""
+    import numpy as np
+    from PIL import Image
+    rng = np.random.default_rng(7); n = 720
+    img = np.ones((n, n, 3)) * np.array([12, 67, 82], float)
+    graos = rng.normal(0, 1, (n, n)) * 3.2 + np.kron(rng.normal(0, 1, (n // 2, n // 2)), np.ones((2, 2))) * 2.2
+    img += graos[..., None]
+    marfim = np.array([239, 230, 209], float)
+    for passo, a in ((24, .045), (120, .085)):
+        for k in range(0, n, passo):
+            img[k, :, :] = img[k, :, :] * (1 - a) + marfim * a
+            img[:, k, :] = img[:, k, :] * (1 - a) + marfim * a
+    Image.fromarray(np.clip(img, 0, 255).astype("uint8")).save(IMG / "papel.jpg", quality=86)
+papel_tela()
 foto("fita", svg("-60 -20 120 40", 120, 40, defs("ft") + fita("ft", 0, 0, 110, 30, 0)), 120, 40, 2)
 
 # ---------- cena da tela inicial (a Heron entra por cima, como imagem própria, para mudar de pose) ----------

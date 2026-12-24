@@ -51,7 +51,8 @@ export const retrato = (quem, classe = '') => h('img', { class: `retrato ${class
 export const CORPO = { heron: ['heron-normal.webp', 540, 570], bento: ['bento-normal.webp', 330, 310], celso: ['celso-fala.webp', 390, 450] };
 export function fala(quem, ...conteudo) {
   const [src, w, ht] = CORPO[quem] || CORPO.heron;
-  return h('div', { class: `fala fala-${quem}` }, h('div', { class: 'fala-chao' }, h('img', { class: 'fala-corpo', src: `img/${src}`, alt: '', width: w, height: ht })),
+  // a Heron já está de corpo inteiro ao lado da folha: a fala dela não repete o desenho
+  return h('div', { class: `fala fala-${quem}` }, quem === 'heron' ? null : h('div', { class: 'fala-chao' }, h('img', { class: 'fala-corpo', src: `img/${src}`, alt: '', width: w, height: ht })),
     h('div', { class: 'fala-lamina' }, h('span', { class: 'fita fita-a', 'aria-hidden': 'true' }), h('p', { class: 'fala-quem' }, nomeQuem(quem)), ...conteudo));
 }
 
