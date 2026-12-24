@@ -1010,3 +1010,129 @@ html[lang="en"] :checked + .chave-txt::before { content: "ON"; }
   .lado-base .heron-viva.no-palco::after { right: -40px; }
 }
 .painel-op dd.neutro small { display: block; }
+
+/* =====================================================================================================
+   Rodada 4 do crítico
+   ===================================================================================================== */
+/* início: legenda da cena (lida no celular), régua com fitas nos cantos, nível com rótulo */
+.cena-legenda { display: none; }
+.prancheta::before { content: none; }
+.prancheta .fita-a { left: -12px; top: -10px; } .prancheta .fita-b { right: -12px; top: -10px; }
+.prancheta ul { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.atalho-tx small { min-height: 0; }
+.nivel-bloco { grid-column: 2; grid-row: 2; padding: 12px 14px 0; }
+.nivel-rot { margin: 0 0 6px; font: 700 .74rem var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--texto-s); }
+.placar .nivel-bloco .nivel-cota { margin: 0; }
+.seg button[aria-pressed=true] { background: var(--marfim); color: var(--grafite); }
+.aqui-bento { right: -50px; bottom: -2px; }
+.predio.atual { z-index: 2; }
+
+/* missão: o passo atual numa plaquinha lisa; só o ✕ como saída, com confirmação */
+.foco-barra.segmentada span.atual { background: var(--grafite); border: 3px solid var(--marfim); color: #fff; }
+.sair-confirma { position: fixed; z-index: 40; top: 74px; right: 18px; max-width: 340px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 14px 16px;
+  background: var(--fundo); border: 2px solid var(--marfim); box-shadow: 8px 10px 0 rgba(0, 0, 0, .35); }
+.sair-confirma[hidden] { display: none; }
+.sair-confirma p { margin: 0; flex-basis: 100%; }
+
+/* linha do tempo: três pontos; o laranja vai exatamente de t1 a t2 */
+.linha-tempo ol { grid-template-columns: 1fr 2fr 1fr; }
+.linha-tempo li.marco-vao { margin-top: -3px; padding-left: 0; padding-top: 14px; }
+.linha-tempo li.marco-vao::before { background: var(--marfim); height: 18px; top: -12px; }
+.linha-tempo li.marco-vao .marco-tx { display: block; padding-left: 8px; }
+.linha-tempo li.marco-vao .hora { color: var(--marfim); }
+.linha-tempo li + li:last-child::before { height: 18px; top: -12px; }
+.ir-alem > :not(summary) { margin: 0 14px 12px; }
+
+/* pergunta, computador: a pilha das camadas pequena, ao lado dos itens */
+@media (min-width: 761px) {
+  .foco-corpo .planta-grafo:has(.grafo-svg.pilha) { float: right; width: 230px; margin: 4px 0 14px 22px; padding: 8px; }
+  .foco-corpo .planta-grafo:has(.grafo-svg.pilha) figcaption { font-size: .72rem; }
+  .foco-corpo .item-cl .seg-opcoes, .foco-corpo .gavetas-op { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* item da pergunta: o enunciado é título dentro da caixa, com a borda inteira */
+.item-cl, .lab-seg { padding-top: 10px; }
+.item-cl legend, .lab-seg legend { float: left; width: 100%; padding: 0; margin: 0 0 8px; }
+.item-cl legend + *, .lab-seg legend + * { clear: both; }
+.ctx-ver { min-height: 32px; display: inline-grid; place-items: center; padding: 0 12px; }
+.ctx-dobra > summary { min-height: 52px; }
+
+/* grafo: porta no prédio, nome sempre do mesmo corpo */
+.no-planta .porta { fill: var(--fundo); stroke: var(--marfim); stroke-width: 1.4; }
+.no-planta text { font-size: 15px; }
+
+/* lab sistema: nome cabe no cartão */
+.etapa-op > b { overflow-wrap: anywhere; font-size: .95rem; }
+.lab-status { font-family: var(--sans); font-weight: 600; }
+
+/* página do mundo: a coluna da página, a Heron ao lado da caixa "Ao fim", com o balão na cabeça */
+.mundo-chao { grid-template-columns: minmax(0, 1fr) 340px; align-items: end; }
+.mundo-heron { position: relative; display: flex; flex-direction: column; align-items: flex-end; }
+.mundo-heron .balao-chao { margin: 0 0 -6px; max-width: 300px; align-self: stretch; }
+.mundo-heron .balao-chao::after { left: auto; right: 90px; }
+.heron-viva.no-mundo { width: 240px; }
+.cap-rev { grid-row: 1 / span 2; }
+
+/* diário: linhas da mesma altura; prédios em obra numa lista curta */
+.folhas-diario { align-items: stretch; }
+.obras-diario { margin-top: 30px; padding: 14px 18px; border: 1.5px dashed rgba(239, 230, 209, .6); }
+.obras-diario h2 { margin: 0 0 10px; font-size: 1.1rem; }
+.obras-diario h2 small { font: 600 .9rem var(--sans); color: var(--texto-s); }
+.obras-diario ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.obras-diario li { display: flex; align-items: flex-end; gap: 8px; font-weight: 600; }
+.obras-diario img { width: 26px; height: auto; }
+.chao-heron { margin-top: 24px; justify-content: flex-end; }
+.chao-heron .heron-viva.no-chao { width: 200px; }
+
+/* carimbos: ícone legível nos que faltam; régua de trechos que quebra */
+.selo:not(.ganho) .ico { width: 38px; height: 38px; }
+.selo-cota { flex-wrap: wrap; max-width: 150px; margin-left: auto; margin-right: auto; }
+.carimbo-svg .arco-tx { font-size: 9.5px; letter-spacing: 2.2px; }
+
+@media (max-width: 760px) {
+  .cena-legenda { display: block; margin: 8px 2px 0; font: 700 1.1rem/1.3 var(--mao); color: var(--marfim); }
+  .cena-in, .casa-abre .cena-in { aspect-ratio: 1368 / 600; }
+  .cena-quadro { left: 0; width: 105.3%; top: -28.6%; height: 142.9%; }
+  .prancheta ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .prancheta li:last-child { grid-column: 1 / -1; border-left: 0 !important; }
+  .nivel-bloco { grid-column: 1; grid-row: auto; }
+  .aqui { top: -22px; }
+  .predios { padding-top: 30px; }
+  .aqui-bento { right: -30px; width: 50px !important; }
+  .predio-tema { font-size: .8125rem; max-width: 15ch; }
+  .ato-4 .predios { flex-wrap: wrap; row-gap: 18px; }
+  .ato-4 .predio { flex: 1 1 30%; }
+  .ato-4 .predio.projeto { flex-basis: 100%; }
+  .ato-4 .predio.projeto .predio-img::after { left: -8px; right: -8px; }
+  .sair-confirma { left: 12px; right: 12px; top: 64px; max-width: none; }
+  /* a ficha do caso: o ajudante pousado no canto de cima, dentro da ficha, sobre um tiquinho de chão */
+  .fala { padding-top: 0; }
+  .fala-chao { top: 10px; right: 10px; }
+  .fala-chao::after { display: block; content: ""; position: absolute; left: -6px; right: -6px; bottom: -3px; height: 3px; background: var(--marfim); }
+  .fala-corpo, .fala-bento .fala-corpo, .fala-celso .fala-corpo { width: 56px; }
+  .fala-lamina { padding-right: 82px; min-height: 84px; }
+  /* faixa fixa mais baixa: sem a linha de "role", a Heron recolhida vira uma linha só */
+  .piso::before { content: none !important; }
+  .lado-base { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .lado-base.recolhido { padding-top: 4px; }
+  .lado-base.recolhido .heron-viva.no-palco { width: 44px; }
+  .lado-base.recolhido::after { margin-bottom: 8px; }
+  .palco { padding-bottom: 190px; }
+  .seg-opcoes { display: grid; grid-template-columns: 1fr 1fr; }
+  .seg-opcoes label + label { border-left: 0; }
+  .seg-opcoes label:nth-child(even) { border-left: 2px solid var(--linha); }
+  .seg-opcoes label:nth-child(n+3) { border-top: 2px solid var(--linha); }
+  .linha-tempo ol { grid-template-columns: 1fr; }
+  .linha-tempo li.marco-vao { margin: 0 0 0 -3px; padding: 6px 0 8px 14px; }
+  .linha-tempo li.marco-vao .marco-tx { padding-left: 0; }
+  .linha-tempo li.marco-vao::before, .linha-tempo li + li:last-child::before { left: -9px; top: 12px; width: 15px; height: 3px; }
+  .mundo-chao { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .mundo-heron .balao-chao::after { right: 70px; }
+  .heron-viva.no-mundo { width: 170px; }
+  .chao-heron .heron-viva.no-chao { width: 160px; }
+  .balao-chao { margin-top: 24px; }
+  .selos li:nth-child(odd) .selo.ganho { transform: rotate(-8deg); }
+  .selos li:nth-child(even) .selo.ganho { transform: rotate(7deg); }
+  .selo-cota i { width: 10px; }
+  .obras-diario ul { display: grid; grid-template-columns: 1fr 1fr; }
+}
+.planta-grafo .grafo-svg.pilha { max-width: 260px; margin: 0 auto; display: block; }

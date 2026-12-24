@@ -11,14 +11,20 @@ export function abrirFoco(raiz, { fechar = '#/', rotuloFechar } = {}) {
   const lado = h('aside', { class: 'foco-lado', 'aria-label': L('Heron e as palavras do caso', 'Heron and the words of the case') });
   const botoes = h('div', { class: 'piso-botoes' });
   const piso = h('div', { class: 'piso-dentro' }, botoes);
-  limpar(raiz).append(h('div', { class: 'foco' },
+  const confirma = h('div', { class: 'sair-confirma', role: 'alertdialog', 'aria-label': L('Sair da missão?', 'Leave the mission?'), hidden: true },
+    h('p', {}, L('Sair da missão? O passo em que você está fica salvo.', 'Leave the mission? The step you are on is saved.')),
+    h('a', { class: 'btn ouro mini', href: fechar }, L('Sair', 'Leave')),
+    h('button', { type: 'button', class: 'btn couro mini', onclick: () => { confirma.hidden = true; fecharEl.focus(); } }, L('Continuar', 'Stay')));
+  const fecharEl = h('a', { class: 'foco-fechar', href: fechar, 'aria-label': rotuloFechar || L('Fechar e voltar à planta', 'Close and go back to the plan'),
+    onclick: e => { if (confirma.hidden) { e.preventDefault(); confirma.hidden = false; confirma.querySelector('a').focus(); } } }, h('span', { 'aria-hidden': 'true' }, '✕'));
+  limpar(raiz).append(h('div', { class: 'foco' }, confirma,
     h('header', { class: 'foco-topo' },
-      h('a', { class: 'voltar-cf', href: '/code-fauna/', 'aria-label': L('Voltar para a Code Fauna', 'Back to Code Fauna') }, h('span', { 'aria-hidden': 'true' }, '‹'), h('span', { class: 'vt', 'aria-hidden': 'true' }, ' Code Fauna')),
+      // dentro da missão a única saída é o ✕, que pergunta antes (o passo fica salvo de qualquer jeito)
       h('span', { class: 'marca' }, 'Heron', h('b', {}, '.arch')),
       caixa,
-      h('a', { class: 'foco-fechar', href: fechar, 'aria-label': rotuloFechar || L('Fechar e voltar à planta', 'Close and go back to the plan') }, h('span', { 'aria-hidden': 'true' }, '✕'))),
+      fecharEl),
     h('div', { class: 'palco' }, corpo, lado),
-    h('div', { class: 'piso', 'data-mais': L('▾ role para ver mais', '▾ scroll for more') }, piso)));
+    h('div', { class: 'piso' }, piso)));
   // no celular, uma faixa acima dos botões avisa quando ainda há conteúdo embaixo
   const conferirMais = () => {
     if (!document.body.classList.contains('em-foco')) { removeEventListener('scroll', conferirMais); return; }

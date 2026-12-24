@@ -17,9 +17,21 @@ const XP_ETAPA = 10, XP_TRANSF = 20, XP_MISSAO = 25;
 function paragrafos(o) {
   const frases = String(tx(o)).split(/(?<=[.!?:])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ“"(])/);
   const blocos = [];
-  for (const f of frases) { if (blocos.length && blocos[blocos.length - 1].length + f.length < 300) blocos[blocos.length - 1] += ' ' + f; else blocos.push(f); }
-  return h('div', { class: 'paragrafos' }, blocos.map(b => rico(b)));
+  for (const f of frases) { if (blocos.length && blocos[blocos.length - 1].length + f.length < 420) blocos[blocos.length - 1] += ' ' + f; else blocos.push(f); }
+  const vista = blocos.slice(0, 3), alem = blocos.slice(3);
+  return h('div', { class: 'paragrafos' }, vista.map(b => rico(b)),
+    alem.length ? h('details', { class: 'ctx-dobra ir-alem' }, h('summary', {}, L('Para ir além: operação e armadilhas', 'Going further: operations and pitfalls'), h('span', { class: 'ctx-ver' }, L('+ ler', '+ read'))), alem.map(b => rico(b))) : null);
 }
+
+// fala da Heron por tipo de exercício: uma dica de como pensar, não um "boa sorte"
+const FALA_TIPO = {
+  escolha: () => L('Procure no enunciado o detalhe que decide. As outras opções costumam ser verdade pela metade.', 'Find the detail in the question that decides it. The other options are usually half true.'),
+  multipla: () => L('Pode ter mais de uma certa: julgue cada opção sozinha, sem comparar.', 'There may be more than one right answer: judge each option on its own.'),
+  classificar: () => L('Para cada item, pergunte: quando ele muda, o que muda junto?', 'For each item, ask: when it changes, what changes with it?'),
+  ordenar: () => L('Comece pelo que não depende de nada; termine pelo que depende de tudo.', 'Start with what depends on nothing; finish with what depends on everything.'),
+  numero: () => L('Faça a conta no papel antes de digitar e confira a unidade.', 'Do the maths on paper before typing, and check the unit.'),
+  checklist: () => L('Marque só o que você defenderia numa revisão de arquitetura.', 'Tick only what you would defend in an architecture review.'),
+};
 
 export function telaMissao(C, raiz, id) {
   const mi = C.missoes[id];
@@ -97,8 +109,14 @@ export function telaMissao(C, raiz, id) {
 
   // a abertura é a narração do caso (em terceira pessoa): a ficha diz "O caso" e mostra quem está nele
   function casoAberto() {
-    const f = fala(mi.quem || 'heron', rico(mi.abertura));
+    const citaCelso = /Celso/.test(tx(mi.abertura)) || mi.desafio;
+    const f = fala(mi.quem === 'heron' && citaCelso ? 'celso' : (mi.quem || 'heron'), rico(mi.abertura));
     f.querySelector('.fala-quem').textContent = L('O caso', 'The case');
+    // a pose acompanha o caso: o Celso desconfia quando é citado; o Bento se assusta quando algo quebrou
+    const corpo = f.querySelector('.fala-corpo');
+    if (corpo && mi.quem === 'heron' && citaCelso) corpo.src = 'img/celso-desconfia.webp';
+    else if (corpo && mi.quem === 'bento' && /quebr|caiu|parou|falh|zerad|estour/i.test(tx(mi.abertura))) corpo.src = 'img/bento-susto-asa.webp';
+    else if (corpo && mi.quem === 'celso' && posNoMundo === 2) corpo.src = 'img/celso-explica.webp';
     f.querySelector('.fala-lamina > .fita')?.remove(); // o caso já fica preso pela folha; fita a mais só polui
     if (mi.figura) f.querySelector('.fala-lamina').append(contexto(mi.figura));
     return f;
@@ -114,8 +132,9 @@ export function telaMissao(C, raiz, id) {
         h('dl', {}, mi.termos.map(x => h('div', { class: 'termo' }, h('dt', {}, tx(x.t)), h('dd', {}, rico(x.d, 'span')))))) : null);
     // a Heron reage a quem trouxe o caso: aponta no dela, desconfia da pressa do Bento, escuta o Mestre Celso
     const FALA_ABRE = {
-      heron: [L('Este caso é meu. Leia com calma: os números estão no texto.', 'This case is mine. Read it calmly: the numbers are in the text.'), 'aponta'],
-      bento: [L('O Bento tem pressa. Antes de concordar, procure os números.', 'Bento is in a hurry. Before agreeing, look for the numbers.'), 'pensa'],
+      heron: mi.figura ? [L('Olhe o trecho laranja da figura: o que acontece se cair bem ali?', 'Look at the orange stretch in the figure: what happens if it dies right there?'), 'aponta']
+        : [L('Este caso é meu. Leia com calma e procure o que pode dar errado.', 'This case is mine. Read it calmly and look for what can go wrong.'), 'aponta'],
+      bento: [L('O Bento tem pressa. Antes de concordar com ele, procure o custo da ideia.', 'Bento is in a hurry. Before agreeing with him, look for the cost of the idea.'), 'pensa'],
       celso: [L('O Mestre Celso já viu esse filme. Repare no que ele pergunta.', 'Master Celso has seen this film before. Notice what he asks.'), 'normal'],
     };
     const [falaAbre, poseAbre] = FALA_ABRE[mi.quem] || FALA_ABRE.heron;
@@ -128,7 +147,7 @@ export function telaMissao(C, raiz, id) {
   function exercicio(ex, transf, indice) {
     notaTermos(true);
     reagir(null);
-    vivo.repouso('pensa');
+    vivo.repouso(ex.tipo === 'lab' ? 'aponta' : 'pensa');
     const x = montarExercicio(ex);
     const retorno = h('div', { class: 'retorno', hidden: true });
     let pista = 0, demo = false, resolvido = false, certeza = null;
@@ -147,7 +166,7 @@ export function telaMissao(C, raiz, id) {
       celular.matches && (mi.termos || []).length ? h('details', { class: 'ctx-dobra termos-dobra' }, h('summary', {}, L('Palavras do caso', 'Words in this case'), h('span', { class: 'ctx-ver' }, L('+ ver', '+ show'))),
         h('dl', { class: 'nota-termos' }, mi.termos.map(tm => h('div', { class: 'etiqueta' }, h('dt', {}, tx(tm.t)), h('dd', {}, rico(tm.d, 'span')))))) : null,
       x.el, certezaEl, retorno);
-    dizer(ex.fala || (transf ? L('Caso novo. Mesma ideia, outro lugar.', 'New case. Same idea, different place.') : ex.tipo === 'lab' && ex.modo === 'grafo' ? L('Mexa em cada ligação e olhe as setas: laranja é ciclo. Quando a lista ficar toda marcada, verifique.', 'Change each connection and watch the arrows: orange is a cycle. When the list is all ticked, check.') : ex.tipo === 'lab' ? L('É uma simulação de Atrium: mude e veja o resultado na hora. Dá para testar quantas vezes quiser.', 'It\'s a simulation of Atrium: change things and see the result right away. Try as many times as you like.') : L('Escolha com calma; dá para tentar de novo.', 'Take your time; you can try again.')));
+    dizer(ex.fala || (transf ? L('Caso novo. Mesma ideia, outro lugar.', 'New case. Same idea, different place.') : ex.tipo === 'lab' && ex.modo === 'grafo' ? L('Mexa em cada ligação e olhe as setas: laranja é ciclo. Quando a lista ficar toda marcada, verifique.', 'Change each connection and watch the arrows: orange is a cycle. When the list is all ticked, check.') : ex.tipo === 'lab' ? L('É uma simulação de Atrium: mude e veja o resultado na hora. Dá para testar quantas vezes quiser.', 'It\'s a simulation of Atrium: change things and see the result right away. Try as many times as you like.') : (FALA_TIPO[ex.tipo] || FALA_TIPO.escolha)()));
 
     const bDica = botao(t('pedirDica'), 'couro', () => {
       if (pista < npistas) {

@@ -88,7 +88,7 @@ function telaInicio() {
   const lg = getLang() === 'en' ? 'en' : 'pt';
   const cena = h('figure', { class: 'cena' }, h('div', { class: 'cena-in' }, h('div', { class: 'cena-quadro' },
     h('img', { class: 'cena-fundo', src: `img/cena-fundo-${lg}.webp`, width: 1440, height: 860, alt: L('Planta de serviços da prefeitura de Atrium, em azul de cianotipia: os prédios Agenda, Reservas, Pagamentos e Avisos, com Reservas, Pagamentos e Avisos fora do ar e ligados por setas laranja num ciclo; Inscrições ainda em obra. O Mestre Celso, uma cegonha-maguari de capacete, conta que Reservas caiu às 18h02 e levou os outros junto; o Bento, um martim-pescador, se assusta no telhado da Agenda; a Heron, uma garça-moura, aponta o ciclo e pergunta quem depende de quem.', 'Atrium city hall\'s service plan, in cyanotype blue: the Schedule, Bookings, Payments and Notices buildings, with Bookings, Payments and Notices down and linked by orange arrows in a cycle; Enrolment still under construction. Master Celso, a maguari stork in a hard hat, says Bookings went down at 6:02 pm and took the others with it; Bento, a kingfisher, is startled on the Schedule roof; Heron, a cocoi heron, points at the cycle and asks who depends on whom.') }),
-    vivo.el)));
+    vivo.el)), h('figcaption', { class: 'cena-legenda' }, L('18:02 · Reservas caiu e levou Pagamentos e Avisos junto. Ciclo: quem depende de quem?', '18:02 · Bookings went down and took Payments and Notices with it. A cycle: who depends on whom?')));
   const proxDef = prox && C.missoes[prox];
   const entrada = h('section', { class: 'entrada folha', 'aria-labelledby': 'titulo' },
     h('span', { class: 'fita fita-a', 'aria-hidden': 'true' }), h('span', { class: 'fita fita-b', 'aria-hidden': 'true' }),
@@ -114,12 +114,12 @@ function telaInicio() {
       h('div', {}, h('dt', {}, t('xp')), h('dd', {}, String(st.xp || 0), h('small', {}, L('pontos de experiência', 'experience points')))),
       h('div', {}, h('dt', {}, t('nivel')), h('dd', {}, `${nv.n}`, h('small', {}, t(`nivelNome${nv.n}`)))),
       h('div', {}, h('dt', {}, t('sequencia')), h('dd', {}, String(E.sequencia()), h('small', {}, E.sequencia() ? L('não deixe parar', 'keep it going') : L('comece hoje', 'start today'))))),
-    h('div', { class: 'nivel-cota', 'aria-hidden': 'true' }, nivelBarra),
+    h('div', { class: 'nivel-bloco' }, h('p', { class: 'nivel-rot' }, nv.prox ? L(`Nível ${nv.n + 1}: ${st.xp || 0} de ${nv.prox} XP`, `Level ${nv.n + 1}: ${st.xp || 0} of ${nv.prox} XP`) : L('Nível máximo', 'Top level')), h('div', { class: 'nivel-cota', 'aria-hidden': 'true' }, nivelBarra)),
     h('div', { class: 'meta' }, h('span', { id: 'meta-rot' }, t('meta')),
       h('div', { class: 'seg', role: 'group', 'aria-labelledby': 'meta-rot' }, [2, 3, 5].map(n => h('button', { type: 'button', 'aria-pressed': String(meta === n), onclick: () => { E.definirMeta(meta === n ? 0 : n); rota(); } }, L(`${n} dias`, `${n} days`)))),
       meta ? h('div', { class: 'meta-dias' },
         h('span', { class: 'meta-cota', 'aria-hidden': 'true' }, Array.from({ length: meta }, (_, i) => h('i', { class: i < Math.min(E.diasNaSemana(), meta) ? 'cheia' : '' }))),
-        h('p', { class: 'small' }, t('metaDias', { a: Math.min(E.diasNaSemana(), meta), b: meta }))) : h('p', { class: 'small meta-sem' }, L('Escolha quantos dias por semana quer jogar.', 'Choose how many days a week you want to play.')))));
+        h('p', { class: 'small' }, t('metaDias', { a: Math.min(E.diasNaSemana(), meta), b: meta }))) : h('p', { class: 'small meta-sem' }, L('Nenhuma meta escolhida: toque em 2, 3 ou 5 dias.', 'No goal chosen: tap 2, 3 or 5 days.')))));
   const dev = itensDevidos(C).length;
   const conq = calcularConquistas(C, st);
   // prancheta: etiquetas de planta presas na borda, cada uma um atalho
@@ -129,8 +129,8 @@ function telaInicio() {
     atalho('#/diario', 'folha', t('diario'), t('diarioTx', { n: totalFeitas(C) })),
     atalho('#/conquistas', 'carimbo', t('conquistas'), t('conquistasTx', { a: conq.filter(c => c.ganha).length, b: conq.length })),
     atalho('#/diagnostico', 'alvo', t('jaSei'), t('jaSeiTx')),
-    atalho('#/certificado', 'estrela', t('certificado'), t('certificadoTx', { a: totalFeitas(C), b: C.ordem.length })),
-    atalho('ementa/', 'mapa', L('Ementa', 'Syllabus'), L('Os 12 mundos, mundo a mundo', 'The 12 worlds, one by one'))));
+    atalho('#/certificado', 'estrela', t('certificado'), t('certificadoTx', { a: totalFeitas(C), b: C.ordem.length }))),
+    h('span', { class: 'fita fita-a', 'aria-hidden': 'true' }), h('span', { class: 'fita fita-b', 'aria-hidden': 'true' }));
   // no computador a cena e a folha de entrada dividem o primeiro quadro (título e botão sempre à vista); o carimbo vem logo abaixo
   limpar(raiz).append(h('div', { class: 'casa' }, h('div', { class: 'casa-abre' }, cena, entrada), placar, prancheta, mapaCidade(), rodape()));
 }
@@ -183,7 +183,7 @@ function telaMundo(n) {
   const vivo = heronVivo({ classe: 'no-mundo' });
   const tudo = m.missoes.every(id => situacao(C, id) === 'concluida');
   if (tudo) setTimeout(() => vivo.reagir('feliz'), 700);
-  limpar(raiz).append(h('div', { class: 'volume' },
+  limpar(raiz).append(h('div', { class: 'volume largo' },
     h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
     h('div', { class: 'mundo-aberto folha' },
       h('span', { class: 'fita fita-a', 'aria-hidden': 'true' }), h('span', { class: 'fita fita-b', 'aria-hidden': 'true' }),
@@ -194,7 +194,7 @@ function telaMundo(n) {
           h('h1', { tabindex: '-1' }, h('span', { lang: 'en' }, m.nome), h('small', {}, tx(m.tema))),
           rico(m.missao, 'p', { class: 'lead' }))),
       h('section', { class: 'mundo-missoes', 'aria-labelledby': 'sum-t' },
-        h('h2', { id: 'sum-t', class: 'quadro-cab' }, h('span', {}, L('Folha', 'Sheet')), h('span', {}, t('sumario'))),
+        h('h2', { id: 'sum-t', class: 'quadro-cab' }, h('span', {}, L('Nº', 'No.')), h('span', {}, t('sumario'))),
         h('ol', { class: 'sumario' }, m.missoes.map((id, i) => {
           const mi = C.missoes[id], sit = situacao(C, id);
           const d = dominio(C, id);
@@ -209,13 +209,13 @@ function telaMundo(n) {
         })))),
     h('div', { class: 'mundo-chao chao-planta' },
       h('section', { class: 'mundo-sabe ficha-nota' }, h('span', { class: 'fita fita-a', 'aria-hidden': 'true' }), h('h2', {}, t('vaiSaber')), rico(m.sabe)),
-      h('p', { class: 'balao balao-chao' }, (() => {
+      h('div', { class: 'mundo-heron' }, h('p', { class: 'balao balao-chao' }, (() => {
         const fx = m.missoes.filter(id => situacao(C, id) === 'concluida').length;
         return fx === m.missoes.length ? L('Prédio pronto. Se quiser, refaça uma missão: o caso novo muda.', 'Building done. Replay a mission if you like: the new case changes.')
           : fx ? L(`Faltam ${m.missoes.length - fx} folhas para fechar este prédio.`, `${m.missoes.length - fx} sheets to go before this building is done.`)
             : L('Comece pela folha 1: cada uma usa a anterior.', 'Start with sheet 1: each one builds on the last.');
       })()),
-      vivo.el),
+      vivo.el)),
     rodape()));
   raiz.querySelector('h1').focus();
 }
@@ -231,8 +231,7 @@ function telaDiario() {
     const cab = h('div', { class: 'diario-cab' },
       h('img', { class: 'diario-predio', src: minhas.length ? `img/predio-${num}.webp` : 'img/predio-obra.webp', alt: '', width: 200, height: 310, loading: 'lazy' }),
       h('h2', {}, h('span', { class: 'placa-n' }, num), ' ', h('span', { lang: 'en' }, m.nome), h('small', {}, tx(m.tema))));
-    if (!minhas.length) return h('section', { class: 'folha folha-diario em-obra', id: `diario-${m.numero}` }, cab,
-      h('p', { class: 'obra-tx' }, L('Em obra: as regras deste prédio aparecem quando você concluir as missões dele.', 'Under construction: this building\'s rules show up when you finish its missions.')));
+    if (!minhas.length) return null;
     return h('section', { class: 'folha folha-diario', id: `diario-${m.numero}` }, fitas(), cab,
       h('ul', {}, minhas.map(id => h('li', {}, h('b', {}, tx(C.missoes[id].titulo)), rico(C.missoes[id].regra, 'span')))));
   };
@@ -242,7 +241,14 @@ function telaDiario() {
       h('p', { class: 'sub' }, L('Cada missão concluída anota a sua regra na folha do prédio, como nota de obra.', 'Each mission you complete writes its rule on the building\'s sheet, like a site note.')),
       h('nav', { class: 'indice', 'aria-label': L('Prédios', 'Buildings') }, h('p', { class: 'indice-tit', 'aria-hidden': 'true' }, L('Prédios', 'Buildings')), h('ol', {}, C.mundos.map(m => h('li', { class: m.missoes.some(id => feitas.includes(id)) ? '' : 'obra' },
         h('a', { href: `#diario-${m.numero}`, onclick: e => { e.preventDefault(); document.getElementById(`diario-${m.numero}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 'aria-label': `${String(m.numero).padStart(2, '0')} · ${m.nome}` }, String(m.numero).padStart(2, '0')))))),
-      h('div', { class: 'folhas-diario' }, C.mundos.map(folha))),
+      h('div', { class: 'folhas-diario' }, C.mundos.map(folha)),
+      (() => {
+        const obra = C.mundos.filter(m => !m.missoes.some(id => feitas.includes(id)));
+        return obra.length ? h('section', { class: 'obras-diario', 'aria-labelledby': 'obras-t' },
+          h('h2', { id: 'obras-t' }, L('Em obra', 'Under construction'), h('small', {}, L(' · as regras aparecem quando você concluir as missões', ' · rules show up when you finish the missions'))),
+          h('ul', {}, obra.map(m => h('li', { id: `diario-${m.numero}` }, h('img', { src: 'img/predio-obra.webp', alt: '', width: 200, height: 310, loading: 'lazy' }),
+            h('span', { class: 'placa-n' }, String(m.numero).padStart(2, '0')), ' ', h('span', { lang: 'en' }, m.nome))))) : null;
+      })()),
     chaoComHeron(feitas.length ? 'feliz' : 'pensa', falta ? L(`Faltam ${falta} regras para fechar a planta.`, `${falta} rules to go before the plan is complete.`) : L('A planta inteira está anotada. Bela obra!', 'The whole plan is written down. Fine work!')),
     rodape()));
   raiz.querySelector('h1').focus();
@@ -275,7 +281,11 @@ function telaConquistas() {
       // a fala aponta o carimbo mais perto de sair, para a folha servir de próximo passo
       const perto = lista.filter(c => !c.ganha).sort((a, b) => (b.a / b.b) - (a.a / a.b))[0];
       const faltam = perto.b - perto.a;
-      return L(`O mais perto é “${perto.nome.pt}”: falta${faltam > 1 ? 'm' : ''} ${faltam} de ${perto.b}. ${perto.desc.pt}`, `The closest is “${perto.nome.en}”: ${faltam} of ${perto.b} to go. ${perto.desc.en}`);
+      if (perto.id.startsWith('ato-')) {
+        const n = +perto.id.slice(4), mundos = C.mundos.filter(m => m.ato === n && m.missoes.some(id => !E.estado().missoes[id]?.concluida)).map(m => m.nome);
+        return L(`Faltam ${faltam} missões para “${perto.nome.pt}”: termine ${mundos.join(' e ')}.`, `${faltam} missions to go for “${perto.nome.en}”: finish ${mundos.join(' and ')}.`);
+      }
+      return L(`O mais perto é “${perto.nome.pt}”: falta${faltam > 1 ? 'm' : ''} ${faltam}. ${perto.desc.pt}`, `The closest is “${perto.nome.en}”: ${faltam} to go. ${perto.desc.en}`);
     })() : L('Todos os carimbos na folha!', 'Every stamp on the sheet!')),
     rodape()));
   raiz.querySelector('h1').focus();

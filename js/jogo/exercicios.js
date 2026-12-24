@@ -191,7 +191,7 @@ export function montarExercicio(ex) {
 
 // ---------- desenho de dependências (planta) ----------
 // arestas: { de, para, tipo: 'chamada' | 'evento' | 'dado', alerta }; a seta sai de quem depende (chamada) ou de quem publica (evento)
-const ALT = 52, FUNDO = 8;
+const ALT = 60, FUNDO = 9;
 let LARG = 124;
 // devolve os ids na ordem da corrente se as ligações formam um caminho único que passa por todos (a→b→c→d), senão null
 function cadeia(nos, arestas) {
@@ -215,7 +215,7 @@ export function desenharGrafo(nos, arestas, opcoes = {}) {
   const ordemPilha = opcoes.roda ? null : cadeia(nos, arestas);
   let W, H, pos;
   if (ordemPilha) {
-    W = estreito ? 340 : 540; H = 40 + n * (ALT + 34);
+    W = LARG + FUNDO + 60; H = 40 + n * (ALT + 34);
     pos = new Map(ordemPilha.map((id, i) => [id, { x: W / 2 - FUNDO / 2, y: 30 + ALT / 2 + i * (ALT + 34) }]));
   } else {
     W = estreito ? 340 : 540; H = estreito ? (n > 4 ? 470 : 400) : (n > 4 ? 370 : 310);
@@ -235,7 +235,11 @@ export function desenharGrafo(nos, arestas, opcoes = {}) {
   // setas curvas, como as da cena: cada uma arqueia para o seu lado esquerdo, então ida e volta nunca se sobrepõem
   const linhas = arestas.map(a => {
     const p = pos.get(a.de), q = pos.get(a.para);
-    const len = Math.hypot(q.x - p.x, q.y - p.y) || 1, nx = -(q.y - p.y) / len, ny = (q.x - p.x) / len, curva = ordemPilha ? 0 : Math.min(30, len * .14);
+    const len = Math.hypot(q.x - p.x, q.y - p.y) || 1, curva = ordemPilha ? 0 : Math.min(30, len * .14);
+    let nx = -(q.y - p.y) / len, ny = (q.x - p.x) / len;
+    const volta = arestas.some(b => b.de === a.para && b.para === a.de);
+    const mx = (p.x + q.x) / 2 - W / 2, my = (p.y + q.y) / 2 - H / 2;
+    if (!volta && nx * mx + ny * my < 0) { nx = -nx; ny = -ny; } // sem volta, a curva abre para fora e não cruza o miolo
     const ctl = { x: (p.x + q.x) / 2 + nx * curva, y: (p.y + q.y) / 2 + ny * curva };
     const A = corte(ctl, p, 3), B = corte(ctl, q, 5);
     return s('path', { d: `M${A.x.toFixed(1)},${A.y.toFixed(1)} Q${ctl.x.toFixed(1)},${ctl.y.toFixed(1)} ${B.x.toFixed(1)},${B.y.toFixed(1)}`,
@@ -247,19 +251,20 @@ export function desenharGrafo(nos, arestas, opcoes = {}) {
     const alerta = opcoes.alerta && opcoes.alerta.has(no.id), destaque = opcoes.destaque === no.id;
     const x = p.x - LARG / 2, y = p.y - ALT / 2;
     const janelas = (LARG > 110 ? [0, 1, 2, 3, 4] : [0, 1, 2, 3]).map(k => s('rect', { x: (x + 14 + k * 21).toFixed(1), y: (y + 9).toFixed(1), width: 11, height: 7, class: 'janela' }));
+    janelas.push(s('rect', { x: (x + LARG - 22).toFixed(1), y: (y + ALT - 14).toFixed(1), width: 10, height: 14, class: 'porta' }));
     return s('g', { class: `no-planta${alerta ? ' alerta' : ''}${destaque ? ' destaque' : ''}` },
       s('path', { d: `M${(x + LARG).toFixed(1)},${y.toFixed(1)} l${FUNDO},${-FUNDO} v${ALT} l${-FUNDO},${FUNDO} z`, class: 'lado' }),
       s('path', { d: `M${x.toFixed(1)},${y.toFixed(1)} l${FUNDO},${-FUNDO} h${LARG} l${-FUNDO},${FUNDO} z`, class: 'lado' }),
       s('rect', { x: x.toFixed(1), y: y.toFixed(1), width: LARG, height: ALT, class: 'fachada' }),
       ...janelas,
-      s('text', { x: p.x.toFixed(1), y: (y + 38).toFixed(1), 'text-anchor': 'middle', class: tx(no.nome).length > 9 ? 'nome-longo' : null }, tx(no.nome)));
+      s('text', { x: (p.x - 6).toFixed(1), y: (y + 40).toFixed(1), 'text-anchor': 'middle', textLength: tx(no.nome).length > 9 ? LARG - 34 : null, lengthAdjust: 'spacingAndGlyphs' }, tx(no.nome)));
   });
   const desc = arestas.map(a => {
     const de = tx(nos.find(x => x.id === a.de).nome), para = tx(nos.find(x => x.id === a.para).nome);
     return a.tipo === 'evento' ? L(`${de} publica um evento que ${para} escuta`, `${de} publishes an event ${para} listens to`)
       : a.tipo === 'dado' ? L(`${de} lê dados de ${para}`, `${de} reads data from ${para}`) : L(`${de} depende de ${para}`, `${de} depends on ${para}`);
   }).join('; ');
-  return s('svg', { class: 'grafo-svg', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${L('Diagrama', 'Diagram')}: ${desc || L('sem ligações', 'no connections')}.` },
+  return s('svg', { class: `grafo-svg${ordemPilha ? ' pilha' : ''}`, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${L('Diagrama', 'Diagram')}: ${desc || L('sem ligações', 'no connections')}.` },
     s('defs', {}, marca(idSeta, 'ponta'), marca(idAlerta, 'ponta alerta')), ...linhas, ...caixas);
 }
 
@@ -302,7 +307,7 @@ function labGrafo(ex) {
   const figura = h('figure', { class: 'planta-grafo lab-planta', tabindex: '0', 'aria-label': L('Desenho das dependências', 'Dependency drawing') });
   const status = h('p', { class: 'lab-status', 'aria-live': 'polite' });
   // cada ligação é uma régua de opções curtas (chama, evento, interface, remove); a frase inteira fica no nome acessível
-  const CURTO = { chamada: L('chama', 'calls'), evento: L('evento', 'event'), inverter: L('interface', 'interface'), remover: L('remove', 'remove') };
+  const CURTO = { chamada: L('chama', 'calls'), evento: L('evento', 'event'), inverter: L('interface', 'interface'), remover: L('sem ligação', 'no link') };
   const campos = ex.ligacoes.map((l, i) => {
     const nome = novoId('lig');
     const radios = l.estados.map((e, k) => {
@@ -412,7 +417,7 @@ function labSistema(ex) {
     caminho.replaceChildren(...ex.servicos.map((sv, i) => {
       const ps = r.porServico[i], rep = cfg[`replicas:${sv.id}`] || 1;
       const linhas = ps.fila ? [L('por fila: fora do caminho', 'queued: off the path')]
-        : [`${pctBR(ps.disp)} · ${numeroBR(ps.lat.toFixed(ps.lat < 10 ? 1 : 0))} ms`,
+        : [pctBR(ps.disp), `${numeroBR(ps.lat.toFixed(ps.lat < 10 ? 1 : 0))} ms`,
           ps.cap != null ? L(`${numeroBR(Math.round(ps.demanda))}/s de ${numeroBR(ps.cap)}/s${ps.saturado ? ': saturado' : ''}`, `${numeroBR(Math.round(ps.demanda))}/s of ${numeroBR(ps.cap)}/s${ps.saturado ? ': saturated' : ''}`) : null];
       return h('li', { class: `etapa-op${ps.fila ? ' fila' : ''}${ps.saturado ? ' alerta' : ''}` },
         predioMini(rep), h('b', {}, tx(sv.nome)), rep > 1 ? h('span', { class: 'rep' }, `×${rep}`) : null,
@@ -423,10 +428,16 @@ function labSistema(ex) {
       ...item(L('Disponibilidade', 'Availability'), pctBR(r.disp), m.disp_min == null ? null : r.disp >= m.disp_min),
       ...item(L('Tempo de resposta', 'Response time'), `${numeroBR(r.lat)} ms`, m.lat_max == null ? null : r.lat <= m.lat_max),
       ...item(L('Custo por mês', 'Monthly cost'), `${r.custo} ${L('créditos', 'credits')}`, m.custo_max == null ? null : r.custo <= m.custo_max));
-    if (mexeu) {
+    {
       const sat = r.saturados.map(id => tx(ex.servicos.find(x => x.id === id).nome));
+      const falta = [];
+      if (m.disp_min != null && r.disp < m.disp_min) falta.push(L(`+${numeroBR(((m.disp_min - r.disp) * 100).toFixed(2))} pp de disponibilidade`, `+${((m.disp_min - r.disp) * 100).toFixed(2)} pp of availability`));
+      if (m.lat_max != null && r.lat > m.lat_max) falta.push(L(`−${numeroBR(Math.round(r.lat - m.lat_max))} ms`, `−${Math.round(r.lat - m.lat_max)} ms`));
+      if (m.custo_max != null && r.custo > m.custo_max) falta.push(L(`−${r.custo - m.custo_max} créditos`, `−${r.custo - m.custo_max} credits`));
       status.textContent = (sat.length ? L(`Saturado: ${sat.join(', ')}. `, `Saturated: ${sat.join(', ')}. `) : '') +
-        (ok ? L('Meta cumprida: aperte Verificar.', 'Goal met: press Check.') : L('Meta ainda não cumprida.', 'Goal not met yet.'));
+        (ok ? L('Meta cumprida: aperte Verificar.', 'Goal met: press Check.') : L(`Falta: ${falta.join(' e ') || 'aliviar o que está saturado'}.`, `Missing: ${falta.join(' and ') || 'relieve what is saturated'}.`));
+    }
+    if (mexeu) {
       if (ok !== okAntes) area.dispatchEvent(new CustomEvent('lab-mudou', { bubbles: true, detail: { ok } }));
     }
     okAntes = ok;
@@ -440,7 +451,6 @@ function labSistema(ex) {
       h('figure', { class: 'planta-op' }, caminho, painel, h('figcaption', {}, L('O pedido passa por cada serviço em série: as disponibilidades se multiplicam e os tempos se somam.', 'The request goes through each service in series: availabilities multiply and times add up.')))),
     status);
   atualizar(false);
-  status.textContent = L('Mexa nos controles: os números se atualizam na hora.', 'Change the controls: the numbers update immediately.');
   return {
     el: area, focar: () => campos[0]?.inp,
     conferir() {

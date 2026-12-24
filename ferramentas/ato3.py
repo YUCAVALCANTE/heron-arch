@@ -465,8 +465,6 @@ M.append(missao("m09c", 9, L("Desafio do distrito: partições e o que ceder", "
 # a linha do tempo que a Heron desenhou no caso do m07c (a lição cita o desenho, então ele aparece junto do caso)
 next(m for m in M if m["id"] == "m07c")["figura"] = linha([
     (L("t0", "t0"), L("BEGIN · grava a reserva", "BEGIN · save the booking"), ""),
-    (L("t1", "t1"), L("COMMIT no banco", "COMMIT in the database"), "ok"),
-    (L("t1 → t2", "t1 → t2"), L("o processo pode cair aqui: reserva gravada, aviso nunca sai", "the process may die here: booking saved, notice never sent"), "vao"),
+    (L("t1 · COMMIT no banco", "t1 · COMMIT in the database"), L("de t1 a t2 o processo pode cair: reserva gravada, aviso nunca sai", "from t1 to t2 the process may die: booking saved, notice never sent"), "vao"),
     (L("t2", "t2"), L("publica o evento na fila", "publish the event to the queue"), ""),
 ], L("Fig. · Escrita dupla: entre o COMMIT e a publicação não há transação que cubra os dois.", "Fig. · Dual write: between the COMMIT and the publish there's no transaction covering both."))
-
