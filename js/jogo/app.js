@@ -220,6 +220,10 @@ function telaMundo(n) {
   raiz.querySelector('h1').focus();
 }
 
+// andaime desenhado no traço dos prédios em obra do mapa: marfim, treliça visível
+const andaime = () => s('svg', { class: 'andaime', viewBox: '0 0 24 32', 'aria-hidden': 'true' },
+  s('path', { d: 'M3 2v28M21 2v28M3 10h18M3 20h18M3 2h18M3 10l18 10M21 10L3 20M3 2l18 8M1 30h22' }));
+
 // ---------- diário de obra: as regras das missões concluídas, uma folha por prédio (os que faltam, em obra) ----------
 function telaDiario() {
   const feitas = C.ordem.filter(id => E.estado().missoes[id]?.concluida);
@@ -246,8 +250,8 @@ function telaDiario() {
       (() => {
         const obra = C.mundos.filter(m => !m.missoes.some(id => feitas.includes(id)));
         return obra.length ? h('section', { class: 'obras-diario', 'aria-labelledby': 'obras-t' },
-          h('h2', { id: 'obras-t' }, L('Em obra', 'Under construction'), h('small', {}, L(' · as regras aparecem quando você concluir as missões', ' · rules show up when you finish the missions'))),
-          h('ul', {}, obra.map(m => h('li', { id: `diario-${m.numero}` }, h('img', { src: 'img/predio-obra.webp', alt: '', width: 200, height: 310, loading: 'lazy' }),
+          h('h2', { id: 'obras-t' }, L('Em obra', 'Under construction')), h('p', { class: 'obras-tx' }, L('As regras aparecem quando você concluir as\u00a0missões.', 'The rules show up when you finish the\u00a0missions.')),
+          h('ul', {}, obra.map(m => h('li', { id: `diario-${m.numero}` }, andaime(),
             h('span', { class: 'placa-n' }, String(m.numero).padStart(2, '0')), ' ', h('span', { lang: 'en' }, m.nome))))) : null;
       })()),
     chaoComHeron(feitas.length ? 'feliz' : 'pensa', falta ? L(`Faltam ${falta} regras para fechar a planta.`, `${falta} rules to go before the plan is complete.`) : L('A planta inteira está anotada. Bela obra!', 'The whole plan is written down. Fine work!')),
