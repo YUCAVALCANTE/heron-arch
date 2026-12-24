@@ -48,7 +48,7 @@ export function selo(c, ganha = true) {
       s('filter', { id: f, x: '-10%', y: '-10%', width: '120%', height: '120%' },
         s('feTurbulence', { type: 'fractalNoise', baseFrequency: '.9', numOctaves: '2', seed: String(k * 7), result: 'r' }),
         s('feDisplacementMap', { in: 'SourceGraphic', in2: 'r', scale: '2.6' })),
-      s('path', { id: cima, d: 'M18,50 A32,32 0 0 1 82,50' }),
+      s('path', { id: cima, d: 'M21,50 A29,29 0 0 1 79,50' }),
       s('path', { id: baixo, d: 'M14,50 A36,36 0 0 0 86,50' })),
     s('g', { filter: `url(#${f})` },
       s('circle', { cx: 50, cy: 50, r: 46, class: 'aro' }), s('circle', { cx: 50, cy: 50, r: 40.5, class: 'aro fino' }),

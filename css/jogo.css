@@ -1136,3 +1136,68 @@ html[lang="en"] :checked + .chave-txt::before { content: "ON"; }
   .obras-diario ul { display: grid; grid-template-columns: 1fr 1fr; }
 }
 .planta-grafo .grafo-svg.pilha { max-width: 260px; margin: 0 auto; display: block; }
+
+/* =====================================================================================================
+   Rodada 5 do crítico
+   ===================================================================================================== */
+/* início: cena e folha com a mesma altura; células do placar sem vão embaixo */
+.casa-abre { align-items: stretch; }
+.casa-abre .cena { align-self: start; }
+.casa-abre .entrada { align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding: 20px 26px; }
+.casa-abre .entrada .lead { font-size: 1rem; margin-bottom: 8px; }
+.placar dl > div { display: flex; flex-direction: column; justify-content: center; }
+.predio-tema { font-size: .9rem; }
+/* mundo: margem da asa; "Ao fim" dentro da folha */
+.mundo-aberto .mundo-sabe { margin: 0 0 24px; }
+.heron-viva.no-mundo { margin-right: 16px; }
+/* linha do tempo: hachura só numa faixa fina sob o trecho laranja; texto alinhado ao t1 */
+.linha-tempo li.marco-vao { background: none; }
+.linha-tempo li.marco-vao::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 7px; background: repeating-linear-gradient(-45deg, rgba(238, 154, 76, .45) 0 2px, transparent 2px 6px); }
+.linha-tempo li.marco-vao .marco-tx { padding-left: 0; }
+/* lab de grafo: opções sempre 2×2; lab de sistema: nome inteiro no cartão */
+.seg-opcoes { display: grid; grid-template-columns: 1fr 1fr; }
+.seg-opcoes label + label { border-left: 0; }
+.seg-opcoes label:nth-child(even) { border-left: 2px solid var(--linha); }
+.seg-opcoes label:nth-child(n+3) { border-top: 2px solid var(--linha); }
+.etapa-op > .etapa-predio { width: 34px; height: 36px; }
+.etapa-op > b { overflow-wrap: normal; word-break: normal; hyphens: manual; font-size: .9rem; }
+.painel-op dd.neutro small { display: block; font-size: .8125rem; white-space: nowrap; }
+.planta-op .painel-op { margin: 0 0 16px; }
+/* carimbos: régua de 9 trechos numa linha, ícones maiores e mais claros, status no pé da célula */
+.selo-cota { flex-wrap: nowrap; max-width: none; gap: 3px; }
+.selo-cota i { width: 11px; height: 9px; border-width: 1.5px; }
+.selo:not(.ganho) { color: rgba(239, 230, 209, .8); }
+.selo:not(.ganho) .ico { width: 46px; height: 46px; }
+.selos li { height: 100%; }
+.selos li .selo-prog { margin-top: auto; padding-top: 6px; }
+.carimbo-svg .arco-tx { font-size: 8.4px; letter-spacing: 1.5px; }
+/* lição: o Mestre Celso ao lado do Bento quando o caso cita ele */
+.fala-chao { display: flex; align-items: flex-end; gap: 4px; }
+.fala-celso-junto { width: 58px; }
+/* diário: missões que ainda faltam no prédio */
+.regra-obra { color: var(--texto-s); font: 600 .9rem var(--mono); border: 1.5px dashed rgba(239, 230, 209, .45); padding: 6px 10px; list-style: none; margin-top: 8px; }
+.ctx-ver { min-height: 44px; }
+@media (max-width: 760px) {
+  .predio-tema { font-size: .875rem; }
+  .casa-abre .entrada { padding: 22px 18px 20px; }
+  .prancheta li:last-child { grid-column: 1 / -1 !important; }
+  .prancheta li:last-child .atalho { flex-direction: row; align-items: center; }
+  .selos li:nth-child(4n+1) .selo.ganho { transform: rotate(-12deg) !important; }
+  .selos li:nth-child(4n+2) .selo.ganho { transform: rotate(8deg) !important; }
+  .selos li:nth-child(4n+3) .selo.ganho { transform: rotate(-8deg) !important; }
+  .selos li:nth-child(4n+4) .selo.ganho { transform: rotate(13deg) !important; }
+  .selo-cota i { width: 9px; }
+  .painel-op { grid-template-columns: 46% minmax(0, 1fr); }
+  .heron-viva.no-mundo { margin-right: 20px; }
+  /* faixa fixa: Heron de 52 px e balão de duas linhas */
+  .lado-base { padding: 4px 10px 0; }
+  .lado-base .heron-viva.no-palco { width: 52px; }
+  .lado-base .balao { max-height: 3.4em; padding: 4px 10px; margin-bottom: 8px; font-size: .95rem; line-height: 1.35; }
+  .lado-base .balao::before { display: none; }
+  .palco { padding-bottom: 160px; }
+  /* ficha do caso: o ajudante pousado acima do texto, à direita, sem estreitar o parágrafo */
+  .fala-chao { position: relative; top: auto; right: auto; justify-content: flex-end; padding: 0 12px; margin-bottom: -2px; }
+  .fala-chao::after { left: auto; right: 6px; width: 130px; }
+  .fala-lamina { padding-right: 18px; min-height: 0; }
+  .fala-heron .fala-chao { display: none; }
+}

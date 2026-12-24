@@ -114,7 +114,7 @@ function telaInicio() {
       h('div', {}, h('dt', {}, t('xp')), h('dd', {}, String(st.xp || 0), h('small', {}, L('pontos de experiência', 'experience points')))),
       h('div', {}, h('dt', {}, t('nivel')), h('dd', {}, `${nv.n}`, h('small', {}, t(`nivelNome${nv.n}`)))),
       h('div', {}, h('dt', {}, t('sequencia')), h('dd', {}, String(E.sequencia()), h('small', {}, E.sequencia() ? L('não deixe parar', 'keep it going') : L('comece hoje', 'start today'))))),
-    h('div', { class: 'nivel-bloco' }, h('p', { class: 'nivel-rot' }, nv.prox ? L(`Nível ${nv.n + 1}: ${st.xp || 0} de ${nv.prox} XP`, `Level ${nv.n + 1}: ${st.xp || 0} of ${nv.prox} XP`) : L('Nível máximo', 'Top level')), h('div', { class: 'nivel-cota', 'aria-hidden': 'true' }, nivelBarra)),
+    h('div', { class: 'nivel-bloco' }, h('p', { class: 'nivel-rot' }, nv.prox ? L(`Rumo ao nível ${nv.n + 1} · faltam ${nv.prox - (st.xp || 0)} XP`, `Towards level ${nv.n + 1} · ${nv.prox - (st.xp || 0)} XP to go`) : L('Nível máximo', 'Top level')), h('div', { class: 'nivel-cota', 'aria-hidden': 'true' }, nivelBarra)),
     h('div', { class: 'meta' }, h('span', { id: 'meta-rot' }, t('meta')),
       h('div', { class: 'seg', role: 'group', 'aria-labelledby': 'meta-rot' }, [2, 3, 5].map(n => h('button', { type: 'button', 'aria-pressed': String(meta === n), onclick: () => { E.definirMeta(meta === n ? 0 : n); rota(); } }, L(`${n} dias`, `${n} days`)))),
       meta ? h('div', { class: 'meta-dias' },
@@ -190,9 +190,10 @@ function telaMundo(n) {
       h('section', { class: 'mundo-cab' },
         h('span', { class: 'mundo-predio', 'aria-hidden': 'true' }, h('img', { src: `img/predio-${String(m.numero).padStart(2, '0')}.webp`, alt: '', width: 200, height: 310 })),
         h('div', { class: 'mundo-tit' },
-          h('p', { class: 'kicker' }, `${L(`Distrito ${m.ato}`, `District ${m.ato}`)} · ${tx(ato.nome)} · ${t('mundo', { n: m.numero })}`),
+          h('p', { class: 'kicker' }, `${L(`Distrito\u00a0${m.ato}`, `District\u00a0${m.ato}`)}\u00a0· ${tx(ato.nome)}\u00a0· ${t('mundo', { n: m.numero })}`),
           h('h1', { tabindex: '-1' }, h('span', { lang: 'en' }, m.nome), h('small', {}, tx(m.tema))),
           rico(m.missao, 'p', { class: 'lead' }))),
+      h('section', { class: 'mundo-sabe ficha-nota' }, h('h2', {}, t('vaiSaber')), rico(m.sabe)),
       h('section', { class: 'mundo-missoes', 'aria-labelledby': 'sum-t' },
         h('h2', { id: 'sum-t', class: 'quadro-cab' }, h('span', {}, L('Nº', 'No.')), h('span', {}, t('sumario'))),
         h('ol', { class: 'sumario' }, m.missoes.map((id, i) => {
@@ -202,13 +203,12 @@ function telaMundo(n) {
             h('span', { class: 'cap-rev', 'aria-hidden': 'true' }, h('b', {}, String(i + 1))),
             h('div', { class: 'cap-tx' },
               h('p', { class: 'cap-tit' }, tx(mi.titulo), mi.desafio ? h('span', { class: 'tag' }, t('desafioAto')) : null),
-              h('p', { class: 'cap-sit' }, t(sit === 'travada' ? 'nova' : sit), d ? ` · ${t(`nivel${d}`)}` : '')),
+              h('p', { class: 'cap-sit' }, t(sit === 'travada' ? 'nova' : sit), d ? ` · ${L(`domínio ${d} de 3`, `mastery ${d} of 3`)}` : '')),
             sit === 'travada' ? h('span', { class: 'cap-trava' }, L('Depois da anterior', 'After the previous one'))
               : h('a', { class: `btn ${sit === 'concluida' ? 'couro' : 'ouro'} mini`, href: `#/missao/${id}`, 'aria-label': `${t(sit === 'concluida' ? 'jogarDeNovo' : sit === 'emAndamento' ? 'retomar' : 'jogar')}: ${tx(mi.titulo)}` },
                 t(sit === 'concluida' ? 'jogarDeNovo' : sit === 'emAndamento' ? 'retomar' : 'jogar')));
         })))),
     h('div', { class: 'mundo-chao chao-planta' },
-      h('section', { class: 'mundo-sabe ficha-nota' }, h('span', { class: 'fita fita-a', 'aria-hidden': 'true' }), h('h2', {}, t('vaiSaber')), rico(m.sabe)),
       h('div', { class: 'mundo-heron' }, h('p', { class: 'balao balao-chao' }, (() => {
         const fx = m.missoes.filter(id => situacao(C, id) === 'concluida').length;
         return fx === m.missoes.length ? L('Prédio pronto. Se quiser, refaça uma missão: o caso novo muda.', 'Building done. Replay a mission if you like: the new case changes.')
@@ -233,7 +233,8 @@ function telaDiario() {
       h('h2', {}, h('span', { class: 'placa-n' }, num), ' ', h('span', { lang: 'en' }, m.nome), h('small', {}, tx(m.tema))));
     if (!minhas.length) return null;
     return h('section', { class: 'folha folha-diario', id: `diario-${m.numero}` }, fitas(), cab,
-      h('ul', {}, minhas.map(id => h('li', {}, h('b', {}, tx(C.missoes[id].titulo)), rico(C.missoes[id].regra, 'span')))));
+      h('ul', {}, m.missoes.map((id, i) => minhas.includes(id) ? h('li', {}, h('b', {}, tx(C.missoes[id].titulo)), rico(C.missoes[id].regra, 'span'))
+        : h('li', { class: 'regra-obra' }, L(`Missão ${i + 1} · em obra`, `Mission ${i + 1} · under construction`)))));
   };
   limpar(raiz).append(h('div', { class: 'volume largo' },
     h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),

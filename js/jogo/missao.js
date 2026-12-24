@@ -18,7 +18,7 @@ function paragrafos(o) {
   const frases = String(tx(o)).split(/(?<=[.!?:])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ“"(])/);
   const blocos = [];
   for (const f of frases) { if (blocos.length && blocos[blocos.length - 1].length + f.length < 420) blocos[blocos.length - 1] += ' ' + f; else blocos.push(f); }
-  const vista = blocos.slice(0, 3), alem = blocos.slice(3);
+  const vista = blocos.slice(0, 2), alem = blocos.slice(2);
   return h('div', { class: 'paragrafos' }, vista.map(b => rico(b)),
     alem.length ? h('details', { class: 'ctx-dobra ir-alem' }, h('summary', {}, L('Para ir além: operação e armadilhas', 'Going further: operations and pitfalls'), h('span', { class: 'ctx-ver' }, L('+ ler', '+ read'))), alem.map(b => rico(b))) : null);
 }
@@ -48,7 +48,7 @@ export function telaMissao(C, raiz, id) {
   const F = abrirFoco(raiz, {});
   const vivo = heronVivo({ classe: 'no-palco' });
   const reagir = tipo => vivo.reagir(tipo);
-  const balao = h('div', { class: 'balao', role: 'status' });
+  const balao = h('div', { class: 'balao', role: 'status', tabindex: '0', 'aria-label': L('Fala da Heron', 'Heron says') });
   // ao lado: as palavras do caso em fichas e, embaixo, a Heron no chão da planta. Quem abre o caso (Bento ou
   // Mestre Celso) aparece de corpo inteiro na fala da abertura; quando é a Heron, a fala é a do balão grande.
   const etiquetas = h('div', { class: 'etiquetas', role: 'region', tabindex: '0', 'aria-label': L('Palavras do caso', 'Words in this case') });
@@ -116,19 +116,20 @@ export function telaMissao(C, raiz, id) {
     const corpo = f.querySelector('.fala-corpo');
     if (corpo && mi.quem === 'heron' && citaCelso) corpo.src = 'img/celso-desconfia.webp';
     else if (corpo && mi.quem === 'bento' && /quebr|caiu|parou|falh|zerad|estour/i.test(tx(mi.abertura))) corpo.src = 'img/bento-susto-asa.webp';
+    if (corpo && mi.quem === 'bento' && /Celso/.test(tx(mi.abertura))) corpo.before(h('img', { class: 'fala-corpo fala-celso-junto', src: 'img/celso-desconfia.webp', alt: '', width: 468, height: 540 }));
     else if (corpo && mi.quem === 'celso' && posNoMundo === 2) corpo.src = 'img/celso-explica.webp';
     f.querySelector('.fala-lamina > .fita')?.remove(); // o caso já fica preso pela folha; fita a mais só polui
     if (mi.figura) f.querySelector('.fala-lamina').append(contexto(mi.figura));
     return f;
   }
   function abertura() {
-    notaTermos(false);
+    notaTermos(true);
     limpar(F.corpo).append(
       kicker(mi.desafio ? t('desafioAto') : ''),
       rico(mi.titulo, 'h1', { tabindex: '-1' }),
       casoAberto(),
       h('section', { class: 'ideia' }, h('h2', {}, t('ideia')), paragrafos(mi.ideia)),
-      mi.termos?.length ? h('section', { class: 'termos' }, h('h2', {}, t('termos')),
+      mi.termos?.length && celular.matches ? h('section', { class: 'termos' }, h('h2', {}, t('termos')),
         h('dl', {}, mi.termos.map(x => h('div', { class: 'termo' }, h('dt', {}, tx(x.t)), h('dd', {}, rico(x.d, 'span')))))) : null);
     // a Heron reage a quem trouxe o caso: aponta no dela, desconfia da pressa do Bento, escuta o Mestre Celso
     const FALA_ABRE = {
@@ -166,7 +167,7 @@ export function telaMissao(C, raiz, id) {
       celular.matches && (mi.termos || []).length ? h('details', { class: 'ctx-dobra termos-dobra' }, h('summary', {}, L('Palavras do caso', 'Words in this case'), h('span', { class: 'ctx-ver' }, L('+ ver', '+ show'))),
         h('dl', { class: 'nota-termos' }, mi.termos.map(tm => h('div', { class: 'etiqueta' }, h('dt', {}, tx(tm.t)), h('dd', {}, rico(tm.d, 'span')))))) : null,
       x.el, certezaEl, retorno);
-    dizer(ex.fala || (transf ? L('Caso novo. Mesma ideia, outro lugar.', 'New case. Same idea, different place.') : ex.tipo === 'lab' && ex.modo === 'grafo' ? L('Mexa em cada ligação e olhe as setas: laranja é ciclo. Quando a lista ficar toda marcada, verifique.', 'Change each connection and watch the arrows: orange is a cycle. When the list is all ticked, check.') : ex.tipo === 'lab' ? L('É uma simulação de Atrium: mude e veja o resultado na hora. Dá para testar quantas vezes quiser.', 'It\'s a simulation of Atrium: change things and see the result right away. Try as many times as you like.') : (FALA_TIPO[ex.tipo] || FALA_TIPO.escolha)()));
+    dizer(ex.fala || (transf ? L('Caso novo. Mesma ideia, outro lugar.', 'New case. Same idea, different place.') : ex.tipo === 'lab' && ex.modo === 'grafo' ? L('Mexa em cada ligação e olhe as setas: laranja é ciclo. Quando a lista ficar toda marcada, verifique.', 'Change each connection and watch the arrows: orange is a cycle. When the list is all ticked, check.') : ex.tipo === 'lab' ? L('Comece pelo que não precisa responder na hora; depois olhe o que ficou saturado. O painel diz quanto falta.', 'Start with what doesn\'t need to answer right away; then look at what is saturated. The panel says how much is missing.') : (FALA_TIPO[ex.tipo] || FALA_TIPO.escolha)()));
 
     const bDica = botao(t('pedirDica'), 'couro', () => {
       if (pista < npistas) {

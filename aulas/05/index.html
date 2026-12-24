@@ -122,7 +122,7 @@
     <section class="pagina capitulo" aria-labelledby="c1">
       <p class="kicker">Missão 5.2</p>
       <h2 id="c1">O hexágono: núcleo, portas e adaptadores</h2>
-      <p class="caso">A prefeitura vai trocar o banco SQL por um serviço de banco gerenciado e quer, também, receber reservas por um robô de mensagens. O Celso lembra: “da última vez que trocamos de banco, levou oito meses, porque o banco estava em toda parte”.</p>
+      <p class="caso">A prefeitura vai trocar o banco SQL por um serviço de banco gerenciado e quer, também, receber reservas por um robô de mensagens. O Mestre Celso lembra: “da última vez que trocamos de banco, levou oito meses, porque o banco estava em toda parte”.</p>
       <h3>A ideia</h3>
       <p>Na <strong>arquitetura hexagonal</strong> (Alistair Cockburn, 2005), o núcleo da aplicação não tem “em cima” nem “embaixo”: tem <strong>portas</strong>. <strong>Portas de entrada</strong> (dirigentes) são os casos de uso que o mundo pode pedir: ReservarQuadra. <strong>Portas de saída</strong> (dirigidas) são o que o núcleo precisa do mundo: RepositorioReservas, Cobrador. <strong>Adaptadores</strong> ligam tecnologias às portas: a tela web e o robô de mensagens chamam a porta de entrada; o adaptador SQL e o adaptador do banco gerenciado implementam a de saída. A <strong>regra da dependência</strong> (a mesma da Clean Architecture): todo código aponta para dentro; o núcleo não importa nada de tecnologia.</p>
       <h3>Palavras novas</h3>

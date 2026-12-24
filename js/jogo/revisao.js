@@ -37,7 +37,7 @@ export function telaRevisao(C, raiz) {
   const fila = (treino ? itensDisponiveis(C).sort(() => Math.random() - 0.5) : dev).slice(0, POR_SESSAO);
   const F = abrirFoco(raiz, { rotuloFechar: L('Fechar a revisão', 'Close the review') });
   const vivo = heronVivo({ classe: 'no-palco' });
-  const balao = h('div', { class: 'balao', role: 'status' });
+  const balao = h('div', { class: 'balao', role: 'status', tabindex: '0', 'aria-label': L('Fala da Heron', 'Heron says') });
   F.lado.append(h('div', { class: 'lado-base' }, balao, vivo.el));
   const dizer = txt => limpar(balao).append(h('p', {}, txt));
   if (!fila.length) {

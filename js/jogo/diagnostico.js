@@ -12,7 +12,7 @@ import { ev } from './metricas.js';
 export function telaDiagnostico(C, raiz, ato) {
   const F = abrirFoco(raiz, { rotuloFechar: L('Fechar o teste', 'Close the test') });
   const vivo = heronVivo({ classe: 'no-palco' });
-  const balao = h('div', { class: 'balao', role: 'status' });
+  const balao = h('div', { class: 'balao', role: 'status', tabindex: '0', 'aria-label': L('Fala da Heron', 'Heron says') });
   F.lado.append(h('div', { class: 'lado-base' }, balao, vivo.el));
   const dizer = txt => limpar(balao).append(h('p', {}, txt));
   if (!ato) {

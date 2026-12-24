@@ -448,7 +448,7 @@ function labSistema(ex) {
     h('p', { class: 'lab-meta' }, h('b', {}, L('Meta: ', 'Goal: ')), metaSistema(ex.meta), L(`, com ${ex.carga} pedidos/s.`, `, at ${ex.carga} requests/s.`)),
     h('div', { class: 'lab-grade' },
       h('div', { class: 'lab-ajustes' }, h('fieldset', {}, h('legend', {}, L('Controles da operação', 'Operations controls')), campos.map(c => c.el))),
-      h('figure', { class: 'planta-op' }, caminho, painel, h('figcaption', {}, L('O pedido passa por cada serviço em série: as disponibilidades se multiplicam e os tempos se somam.', 'The request goes through each service in series: availabilities multiply and times add up.')))),
+      h('figure', { class: 'planta-op' }, painel, caminho, h('figcaption', {}, L('O pedido passa por cada serviço em série: as disponibilidades se multiplicam e os tempos se somam.', 'The request goes through each service in series: availabilities multiply and times add up.')))),
     status);
   atualizar(false);
   return {

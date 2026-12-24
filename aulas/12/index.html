@@ -108,7 +108,7 @@
     <section class="pagina capitulo" aria-labelledby="c0">
       <p class="kicker">Missão 12.1</p>
       <h2 id="c0">Trocar o motor com o avião voando</h2>
-      <p class="caso">O sistema antigo de matrículas, de 2004, ainda faz tudo: inscrição, turmas, frequência e boletos. A prefeitura quer o sistema novo. O Bento propõe reescrever do zero em seis meses e virar a chave num domingo. O Celso viu isso dar errado duas vezes.</p>
+      <p class="caso">O sistema antigo de matrículas, de 2004, ainda faz tudo: inscrição, turmas, frequência e boletos. A prefeitura quer o sistema novo. O Bento propõe reescrever do zero em seis meses e virar a chave num domingo. O Mestre Celso viu isso dar errado duas vezes.</p>
       <h3>A ideia</h3>
       <p>Reescritas completas com troca num dia (<strong>big bang</strong>) acumulam risco: o sistema antigo continua mudando enquanto o novo é escrito, regras esquecidas só aparecem no dia da troca, e não há volta fácil. O padrão <strong>figueira estranguladora</strong> (*strangler fig*, nome de Martin Fowler) faz o contrário: põe uma <strong>fachada</strong> (um roteador) na frente do sistema antigo e migra <strong>uma fatia por vez</strong> para o novo; cada fatia entra em produção, é medida e pode voltar. Ferramentas que ajudam: <strong>funcionalidade por chave</strong> (*feature flags*), <strong>execução em paralelo</strong> (*shadow*, o novo roda em sombra e compara resultados sem afetar ninguém) e uma <strong>camada anticorrupção</strong> entre o novo e o antigo (mundo 6).</p>
       <h3>Palavras novas</h3>
@@ -136,7 +136,7 @@
     <section class="pagina capitulo" aria-labelledby="c2">
       <p class="kicker">Missão 12.3</p>
       <h2 id="c2">Desafio final: a revisão de um ano</h2>
-      <p class="caso">Último distrito. A prefeitura chamou uma revisão: Atrium vai receber as inscrições de três cidades vizinhas no ano que vem (carga 4×), e o time vai de seis para quinze pessoas em três times. O Bento, que um ano atrás queria dez microsserviços, agora apresenta a proposta. A Heron e o Celso só fazem perguntas.</p>
+      <p class="caso">Último distrito. A prefeitura chamou uma revisão: Atrium vai receber as inscrições de três cidades vizinhas no ano que vem (carga 4×), e o time vai de seis para quinze pessoas em três times. O Bento, que um ano atrás queria dez microsserviços, agora apresenta a proposta. A Heron e o Mestre Celso só fazem perguntas.</p>
       <h3>A ideia</h3>
       <p>Uma <strong>revisão de arquitetura</strong> (na linha do ATAM do SEI, em versão leve) volta aos <strong>cenários de qualidade</strong>, confere como a arquitetura atual responde a cada um e procura <strong>pontos de sensibilidade</strong> (uma decisão que afeta muito um atributo), <strong>pontos de trade-off</strong> (uma decisão que afeta dois atributos em sentidos opostos) e <strong>riscos</strong>. O resultado não é “aprovado ou reprovado”: é uma lista de riscos, decisões a rever e <strong>próximos passos</strong>, cada um com um ADR. Evolução boa é <strong>incremental</strong> e guiada pelos cenários que mudaram (carga 4×, três times), não pela moda.</p>
       <h3>Palavras novas</h3>

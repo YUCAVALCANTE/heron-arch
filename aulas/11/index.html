@@ -108,7 +108,7 @@
     <section class="pagina capitulo" aria-labelledby="c0">
       <p class="kicker">Missão 11.1</p>
       <h2 id="c0">Falhar rápido e por partes</h2>
-      <p class="caso">Às 19h o serviço de Recomendações (“quem reservou esta quadra também reservou…”) ficou lento: 30 segundos por resposta. Em vinte segundos, todas as threads de Reservas estavam presas esperando, e ninguém conseguia reservar nada. O Celso: “um enfeite derrubou a loja inteira”.</p>
+      <p class="caso">Às 19h o serviço de Recomendações (“quem reservou esta quadra também reservou…”) ficou lento: 30 segundos por resposta. Em vinte segundos, todas as threads de Reservas estavam presas esperando, e ninguém conseguia reservar nada. O Mestre Celso: “um enfeite derrubou a loja inteira”.</p>
       <h3>A ideia</h3>
       <p>Serviço lento é pior que serviço caído: ele <strong>prende recursos</strong> de quem chama. As defesas clássicas (Michael Nygard, *Release It!*): <strong>tempo limite</strong> em toda chamada pela rede (sem ele, espera-se para sempre); <strong>nova tentativa</strong> só para falhas passageiras, com espera exponencial e variação aleatória (*jitter*), e só se a operação for idempotente; <strong>disjuntor</strong> (*circuit breaker*): depois de N falhas, para de chamar por um tempo e responde sem o serviço (estado aberto), testando de vez em quando (meio-aberto); <strong>anteparas</strong> (*bulkheads*): reservar recursos separados por dependência, para um vizinho não esgotar todos. E <strong>degradação elegante</strong>: a página de reserva funciona sem recomendações.</p>
       <h3>Palavras novas</h3>

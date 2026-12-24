@@ -108,7 +108,7 @@
     <section class="pagina capitulo" aria-labelledby="c0">
       <p class="kicker">Missão 7.1</p>
       <h2 id="c0">Quem é dono do dado</h2>
-      <p class="caso">Reservas, Pagamentos e Relatórios gravam na mesma tabela reservas. O financeiro acrescentou uma coluna obrigatória e o Reservas parou de gravar às 9h de uma segunda-feira. Ninguém sabia que o outro escrevia ali. O Celso conta: “esse banco de integração tem vinte anos e trinta sistemas pendurados”.</p>
+      <p class="caso">Reservas, Pagamentos e Relatórios gravam na mesma tabela reservas. O financeiro acrescentou uma coluna obrigatória e o Reservas parou de gravar às 9h de uma segunda-feira. Ninguém sabia que o outro escrevia ali. O Mestre Celso conta: “esse banco de integração tem vinte anos e trinta sistemas pendurados”.</p>
       <h3>A ideia</h3>
       <p>Um <strong>banco de integração</strong> (vários sistemas lendo e escrevendo nas mesmas tabelas) é o acoplamento <strong>comum</strong> do mundo 2 (dados globais compartilhados) em escala: a tabela vira uma API que ninguém versiona. A alternativa é <strong>um dono por dado</strong>: só o módulo dono escreve; os outros pedem pela API dele, recebem eventos ou mantêm uma <strong>cópia local de leitura</strong> atualizada por eventos. Isso vale mesmo dentro de um monólito (um esquema por módulo, com permissões). O custo: consultas que juntavam tudo com um JOIN agora exigem compor dados de vários donos, e cópias de leitura ficam <strong>eventualmente consistentes</strong> (um pouco atrasadas).</p>
       <h3>Palavras novas</h3>

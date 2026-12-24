@@ -108,7 +108,7 @@
     <section class="pagina capitulo" aria-labelledby="c0">
       <p class="kicker">Missão 8.1</p>
       <h2 id="c0">Monólito modular ou serviços?</h2>
-      <p class="caso">O Bento apresentou o plano: dividir Atrium em oito microsserviços, cada um com banco, pipeline e plantão. A equipe tem seis pessoas, um deploy por semana e um só pico por ano (a abertura das inscrições). O Celso pediu os números antes da opinião.</p>
+      <p class="caso">O Bento apresentou o plano: dividir Atrium em oito microsserviços, cada um com banco, pipeline e plantão. A equipe tem seis pessoas, um deploy por semana e um só pico por ano (a abertura das inscrições). O Mestre Celso pediu os números antes da opinião.</p>
       <h3>A ideia</h3>
       <p><strong>Microsserviços</strong> compram três coisas: <strong>deploy independente</strong> (times diferentes publicam sem se coordenar), <strong>escala independente</strong> (só o que tem pico cresce) e <strong>isolamento de falha e de tecnologia</strong>. Cobram em <strong>operação</strong> (observabilidade, pipelines, plantão por serviço), <strong>rede</strong> (cada chamada pode falhar ou demorar) e <strong>consistência</strong> (sem transação entre serviços). Um <strong>monólito modular</strong> dá boa parte da modularidade (fronteiras, donos de dados, contratos) com um deploy só. A <strong>lei de Conway</strong> lembra que a arquitetura tende a copiar a estrutura de comunicação da organização: serviços demais para poucos times viram um monólito distribuído. Uma pergunta útil: as fronteiras já se provaram estáveis dentro do monólito?</p>
       <h3>Palavras novas</h3>
@@ -136,7 +136,7 @@
     <section class="pagina capitulo" aria-labelledby="c2">
       <p class="kicker">Missão 8.3</p>
       <h2 id="c2">Sagas: transação sem transação</h2>
-      <p class="caso">A inscrição na colônia de férias precisa: reservar a vaga (Turmas), cobrar (Pagamentos) e emitir o crachá (Credenciais). São três serviços, três bancos. Ontem a cobrança passou, o crachá falhou, e a família pagou por uma vaga que ficou presa sem crachá. O Celso: “no meu tempo era um BEGIN e um COMMIT”.</p>
+      <p class="caso">A inscrição na colônia de férias precisa: reservar a vaga (Turmas), cobrar (Pagamentos) e emitir o crachá (Credenciais). São três serviços, três bancos. Ontem a cobrança passou, o crachá falhou, e a família pagou por uma vaga que ficou presa sem crachá. O Mestre Celso: “no meu tempo era um BEGIN e um COMMIT”.</p>
       <h3>A ideia</h3>
       <p>Sem transação entre serviços, uma operação de vários passos vira uma <strong>saga</strong>: uma sequência de transações locais, cada uma com uma <strong>compensação</strong> que desfaz semanticamente o efeito (estornar, liberar a vaga). Se um passo falha, as compensações dos passos anteriores rodam em ordem inversa. Há dois estilos. <strong>Orquestração</strong>: um coordenador conhece o fluxo e manda cada passo (fácil de ver e mudar). <strong>Coreografia</strong>: cada serviço reage a eventos do anterior (menos acoplamento central, fluxo espalhado). Compensação não é rollback: o e-mail enviado não volta; o estorno aparece no extrato. Há um passo sem volta, o <strong>pivô</strong>: o que vem antes se desfaz, o que vem depois precisa sempre terminar. E sagas não têm o “I” do ACID: outra operação pode ver estados intermediários, por isso usam-se contramedidas como a <strong>trava semântica</strong> (o estado “pendente”). O conceito vem de Garcia-Molina e Salem (1987).</p>
       <h3>Palavras novas</h3>

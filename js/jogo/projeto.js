@@ -17,7 +17,7 @@ export function telaProjeto(C, raiz) {
   if (totalFeitas(C) < C.ordem.length) { location.hash = '#/'; return; }
   const F = abrirFoco(raiz, { rotuloFechar: L('Fechar o projeto', 'Close the project') });
   const vivo = heronVivo({ classe: 'no-palco' });
-  const balao = h('div', { class: 'balao', role: 'status' });
+  const balao = h('div', { class: 'balao', role: 'status', tabindex: '0', 'aria-label': L('Fala da Heron', 'Heron says') });
   F.lado.append(h('div', { class: 'lado-base' }, balao, vivo.el));
   const dizer = txt => limpar(balao).append(rico(txt));
   const escolhas = [];
