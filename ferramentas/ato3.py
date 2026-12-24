@@ -461,3 +461,12 @@ M.append(missao("m09c", 9, L("Desafio do distrito: partições e o que ceder", "
       (L("disponibilidade e durabilidade", "availability and durability"), False, L("Não é o par do PACELC.", "That's not PACELC's pair."))],
      L("Latência ou consistência.", "Latency or consistency."), [L("Else.", "Else."), L("L e C.", "L and C.")])],
   resumo=L("Escolher consistência ou disponibilidade por operação e planejar a reconciliação.", "Choosing consistency or availability per operation and planning reconciliation."), desafio=True))
+
+# a linha do tempo que a Heron desenhou no caso do m07c (a lição cita o desenho, então ele aparece junto do caso)
+next(m for m in M if m["id"] == "m07c")["figura"] = linha([
+    (L("t0", "t0"), L("BEGIN · grava a reserva", "BEGIN · save the booking"), ""),
+    (L("t1", "t1"), L("COMMIT no banco", "COMMIT in the database"), "ok"),
+    (L("t1 → t2", "t1 → t2"), L("o processo pode cair aqui: reserva gravada, aviso nunca sai", "the process may die here: booking saved, notice never sent"), "vao"),
+    (L("t2", "t2"), L("publica o evento na fila", "publish the event to the queue"), ""),
+], L("Fig. · Escrita dupla: entre o COMMIT e a publicação não há transação que cubra os dois.", "Fig. · Dual write: between the COMMIT and the publish there's no transaction covering both."))
+

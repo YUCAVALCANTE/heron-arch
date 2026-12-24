@@ -18,6 +18,11 @@ def fluxo(colunas, legenda=None):
     cols = [[{"t": n[0], "destaque": True} if isinstance(n, tuple) else {"t": n} for n in c] for c in colunas]
     return {"tipo": "fluxo", "colunas": cols, **({"legenda": legenda} if legenda else {})}
 
+def linha(marcos, legenda=None):
+    """Linha do tempo. marcos = [(L(hora), L(o que acontece), tom)] com tom 'ok', 'vao' (o espaço perigoso, em laranja) ou ''."""
+    assert all(t in ("ok", "vao", "") for _, _, t in marcos)
+    return {"tipo": "linha", "marcos": [{"hora": h, "t": x, **({"tom": t} if t else {})} for h, x, t in marcos], **({"legenda": legenda} if legenda else {})}
+
 # ---------- exercícios ----------
 def _base(tipo, enunciado, explica, pistas, contexto=None, **extra):
     assert len(pistas) == 2, enunciado

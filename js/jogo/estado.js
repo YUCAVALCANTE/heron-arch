@@ -135,7 +135,7 @@ export function diasNaSemana(d = hoje()) {
 // ---------- XP, nível e sequência ----------
 export function ganharXp(n) { E.xp = (E.xp || 0) + n; salvar(); }
 // Nível: cada um pede um pouco mais de XP que o anterior (0, 60, 160, 320, 560, 900, 1360)
-export const LIMIARES = [0, 60, 160, 320, 560, 900, 1360];
+export const LIMIARES = [0, 100, 300, 650, 1100, 1700, 2500]; // o último nível pede quase a cidade inteira (cerca de 2.700 XP no total)
 export function nivel(xp = E.xp || 0) {
   let n = 1;
   LIMIARES.forEach((l, i) => { if (xp >= l) n = i + 1; });

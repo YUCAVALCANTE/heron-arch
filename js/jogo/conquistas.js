@@ -7,7 +7,7 @@ import { icone } from './icones.js';
 const feitas = (st, ids) => ids.filter(id => st.missoes[id]?.concluida).length;
 const doAto = (n, nome, icon) => ({
   id: `ato-${n}`, icone: icon, nome,
-  desc: { pt: `Concluir todas as missões do distrito ${n}.`, en: `Complete every mission in district ${n}.` },
+  desc: { pt: `Concluir as 9 missões do distrito ${n} (prédios ${String(3 * n - 2).padStart(2, '0')} a ${String(3 * n).padStart(2, '0')}).`, en: `Complete the 9 missions in district ${n} (buildings ${String(3 * n - 2).padStart(2, '0')} to ${String(3 * n).padStart(2, '0')}).` },
   medir: (C, st) => { const ids = C.mundos.filter(m => m.ato === n).flatMap(m => m.missoes); return [feitas(st, ids), ids.length]; },
 });
 export const CONQUISTAS = [

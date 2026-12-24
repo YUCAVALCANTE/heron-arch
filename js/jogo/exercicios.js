@@ -22,6 +22,9 @@ export function contexto(c) {
   if (c.tipo === 'ficha') return h('dl', { class: 'ficha-cat' }, c.titulo ? h('p', { class: 'nota-tit' }, tx(c.titulo)) : null,
     c.linhas.map(([k, v]) => h('div', {}, h('dt', {}, tx(k)), h('dd', {}, tx(v)))));
   if (c.tipo === 'fluxo') return fluxo(c);
+  if (c.tipo === 'linha') return h('figure', { class: 'linha-tempo' },
+    h('ol', {}, c.marcos.map(m => h('li', { class: m.tom ? `marco-${m.tom}` : '' }, h('span', { class: 'hora' }, tx(m.hora)), rico(m.t, 'span', { class: 'marco-tx' })))),
+    c.legenda ? h('figcaption', {}, tx(c.legenda)) : null);
   if (c.tipo === 'codigo') return h('figure', { class: 'codigo' }, c.titulo ? h('figcaption', {}, tx(c.titulo)) : null,
     h('pre', { tabindex: '0', 'aria-label': tx(c.titulo) || L('Trecho de código', 'Code excerpt') }, h('code', { lang: 'en' }, tx(c.texto))));
   // no celular o desenho rola para o lado: precisa receber foco pelo teclado
@@ -190,16 +193,38 @@ export function montarExercicio(ex) {
 // arestas: { de, para, tipo: 'chamada' | 'evento' | 'dado', alerta }; a seta sai de quem depende (chamada) ou de quem publica (evento)
 const ALT = 52, FUNDO = 8;
 let LARG = 124;
+// devolve os ids na ordem da corrente se as ligações formam um caminho único que passa por todos (a→b→c→d), senão null
+function cadeia(nos, arestas) {
+  if (nos.length < 3 || arestas.length !== nos.length - 1) return null;
+  const sai = new Map(), entra = new Map();
+  for (const a of arestas) { if (sai.has(a.de) || entra.has(a.para)) return null; sai.set(a.de, a.para); entra.set(a.para, a.de); }
+  const ini = nos.find(no => !entra.has(no.id));
+  if (!ini) return null;
+  const ordem = [ini.id];
+  while (sai.has(ordem[ordem.length - 1]) && ordem.length <= nos.length) ordem.push(sai.get(ordem[ordem.length - 1]));
+  return ordem.length === nos.length ? ordem : null;
+}
+
 export function desenharGrafo(nos, arestas, opcoes = {}) {
   // no celular a prancha é estreita e alta, para os nomes ficarem do tamanho do texto sem rolar para o lado
   const estreito = typeof matchMedia === 'function' && matchMedia('(max-width: 760px)').matches;
   LARG = estreito ? 108 : 124;
-  const n = nos.length, W = estreito ? 340 : 540, H = estreito ? (n > 4 ? 470 : 400) : (n > 4 ? 370 : 310), cx = W / 2, cy = H / 2 + 4;
-  const rx = W / 2 - LARG / 2 - 16, ry = H / 2 - ALT / 2 - 18;
-  const pos = new Map(nos.map((no, i) => {
-    const ang = -Math.PI / 2 + i * 2 * Math.PI / n;
-    return [no.id, { x: cx + rx * Math.cos(ang), y: cy + ry * Math.sin(ang) }];
-  }));
+  const n = nos.length;
+  // uma corrente simples (camadas: cada um só usa o de baixo) vira pilha vertical, para não parecer ciclo;
+  // o resto fica em roda, no mesmo lugar no computador e no celular
+  const ordemPilha = opcoes.roda ? null : cadeia(nos, arestas);
+  let W, H, pos;
+  if (ordemPilha) {
+    W = estreito ? 340 : 540; H = 40 + n * (ALT + 34);
+    pos = new Map(ordemPilha.map((id, i) => [id, { x: W / 2 - FUNDO / 2, y: 30 + ALT / 2 + i * (ALT + 34) }]));
+  } else {
+    W = estreito ? 340 : 540; H = estreito ? (n > 4 ? 470 : 400) : (n > 4 ? 370 : 310);
+    const cx = W / 2, cy = H / 2 + 4, rx = W / 2 - LARG / 2 - 16, ry = H / 2 - ALT / 2 - 18;
+    pos = new Map(nos.map((no, i) => {
+      const ang = -Math.PI / 2 + i * 2 * Math.PI / n;
+      return [no.id, { x: cx + rx * Math.cos(ang), y: cy + ry * Math.sin(ang) }];
+    }));
+  }
   const idSeta = novoId('seta'), idAlerta = novoId('seta');
   const marca = (id, cls) => s('marker', { id, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, s('path', { d: 'M0,0 L10,5 L0,10 z', class: cls }));
   const corte = (a, b, folga) => { // ponto onde a linha que vem de a encosta na fachada de b
@@ -210,7 +235,7 @@ export function desenharGrafo(nos, arestas, opcoes = {}) {
   // setas curvas, como as da cena: cada uma arqueia para o seu lado esquerdo, então ida e volta nunca se sobrepõem
   const linhas = arestas.map(a => {
     const p = pos.get(a.de), q = pos.get(a.para);
-    const len = Math.hypot(q.x - p.x, q.y - p.y) || 1, nx = -(q.y - p.y) / len, ny = (q.x - p.x) / len, curva = Math.min(30, len * .14);
+    const len = Math.hypot(q.x - p.x, q.y - p.y) || 1, nx = -(q.y - p.y) / len, ny = (q.x - p.x) / len, curva = ordemPilha ? 0 : Math.min(30, len * .14);
     const ctl = { x: (p.x + q.x) / 2 + nx * curva, y: (p.y + q.y) / 2 + ny * curva };
     const A = corte(ctl, p, 3), B = corte(ctl, q, 5);
     return s('path', { d: `M${A.x.toFixed(1)},${A.y.toFixed(1)} Q${ctl.x.toFixed(1)},${ctl.y.toFixed(1)} ${B.x.toFixed(1)},${B.y.toFixed(1)}`,
@@ -227,7 +252,7 @@ export function desenharGrafo(nos, arestas, opcoes = {}) {
       s('path', { d: `M${x.toFixed(1)},${y.toFixed(1)} l${FUNDO},${-FUNDO} h${LARG} l${-FUNDO},${FUNDO} z`, class: 'lado' }),
       s('rect', { x: x.toFixed(1), y: y.toFixed(1), width: LARG, height: ALT, class: 'fachada' }),
       ...janelas,
-      s('text', { x: p.x.toFixed(1), y: (y + 38).toFixed(1), 'text-anchor': 'middle' }, tx(no.nome)));
+      s('text', { x: p.x.toFixed(1), y: (y + 38).toFixed(1), 'text-anchor': 'middle', class: tx(no.nome).length > 9 ? 'nome-longo' : null }, tx(no.nome)));
   });
   const desc = arestas.map(a => {
     const de = tx(nos.find(x => x.id === a.de).nome), para = tx(nos.find(x => x.id === a.para).nome);
@@ -300,7 +325,7 @@ function labGrafo(ex) {
       else if (e === 'inverter') arestas.push({ de: l.para, para: l.de, tipo: 'chamada', alerta: passo.has(`${l.para}>${l.de}`) });
       else if (e === 'evento') arestas.push({ de: l.de, para: l.para, tipo: 'evento', alerta: passo.has(`${l.para}>${l.de}`) });
     });
-    figura.replaceChildren(desenharGrafo(ex.nos, arestas, { alerta: noCiclo, destaque: ex.meta.nucleo }), legendaGrafo());
+    figura.replaceChildren(desenharGrafo(ex.nos, arestas, { alerta: noCiclo, destaque: ex.meta.nucleo, roda: true }), legendaGrafo());
     const itens = [];
     if (ex.meta.sem_ciclo) itens.push([!r.ciclo, r.ciclo ? L(`Ciclo: ${[...r.ciclo, r.ciclo[0]].map(id => nomeNo(ex, id)).join(' → ')}`, `Cycle: ${[...r.ciclo, r.ciclo[0]].map(id => nomeNo(ex, id)).join(' → ')}`) : L('Nenhum ciclo', 'No cycle')]);
     for (const [a, b] of ex.meta.manter || []) {
@@ -315,6 +340,7 @@ function labGrafo(ex) {
       if (r.ok !== okAntes) area.dispatchEvent(new CustomEvent('lab-mudou', { bubbles: true, detail: { ok: r.ok } }));
     }
     okAntes = r.ok;
+    area.dataset.ok = r.ok ? '1' : '0';
     return r;
   }
   // a meta é a própria lista de conferência, ao lado do desenho; as ligações ficam embaixo, na largura toda
@@ -339,8 +365,8 @@ function rotuloControle(ex, c) {
   const nome = alvo ? tx(ex.servicos.find(x => x.id === alvo).nome) : '';
   return ({
     replicas: L(`Réplicas de ${nome}`, `${nome} replicas`), retry: L(`Novas tentativas em ${nome}`, `Retries on ${nome}`),
-    async: L(`${nome} por fila (fora do caminho)`, `${nome} through a queue (off the path)`),
-    breaker: L(`Disjuntor em ${nome} (segue sem ele)`, `Breaker on ${nome} (carry on without it)`), cache: L('Cache na frente das leituras', 'Cache in front of reads'),
+    async: L(`${nome} por fila`, `${nome} through a queue`),
+    breaker: L(`Disjuntor em ${nome}`, `Breaker on ${nome}`), cache: L('Cache na frente das leituras', 'Cache in front of reads'),
   })[tipo];
 }
 
@@ -352,6 +378,15 @@ function metaSistema(m) {
   return p.join(', ');
 }
 
+// cada serviço do caminho é um prediozinho igual aos do mapa (fachada, lateral, janelas); réplicas são prédios lado a lado
+function predioMini(rep) {
+  const um = dx => [s('path', { d: `M${dx + 24},8 l6,-6 v24 l-6,6 z`, class: 'lado' }), s('path', { d: `M${dx},8 l6,-6 h24 l-6,6 z`, class: 'lado' }),
+    s('rect', { x: dx, y: 8, width: 24, height: 24, class: 'fachada' }), ...[0, 1, 2].map(k => s('rect', { x: dx + 4 + k * 6, y: 13, width: 4, height: 4, class: 'janela' })),
+    s('rect', { x: dx + 9, y: 22, width: 6, height: 10, class: 'janela' })];
+  const n = Math.min(rep, 3);
+  return s('svg', { class: 'etapa-predio no-planta', viewBox: `-1 0 ${32 + (n - 1) * 14} 34`, 'aria-hidden': 'true' }, Array.from({ length: n }, (_, i) => um((n - 1 - i) * 14)));
+}
+
 function labSistema(ex) {
   const cfg = { ...ex.inicial };
   let okAntes = false;
@@ -361,7 +396,8 @@ function labSistema(ex) {
     if (tipo === 'async' || tipo === 'breaker') {
       inp = h('input', { type: 'checkbox', id, role: 'switch', onchange: () => { cfg[c] = inp.checked; atualizar(true); } });
       inp.checked = !!cfg[c];
-      return { inp, el: h('div', { class: 'lab-campo lab-chave' }, inp, h('label', { for: id }, rotuloControle(ex, c))) };
+      // alavanca de quadro de força: o estado escrito ao lado (LIGADO/DESLIGADO), não só a posição
+      return { inp, el: h('div', { class: 'lab-campo lab-chave' }, h('label', { for: id }, rotuloControle(ex, c)), h('span', { class: 'alavanca' }, inp, h('span', { class: 'chave-txt', 'aria-hidden': 'true' }))) };
     }
     const atual = cfg[c] ?? vals[0];
     inp = h('select', { id, onchange: () => { cfg[c] = vals[+inp.value]; atualizar(true); } },
@@ -379,14 +415,14 @@ function labSistema(ex) {
         : [`${pctBR(ps.disp)} · ${numeroBR(ps.lat.toFixed(ps.lat < 10 ? 1 : 0))} ms`,
           ps.cap != null ? L(`${numeroBR(Math.round(ps.demanda))}/s de ${numeroBR(ps.cap)}/s${ps.saturado ? ': saturado' : ''}`, `${numeroBR(Math.round(ps.demanda))}/s of ${numeroBR(ps.cap)}/s${ps.saturado ? ': saturated' : ''}`) : null];
       return h('li', { class: `etapa-op${ps.fila ? ' fila' : ''}${ps.saturado ? ' alerta' : ''}` },
-        h('b', {}, tx(sv.nome)), rep > 1 ? h('span', { class: 'rep' }, `×${rep}`) : null,
+        predioMini(rep), h('b', {}, tx(sv.nome)), rep > 1 ? h('span', { class: 'rep' }, `×${rep}`) : null,
         ...linhas.filter(Boolean).map(x => h('small', {}, x)));
     }));
-    const item = (rot, val, bom) => [h('dt', {}, rot), h('dd', { class: bom ? 'ok' : 'falta' }, h('span', { class: 'marca-meta', 'aria-hidden': 'true' }), h('span', { class: 'visualmente-oculto' }, bom ? L('cumpre: ', 'meets: ') : L('não cumpre: ', 'misses: ')), val)];
+    const item = (rot, val, bom) => bom === null ? [h('dt', {}, rot), h('dd', { class: 'neutro' }, val, h('small', {}, L(' (sem limite)', ' (no limit)')))] : [h('dt', {}, rot), h('dd', { class: bom ? 'ok' : 'falta' }, h('span', { class: 'marca-meta', 'aria-hidden': 'true' }), h('span', { class: 'visualmente-oculto' }, bom ? L('cumpre: ', 'meets: ') : L('não cumpre: ', 'misses: ')), val)];
     painel.replaceChildren(
-      ...item(L('Disponibilidade', 'Availability'), pctBR(r.disp), r.disp >= (m.disp_min ?? 0)),
-      ...item(L('Tempo de resposta', 'Response time'), `${numeroBR(r.lat)} ms`, r.lat <= (m.lat_max ?? 1e9)),
-      ...item(L('Custo por mês', 'Monthly cost'), `${r.custo} ${L('créditos', 'credits')}`, r.custo <= (m.custo_max ?? 1e9)));
+      ...item(L('Disponibilidade', 'Availability'), pctBR(r.disp), m.disp_min == null ? null : r.disp >= m.disp_min),
+      ...item(L('Tempo de resposta', 'Response time'), `${numeroBR(r.lat)} ms`, m.lat_max == null ? null : r.lat <= m.lat_max),
+      ...item(L('Custo por mês', 'Monthly cost'), `${r.custo} ${L('créditos', 'credits')}`, m.custo_max == null ? null : r.custo <= m.custo_max));
     if (mexeu) {
       const sat = r.saturados.map(id => tx(ex.servicos.find(x => x.id === id).nome));
       status.textContent = (sat.length ? L(`Saturado: ${sat.join(', ')}. `, `Saturated: ${sat.join(', ')}. `) : '') +
@@ -394,6 +430,7 @@ function labSistema(ex) {
       if (ok !== okAntes) area.dispatchEvent(new CustomEvent('lab-mudou', { bubbles: true, detail: { ok } }));
     }
     okAntes = ok;
+    area.dataset.ok = ok ? '1' : '0';
     return { r, ok };
   }
   const area = h('div', { class: 'lab lab-sistema' },

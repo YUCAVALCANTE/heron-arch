@@ -13,6 +13,14 @@ import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
 
 const XP_ETAPA = 10, XP_TRANSF = 20, XP_MISSAO = 25;
 
+// texto longo da ideia em parágrafos de duas ou três frases, com respiro (o conteúdo vem como um bloco só)
+function paragrafos(o) {
+  const frases = String(tx(o)).split(/(?<=[.!?:])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ“"(])/);
+  const blocos = [];
+  for (const f of frases) { if (blocos.length && blocos[blocos.length - 1].length + f.length < 300) blocos[blocos.length - 1] += ' ' + f; else blocos.push(f); }
+  return h('div', { class: 'paragrafos' }, blocos.map(b => rico(b)));
+}
+
 export function telaMissao(C, raiz, id) {
   const mi = C.missoes[id];
   if (!mi || !liberada(C, id)) { location.hash = '#/'; return; }
@@ -34,11 +42,11 @@ export function telaMissao(C, raiz, id) {
   const etiquetas = h('div', { class: 'etiquetas', role: 'region', tabindex: '0', 'aria-label': L('Palavras do caso', 'Words in this case') });
   const notaTermos = mostrar => {
     limpar(etiquetas);
-    if (!mostrar || !(mi.termos || []).length) return;
+    if (!mostrar || !(mi.termos || []).length || matchMedia('(max-width: 760px)').matches) return;
     etiquetas.append(h('p', { class: 'nota-tit' }, L('Palavras do caso', 'Words in this case')),
       h('dl', { class: 'nota-termos' }, mi.termos.map(tm => h('div', { class: 'etiqueta' }, h('dt', {}, tx(tm.t)), h('dd', {}, rico(tm.d, 'span'))))));
   };
-  const base = h('div', { class: 'lado-base' }, balao, vivo.el);
+  const base = h('div', { class: 'lado-base', 'data-recolhida': L('Heron · toque para ler a dica', 'Heron · tap to read the tip') }, balao, vivo.el);
   F.lado.append(etiquetas, base);
   // o laboratório avisa quando a meta passa a valer (ou deixa de valer): a Heron comemora ou pensa junto
   F.corpo.addEventListener('lab-mudou', e => {
@@ -48,7 +56,8 @@ export function telaMissao(C, raiz, id) {
   ev('licao_inicio', { licao: id });
 
   // o separador fica preso à palavra de antes: a linha nunca começa com "·"
-  const kicker = extra => h('p', { class: 'kicker' }, `${t('mundo', { n: mundo.numero })}\u00a0· `, h('span', { lang: 'en' }, mundo.nome), `\u00a0· ${posNoMundo}/${mundo.missoes.length}${extra ? `\u00a0· ${extra}` : ''}`);
+  // um contador só: os passos estão na cota do topo; aqui vai o lugar (mundo e qual missão do prédio)
+  const kicker = extra => h('p', { class: 'kicker' }, `${t('mundo', { n: mundo.numero })}\u00a0· `, h('span', { lang: 'en' }, mundo.nome), `\u00a0· ${L(`missão\u00a0${posNoMundo}\u00a0de\u00a0${mundo.missoes.length}`, `mission\u00a0${posNoMundo}\u00a0of\u00a0${mundo.missoes.length}`)}${extra ? `\u00a0· ${extra}` : ''}`);
   const dizer = (txt) => { limpar(balao).append(typeof txt === 'string' ? h('p', {}, txt) : rico(txt)); mostrarBalao(); };
   // no celular a Heron fica presa embaixo; ao rolar a página o balão recolhe para não cobrir o texto,
   // e volta quando ele tem algo novo a dizer (ou quando você toca nele)
@@ -90,6 +99,8 @@ export function telaMissao(C, raiz, id) {
   function casoAberto() {
     const f = fala(mi.quem || 'heron', rico(mi.abertura));
     f.querySelector('.fala-quem').textContent = L('O caso', 'The case');
+    f.querySelector('.fala-lamina > .fita')?.remove(); // o caso já fica preso pela folha; fita a mais só polui
+    if (mi.figura) f.querySelector('.fala-lamina').append(contexto(mi.figura));
     return f;
   }
   function abertura() {
@@ -98,11 +109,18 @@ export function telaMissao(C, raiz, id) {
       kicker(mi.desafio ? t('desafioAto') : ''),
       rico(mi.titulo, 'h1', { tabindex: '-1' }),
       casoAberto(),
-      h('section', { class: 'ideia' }, h('h2', {}, t('ideia')), rico(mi.ideia)),
+      h('section', { class: 'ideia' }, h('h2', {}, t('ideia')), paragrafos(mi.ideia)),
       mi.termos?.length ? h('section', { class: 'termos' }, h('h2', {}, t('termos')),
         h('dl', {}, mi.termos.map(x => h('div', { class: 'termo' }, h('dt', {}, tx(x.t)), h('dd', {}, rico(x.d, 'span')))))) : null);
-    dizer(retomou && passo === 0 ? t('retomando') : L('Leia o caso com calma. Depois é com você.', 'Read the case calmly. Then it\'s your turn.'));
-    vivo.repouso('aponta');
+    // a Heron reage a quem trouxe o caso: aponta no dela, desconfia da pressa do Bento, escuta o Mestre Celso
+    const FALA_ABRE = {
+      heron: [L('Este caso é meu. Leia com calma: os números estão no texto.', 'This case is mine. Read it calmly: the numbers are in the text.'), 'aponta'],
+      bento: [L('O Bento tem pressa. Antes de concordar, procure os números.', 'Bento is in a hurry. Before agreeing, look for the numbers.'), 'pensa'],
+      celso: [L('O Mestre Celso já viu esse filme. Repare no que ele pergunta.', 'Master Celso has seen this film before. Notice what he asks.'), 'normal'],
+    };
+    const [falaAbre, poseAbre] = FALA_ABRE[mi.quem] || FALA_ABRE.heron;
+    dizer(retomou && passo === 0 ? t('retomando') : falaAbre);
+    vivo.repouso(poseAbre);
     limpar(F.botoes).append(botao(t('comecarMissao'), 'ouro', () => ir(1)));
     focarTitulo();
   }
@@ -118,11 +136,16 @@ export function telaMissao(C, raiz, id) {
     const certezaEl = (!transf && indice === 0) ? h('fieldset', { class: 'certeza' }, h('legend', {}, t('certeza')),
       ...[1, 2, 3].map(n => { const idc = `cz-${n}`; const r = h('input', { type: 'radio', name: 'certeza', id: idc, value: String(n), class: 'visualmente-oculto', onchange: () => { certeza = n; } }); return h('label', { for: idc, class: 'cz' }, r, h('span', {}, t(`certeza${n}`))); })) : null;
     limpar(F.corpo).append(
-      transf ? h('p', { class: 'kicker' }, t('casoNovo')) : kicker(L(`passo\u00a0${indice + 1}\u00a0de\u00a0${mi.etapas.length}`, `step\u00a0${indice + 1}\u00a0of\u00a0${mi.etapas.length}`)),
+      transf ? h('p', { class: 'kicker' }, t('casoNovo')) : kicker(),
       rico(ex.enunciado, 'h1', { tabindex: '-1' }),
       transf ? h('p', { class: 'sub' }, t('casoNovoTx')) : null,
       ex.apoio ? rico(ex.apoio, 'p', { class: 'apoio' }) : null,
-      (ex.contexto || []).map(contexto),
+      // no celular a figura dobra (abre com um toque) e as palavras do caso vêm antes das opções, não lá no fim da página
+      (ex.contexto || []).map(c => celular.matches && ['grafo', 'tabela', 'codigo', 'fluxo'].includes(c.tipo)
+        ? h('details', { class: 'ctx-dobra' }, h('summary', {}, c.legenda ? tx(c.legenda).replace(/^Fig\.\s*\d*\s*·\s*/, '') : L('A figura do caso', 'The case figure'), h('span', { class: 'ctx-ver' }, L('+ ver', '+ show'))), contexto(c))
+        : contexto(c)),
+      celular.matches && (mi.termos || []).length ? h('details', { class: 'ctx-dobra termos-dobra' }, h('summary', {}, L('Palavras do caso', 'Words in this case'), h('span', { class: 'ctx-ver' }, L('+ ver', '+ show'))),
+        h('dl', { class: 'nota-termos' }, mi.termos.map(tm => h('div', { class: 'etiqueta' }, h('dt', {}, tx(tm.t)), h('dd', {}, rico(tm.d, 'span')))))) : null,
       x.el, certezaEl, retorno);
     dizer(ex.fala || (transf ? L('Caso novo. Mesma ideia, outro lugar.', 'New case. Same idea, different place.') : ex.tipo === 'lab' && ex.modo === 'grafo' ? L('Mexa em cada ligação e olhe as setas: laranja é ciclo. Quando a lista ficar toda marcada, verifique.', 'Change each connection and watch the arrows: orange is a cycle. When the list is all ticked, check.') : ex.tipo === 'lab' ? L('É uma simulação de Atrium: mude e veja o resultado na hora. Dá para testar quantas vezes quiser.', 'It\'s a simulation of Atrium: change things and see the result right away. Try as many times as you like.') : L('Escolha com calma; dá para tentar de novo.', 'Take your time; you can try again.')));
 
@@ -147,12 +170,15 @@ export function telaMissao(C, raiz, id) {
       if ([...c.querySelectorAll('fieldset.item-cl')].some(f => !f.querySelector('input:checked'))) return false;
       const n = c.querySelector('input.num-campo');
       if (n && !n.value.trim()) return false;
+      const lab = c.querySelector('.lab');
+      if (lab && lab.dataset.ok !== '1') return false;
       return true;
     };
-    const marcarPronto = () => { if (bVer.isConnected) bVer.classList.toggle('espera', !pronto()); };
+    const marcarPronto = () => bVer.classList.toggle('espera', !pronto());
     F.corpo.onchange = F.corpo.oninput = marcarPronto;
-    marcarPronto();
+    F.corpo.addEventListener('lab-mudou', marcarPronto);
     limpar(F.botoes).append(bDica, bVer);
+    marcarPronto();
     focarTitulo();
 
     function conferir() {
