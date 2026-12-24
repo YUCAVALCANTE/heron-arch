@@ -1259,3 +1259,21 @@ html[lang="en"] :checked + .chave-txt::before { content: "ON"; }
 .painel-op dd.neutro { display: block; white-space: nowrap; }
 .painel-op dd.neutro small { display: block !important; white-space: nowrap; }
 @media (max-width: 760px) { .fala { margin-top: -14px; } }
+
+/* =====================================================================================================
+   Rodada 8 do crítico
+   ===================================================================================================== */
+/* o martim-pescador tem um vão transparente sob as patas no desenho: desce até pisar na linha */
+.fala-bento .fala-corpo, .aqui-bento { transform: translateY(9%); }
+.obras-diario img { width: auto; height: 46px; }
+.obras-diario h2 small { font-size: .9375rem !important; }
+.folhas-diario { align-items: stretch; }
+.foco-lado .lado-base .balao { width: calc(100% - 6px); margin-left: 2px; box-sizing: border-box; }
+.selos li .selo-cota { order: 1; margin-top: auto; }
+.selos li .selo-prog { order: 2; }
+.selos li:not(.ganho) .selo-prog { margin-top: 4px; }
+.selos li.ganho .selo-prog { margin-top: auto; }
+@media (max-width: 760px) {
+  .painel-op dt { padding-left: 12px; }
+  .obras-diario h2 small { display: block; margin-top: 2px; }
+}
