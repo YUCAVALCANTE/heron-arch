@@ -17,7 +17,8 @@ export async function responder(p, ex, certo = true) {
     for (const [i, o] of ex.opcoes.entries()) if (o.certa) await corpo.locator('.fichas label').nth(i).click();
   } else if (ex.tipo === 'classificar') {
     for (const [i, it] of ex.itens.entries()) {
-      const k = ex.categorias.findIndex(c => c.id === it.cat);
+      const k0 = ex.categorias.findIndex(c => c.id === it.cat);
+      const k = certo ? k0 : (k0 + 1) % ex.categorias.length; // errar de propósito: cada item na gaveta seguinte
       await corpo.locator('fieldset.item-cl').nth(i).locator('.gaveta-op').nth(k).click();
     }
   } else if (ex.tipo === 'ordenar') {
@@ -33,7 +34,7 @@ export async function responder(p, ex, certo = true) {
   } else if (ex.tipo === 'lab' && ex.modo === 'grafo') {
     // mesa de dependências: um select por ligação, na ordem de ex.ligacoes; options na ordem de l.estados
     for (const [i, l] of ex.ligacoes.entries()) {
-      await corpo.locator('.lab-grafo .lab-campo select').nth(i).selectOption(String(l.estados.indexOf(ex.solucao[i])));
+      await corpo.locator('.lab-grafo .lab-campo select').nth(i).selectOption({ value: String(l.estados.indexOf(ex.solucao[i])) });
     }
     await corpo.locator('.lab-status', { hasText: /Meta cumprida|Goal met/ }).waitFor({ timeout: 5000 });
   } else if (ex.tipo === 'lab') {
@@ -47,7 +48,7 @@ export async function responder(p, ex, certo = true) {
         if ((await chave.isChecked()) !== !!cfg[c]) await chave.click();
       } else {
         const vals = valoresDo(c);
-        await campo.locator('select').selectOption(String(vals.indexOf(cfg[c] ?? vals[0])));
+        await campo.locator('select').selectOption({ value: String(vals.indexOf(cfg[c] ?? vals[0])) });
       }
     }
     await corpo.locator('.lab-status', { hasText: /Meta cumprida|Goal met/ }).waitFor({ timeout: 5000 });
