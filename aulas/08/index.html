@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Monólitos e microsserviços: aula grátis de arquitetura de software · Heron.arch</title>
+<meta name="description" content="Mundo 8 do Heron.arch: Pesar monólito e microsserviços pelo contexto, pelo custo e pela equipe. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/heron-arch/aulas/08/">
+<meta name="theme-color" content="#0c4352">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Monólitos e microsserviços: aula grátis de arquitetura de software · Heron.arch">
+<meta property="og:description" content="Mundo 8 do Heron.arch: Pesar monólito e microsserviços pelo contexto, pelo custo e pela equipe. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/heron-arch/aulas/08/">
+<meta property="og:image" content="https://yucavalcante.com/heron-arch/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../fontes/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Monólitos e microsserviços",
+  "description": "Mundo 8 do Heron.arch: Pesar monólito e microsserviços pelo contexto, pelo custo e pela equipe. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/heron-arch/aulas/08/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Intermediário",
+  "teaches": [
+   "Monólito distribuído",
+   "Lei de Conway",
+   "Acoplamento temporal",
+   "Disponibilidade em série",
+   "Saga",
+   "Compensação"
+  ],
+  "image": "https://yucavalcante.com/heron-arch/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Heron.arch · Curso de arquitetura de software grátis",
+   "url": "https://yucavalcante.com/heron-arch/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Heron.arch",
+    "item": "https://yucavalcante.com/heron-arch/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/heron-arch/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Monólitos e microsserviços",
+    "item": "https://yucavalcante.com/heron-arch/aulas/08/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Heron<b>.arch</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn mini pri" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Heron.arch</a> › <a href="../">Aulas</a> › Mundo 8</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 8 · <span lang="en">Services</span></p>
+    <h1>Monólitos e microsserviços</h1>
+    <p class="sub">Comparar um monólito modular com serviços separados para Atrium. Ao final, você vai saber: pesar monólito e microsserviços pelo contexto, pelo custo e pela equipe.</p>
+    <p><a class="btn pri" href="../../#/mundo/8">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 8.1</p>
+      <h2 id="c0">Monólito modular ou serviços?</h2>
+      <p class="caso">O Bento apresentou o plano: dividir Atrium em oito microsserviços, cada um com banco, pipeline e plantão. A equipe tem seis pessoas, um deploy por semana e um só pico por ano (a abertura das inscrições). O Celso pediu os números antes da opinião.</p>
+      <h3>A ideia</h3>
+      <p><strong>Microsserviços</strong> compram três coisas: <strong>deploy independente</strong> (times diferentes publicam sem se coordenar), <strong>escala independente</strong> (só o que tem pico cresce) e <strong>isolamento de falha e de tecnologia</strong>. Cobram em <strong>operação</strong> (observabilidade, pipelines, plantão por serviço), <strong>rede</strong> (cada chamada pode falhar ou demorar) e <strong>consistência</strong> (sem transação entre serviços). Um <strong>monólito modular</strong> dá boa parte da modularidade (fronteiras, donos de dados, contratos) com um deploy só. A <strong>lei de Conway</strong> lembra que a arquitetura tende a copiar a estrutura de comunicação da organização: serviços demais para poucos times viram um monólito distribuído. Uma pergunta útil: as fronteiras já se provaram estáveis dentro do monólito?</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Monólito distribuído</dt><dd>Serviços separados que precisam ser publicados juntos e falham juntos: o custo dos dois mundos.</dd></div>
+          <div><dt>Lei de Conway</dt><dd>Sistemas tendem a espelhar a estrutura de comunicação das organizações que os constroem.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Separe um serviço quando houver <strong>motivo real</strong> (deploy, escala, isolamento) e <strong>fronteira madura</strong>. O resto, monólito modular.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Modular monolith or services?. Split a service when there&#x27;s a <strong>real reason</strong> (deploy, scaling, isolation) and a <strong>mature boundary</strong>. The rest, modular monolith.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 8.2</p>
+      <h2 id="c1">Chamada síncrona ou evento</h2>
+      <p class="caso">Para criar uma reserva, Reservas chama Pagamentos, que chama Avisos, que chama Relatórios, tudo em sequência e esperando a resposta. Quando Relatórios fica lento, ninguém consegue reservar. A Heron pergunta: “a pessoa precisa <strong>esperar</strong> o relatório para ter a vaga?”</p>
+      <h3>A ideia</h3>
+      <p>Chamadas síncronas em cadeia criam <strong>acoplamento temporal</strong>: todos precisam estar de pé <strong>ao mesmo tempo</strong>. A disponibilidade de uma cadeia em série é o <strong>produto</strong> das disponibilidades; a latência é a <strong>soma</strong>. Tudo o que não é necessário para responder à pessoa pode sair do caminho: Reservas publica “reserva criada” e Avisos e Relatórios reagem depois, por fila. Isso troca resposta imediata por <strong>consistência eventual</strong> e exige consumidores idempotentes (mundo 7). O que <strong>precisa</strong> de resposta (o pagamento foi aceito?) pode continuar síncrono, ou virar um estado “aguardando pagamento” que a tela acompanha.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Acoplamento temporal</dt><dd>Dois serviços precisam estar disponíveis ao mesmo tempo para uma operação funcionar.</dd></div>
+          <div><dt>Disponibilidade em série</dt><dd>Produto das disponibilidades de cada parte do caminho: 0,99 × 0,99 = 0,98.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> No caminho síncrono só o que decide a <strong>resposta</strong>. O resto vai por <strong>evento</strong>, com meta de atraso.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Synchronous call or event. Only what decides the <strong>answer</strong> stays on the synchronous path. The rest goes by <strong>event</strong>, with a lag target.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 8.3</p>
+      <h2 id="c2">Sagas: transação sem transação</h2>
+      <p class="caso">A inscrição na colônia de férias precisa: reservar a vaga (Turmas), cobrar (Pagamentos) e emitir o crachá (Credenciais). São três serviços, três bancos. Ontem a cobrança passou, o crachá falhou, e a família pagou por uma vaga que ficou presa sem crachá. O Celso: “no meu tempo era um BEGIN e um COMMIT”.</p>
+      <h3>A ideia</h3>
+      <p>Sem transação entre serviços, uma operação de vários passos vira uma <strong>saga</strong>: uma sequência de transações locais, cada uma com uma <strong>compensação</strong> que desfaz semanticamente o efeito (estornar, liberar a vaga). Se um passo falha, as compensações dos passos anteriores rodam em ordem inversa. Há dois estilos. <strong>Orquestração</strong>: um coordenador conhece o fluxo e manda cada passo (fácil de ver e mudar). <strong>Coreografia</strong>: cada serviço reage a eventos do anterior (menos acoplamento central, fluxo espalhado). Compensação não é rollback: o e-mail enviado não volta; o estorno aparece no extrato. Há um passo sem volta, o <strong>pivô</strong>: o que vem antes se desfaz, o que vem depois precisa sempre terminar. E sagas não têm o “I” do ACID: outra operação pode ver estados intermediários, por isso usam-se contramedidas como a <strong>trava semântica</strong> (o estado “pendente”). O conceito vem de Garcia-Molina e Salem (1987).</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Saga</dt><dd>Sequência de transações locais com compensações, no lugar de uma transação distribuída.</dd></div>
+          <div><dt>Compensação</dt><dd>Ação que desfaz o efeito de um passo concluído do ponto de vista do negócio (estorno, cancelamento).</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Sem transação entre serviços: <strong>saga</strong> com <strong>compensações</strong> idempotentes, e o passo caro de desfazer por <strong>último</strong>.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Sagas: a transaction without a transaction. No transactions across services: a <strong>saga</strong> with idempotent <strong>compensations</strong>, and the costly-to-undo step <strong>last</strong>.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../07/">‹ Mundo 7</a> <a href="../09/">Mundo 9 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Heron.arch faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A cidade de Atrium e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

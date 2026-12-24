@@ -20,8 +20,8 @@
    "en": "Free software architecture course · Heron.arch"
   },
   "desc": {
-   "pt": "Curso grátis de arquitetura de software, jogando: 12 mundos de requisitos de qualidade, modularidade, SOLID, padrões, arquitetura hexagonal, DDD, microsserviços, escala, ADRs e resiliência. Em breve, em português e inglês.",
-   "en": "Free software architecture course, played as a game: 12 worlds of quality attributes, modularity, SOLID, patterns, hexagonal architecture, DDD, microservices, scale, ADRs and resilience. Coming soon, in Portuguese and English."
+   "pt": "Curso grátis de arquitetura de software, jogando: 12 mundos de requisitos de qualidade, modularidade, SOLID, padrões, arquitetura hexagonal, DDD, microsserviços, escala, ADRs e resiliência. Em português e inglês.",
+   "en": "Free software architecture course, played as a game: 12 worlds of quality attributes, modularity, SOLID, patterns, hexagonal architecture, DDD, microservices, scale, ADRs and resilience. In Portuguese and English."
   },
   "ensina": [
    "arquitetura de software",
@@ -638,11 +638,11 @@
   }
  ],
  "enquanto": {
-  "slug": "hermit-rs",
-  "nome": "Hermit.rs",
+  "slug": "heron-arch",
+  "nome": "Heron.arch",
   "texto": {
-   "pt": "O Hermit.rs já está no ar e é gratuito: Rust e engenharia de software.",
-   "en": "Hermit.rs is already live and free: Rust and software engineering."
+   "pt": "O Heron.arch já está no ar e é gratuito: jogue no navegador, sem instalar nada e sem conta.",
+   "en": "Heron.arch is live and free: play in the browser, with nothing to install and no account."
   }
  },
  "nivel": "Intermediário",

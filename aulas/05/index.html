@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Arquitetura em camadas e hexagonal: aula grátis de arquitetura de software · Heron.arch</title>
+<meta name="description" content="Mundo 5 do Heron.arch: Organizar um sistema em camadas ou em portas e adaptadores, e trocar uma peça sem mexer no resto. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/heron-arch/aulas/05/">
+<meta name="theme-color" content="#0c4352">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Arquitetura em camadas e hexagonal: aula grátis de arquitetura de software · Heron.arch">
+<meta property="og:description" content="Mundo 5 do Heron.arch: Organizar um sistema em camadas ou em portas e adaptadores, e trocar uma peça sem mexer no resto. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/heron-arch/aulas/05/">
+<meta property="og:image" content="https://yucavalcante.com/heron-arch/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../fontes/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Arquitetura em camadas e hexagonal",
+  "description": "Mundo 5 do Heron.arch: Organizar um sistema em camadas ou em portas e adaptadores, e trocar uma peça sem mexer no resto. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/heron-arch/aulas/05/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Intermediário",
+  "teaches": [
+   "Camada fechada",
+   "Antipadrão do sumidouro",
+   "Porta",
+   "Adaptador",
+   "Duplo em memória",
+   "Teste de contrato"
+  ],
+  "image": "https://yucavalcante.com/heron-arch/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Heron.arch · Curso de arquitetura de software grátis",
+   "url": "https://yucavalcante.com/heron-arch/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Heron.arch",
+    "item": "https://yucavalcante.com/heron-arch/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/heron-arch/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Arquitetura em camadas e hexagonal",
+    "item": "https://yucavalcante.com/heron-arch/aulas/05/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Heron<b>.arch</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn mini pri" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Heron.arch</a> › <a href="../">Aulas</a> › Mundo 5</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 5 · <span lang="en">Layers</span></p>
+    <h1>Arquitetura em camadas e hexagonal</h1>
+    <p class="sub">Isolar o núcleo das reservas do banco e da interface. Ao final, você vai saber: organizar um sistema em camadas ou em portas e adaptadores, e trocar uma peça sem mexer no resto.</p>
+    <p><a class="btn pri" href="../../#/mundo/5">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 5.1</p>
+      <h2 id="c0">Camadas e a regra da seta</h2>
+      <p class="caso">O sistema antigo de Atrium tem quatro camadas no papel: Interface, Aplicação, Domínio e Dados. Na prática, a tela de Reservas faz SQL direto, e a regra de “no máximo duas reservas por semana” está repetida na tela, num procedimento do banco e num relatório.</p>
+      <h3>A ideia</h3>
+      <p>Na <strong>arquitetura em camadas</strong>, cada camada usa só a de baixo. Ela organiza o código por tipo de preocupação e é fácil de explicar. Dois detalhes decidem se funciona. Primeiro, <strong>camadas fechadas</strong> (só a vizinha de baixo) protegem melhor que <strong>abertas</strong> (pular camadas); toda exceção precisa ser deliberada. Segundo, a regra de negócio mora no <strong>Domínio</strong>, num lugar só. O ponto fraco do modelo clássico: o Domínio fica <strong>em cima</strong> dos Dados, então depende do banco. E o antipadrão “sumidouro” aparece quando quase toda chamada só atravessa camadas sem lógica nenhuma.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Camada fechada</dt><dd>Uma requisição precisa passar por ela; não dá para pular para a de baixo.</dd></div>
+          <div><dt>Antipadrão do sumidouro</dt><dd>Requisições que atravessam camadas sem lógica alguma. Algum é normal; a maioria indica camadas demais.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> A regra mora no <strong>Domínio</strong>, num lugar só; camadas fechadas por padrão; sumidouro alto pede menos camadas.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Layers and the arrow rule. The rule lives in the <strong>Domain</strong>, in one place; closed layers by default; a high sinkhole rate calls for fewer layers.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 5.2</p>
+      <h2 id="c1">O hexágono: núcleo, portas e adaptadores</h2>
+      <p class="caso">A prefeitura vai trocar o banco SQL por um serviço de banco gerenciado e quer, também, receber reservas por um robô de mensagens. O Celso lembra: “da última vez que trocamos de banco, levou oito meses, porque o banco estava em toda parte”.</p>
+      <h3>A ideia</h3>
+      <p>Na <strong>arquitetura hexagonal</strong> (Alistair Cockburn, 2005), o núcleo da aplicação não tem “em cima” nem “embaixo”: tem <strong>portas</strong>. <strong>Portas de entrada</strong> (dirigentes) são os casos de uso que o mundo pode pedir: ReservarQuadra. <strong>Portas de saída</strong> (dirigidas) são o que o núcleo precisa do mundo: RepositorioReservas, Cobrador. <strong>Adaptadores</strong> ligam tecnologias às portas: a tela web e o robô de mensagens chamam a porta de entrada; o adaptador SQL e o adaptador do banco gerenciado implementam a de saída. A <strong>regra da dependência</strong> (a mesma da Clean Architecture): todo código aponta para dentro; o núcleo não importa nada de tecnologia.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Porta</dt><dd>Interface definida pelo núcleo: de entrada (o que ele oferece) ou de saída (o que ele precisa).</dd></div>
+          <div><dt>Adaptador</dt><dd>Código que liga uma tecnologia concreta a uma porta. Pode ser trocado sem mexer no núcleo.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> O núcleo define <strong>portas</strong>; a tecnologia vira <strong>adaptador</strong>; toda seta aponta <strong>para dentro</strong>.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> The hexagon: core, ports and adapters. The core defines <strong>ports</strong>; technology becomes an <strong>adapter</strong>; every arrow points <strong>inwards</strong>.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 5.3</p>
+      <h2 id="c2">Testar pelo lado certo do hexágono</h2>
+      <p class="caso">A suíte de testes de Reservas leva 23 minutos porque cada teste sobe um banco real. Os testes quebram quando alguém muda um nome de coluna, mesmo sem mudar regra nenhuma. O Bento propôs “desligar os lentos”. A Heron propôs olhar <strong>onde</strong> os testes encostam.</p>
+      <h3>A ideia</h3>
+      <p>Com portas, os testes se dividem naturalmente. <strong>Testes do núcleo</strong> usam implementações em memória das portas de saída (um RepositorioEmMemoria): são rápidos e só quebram quando a regra muda. <strong>Testes de contrato dos adaptadores</strong> rodam a mesma bateria contra o adaptador real (SQL) e o em memória, garantindo que se comportam igual. Poucos <strong>testes de ponta a ponta</strong> conferem que tudo está ligado. Testar pelos detalhes internos (mocks de cada chamada, nomes de coluna) amarra o teste à implementação e quebra a cada refatoração.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Duplo em memória</dt><dd>Implementação simples de uma porta, usada nos testes do núcleo no lugar do banco.</dd></div>
+          <div><dt>Teste de contrato</dt><dd>A mesma bateria de testes rodando contra várias implementações da mesma porta.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Teste regras no <strong>núcleo</strong>, adaptadores por <strong>contrato</strong>, e confira <strong>resultado</strong>, não chamada interna.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Testing from the right side of the hexagon. Test rules in the <strong>core</strong>, adapters by <strong>contract</strong>, and check <strong>results</strong>, not internal calls.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../04/">‹ Mundo 4</a> <a href="../06/">Mundo 6 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Heron.arch faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A cidade de Atrium e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

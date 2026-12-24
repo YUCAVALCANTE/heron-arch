@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>ADRs e dívida técnica: aula grátis de arquitetura de software · Heron.arch</title>
+<meta name="description" content="Mundo 10 do Heron.arch: Escrever ADRs e tratar dívida técnica como escolha consciente, com prazo. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/heron-arch/aulas/10/">
+<meta name="theme-color" content="#0c4352">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ADRs e dívida técnica: aula grátis de arquitetura de software · Heron.arch">
+<meta property="og:description" content="Mundo 10 do Heron.arch: Escrever ADRs e tratar dívida técnica como escolha consciente, com prazo. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/heron-arch/aulas/10/">
+<meta property="og:image" content="https://yucavalcante.com/heron-arch/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../fontes/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "ADRs e dívida técnica",
+  "description": "Mundo 10 do Heron.arch: Escrever ADRs e tratar dívida técnica como escolha consciente, com prazo. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/heron-arch/aulas/10/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Intermediário",
+  "teaches": [
+   "ADR",
+   "Substituir (superseder)",
+   "Juros da dívida",
+   "Quadrante da dívida",
+   "Matriz de decisão",
+   "Porta de duas vias"
+  ],
+  "image": "https://yucavalcante.com/heron-arch/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Heron.arch · Curso de arquitetura de software grátis",
+   "url": "https://yucavalcante.com/heron-arch/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Heron.arch",
+    "item": "https://yucavalcante.com/heron-arch/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/heron-arch/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "ADRs e dívida técnica",
+    "item": "https://yucavalcante.com/heron-arch/aulas/10/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Heron<b>.arch</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn mini pri" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Heron.arch</a> › <a href="../">Aulas</a> › Mundo 10</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 10 · <span lang="en">Decisions</span></p>
+    <h1>ADRs e dívida técnica</h1>
+    <p class="sub">Registrar uma decisão em um ADR, com as alternativas recusadas. Ao final, você vai saber: escrever ADRs e tratar dívida técnica como escolha consciente, com prazo.</p>
+    <p><a class="btn pri" href="../../#/mundo/10">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 10.1</p>
+      <h2 id="c0">Decisão que sobrevive a quem decidiu</h2>
+      <p class="caso">Um ano depois, ninguém em Atrium lembra por que os avisos vão por fila. O Bento, que entrou no time depois dessa decisão, quer tirar a fila “porque complica”. Ninguém consegue dizer se isso quebra alguma coisa. A Heron abre a pasta de decisões e acha um texto de duas linhas.</p>
+      <h3>A ideia</h3>
+      <p>Um <strong>ADR</strong> (Architecture Decision Record) é um texto curto, guardado junto do código, para cada decisão significativa. O modelo de Michael Nygard (2011) tem <strong>título</strong>, <strong>status</strong> (proposto, aceito, substituído por N), <strong>contexto</strong> (as forças: requisitos, restrições, números), <strong>decisão</strong> (na voz ativa: “vamos…”) e <strong>consequências</strong>, inclusive as ruins. Variantes como o MADR acrescentam as <strong>alternativas consideradas</strong>, com o motivo de cada recusa, e em Atrium elas são obrigatórias. Para mostrar a arquitetura em si, o ADR anda junto com diagramas em níveis, como os do <strong>modelo C4</strong> de Simon Brown: contexto, contêineres, componentes e código. ADRs não se editam depois de aceitos: uma decisão nova <strong>substitui</strong> a antiga e aponta para ela. O valor está no <strong>contexto</strong>: ele permite saber, no futuro, se as forças ainda valem.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>ADR</dt><dd>Registro curto de uma decisão de arquitetura: contexto, decisão, alternativas e consequências.</dd></div>
+          <div><dt>Substituir (superseder)</dt><dd>Uma decisão nova toma o lugar da antiga; a antiga fica guardada com o status “substituída por N”.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> ADR guarda o <strong>contexto</strong> e as <strong>alternativas</strong>; decisão nova <strong>substitui</strong> a antiga, sem apagá-la.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> A decision that outlives whoever made it. An ADR keeps the <strong>context</strong> and the <strong>alternatives</strong>; a new decision <strong>supersedes</strong> the old one without erasing it.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 10.2</p>
+      <h2 id="c1">Dívida técnica com juros calculados</h2>
+      <p class="caso">O Celso trouxe a lista de “dívidas” de Atrium: 23 itens, de “código feio” a “sem testes nos pagamentos”. A prefeitura dá um mês por ano para arrumar a casa. O Bento quer começar pelo código mais feio. O Celso quer saber quanto cada item <strong>custa por mês</strong> em não fazer.</p>
+      <h3>A ideia</h3>
+      <p>Ward Cunningham criou a metáfora: atalhos no código são um <strong>empréstimo</strong>; o <strong>principal</strong> é o esforço de consertar; os <strong>juros</strong> são o custo extra que se paga <strong>toda vez</strong> que se mexe ali (mais tempo, mais bugs). Martin Fowler classificou a dívida em um quadrante: <strong>deliberada ou acidental</strong>, <strong>prudente ou imprudente</strong> (“sabemos o atalho e vamos pagar depois” é deliberada e prudente; “não temos tempo para design” é deliberada e imprudente). Para priorizar, cruze <strong>juros</strong> (com que frequência e quanto custa) com <strong>principal</strong>. Código feio que ninguém toca tem juros perto de zero. E dívida sem registro vira surpresa: um ADR ou um item no backlog com dono e gatilho de pagamento resolve.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Juros da dívida</dt><dd>O custo extra pago a cada mudança na parte afetada: tempo a mais, defeitos, retrabalho.</dd></div>
+          <div><dt>Quadrante da dívida</dt><dd>Deliberada ou acidental × prudente ou imprudente (Fowler).</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Priorize dívida pelos <strong>juros</strong> (frequência × custo), não pela feiura; registre a deliberada com <strong>dono e data</strong>.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Technical debt with calculated interest. Prioritise debt by <strong>interest</strong> (frequency × cost), not ugliness; record deliberate debt with an <strong>owner and a date</strong>.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 10.3</p>
+      <h2 id="c2">Decidir com critérios, não com gosto</h2>
+      <p class="caso">Para a busca de turmas, há três propostas: o banco atual com índices, um motor de busca dedicado, ou um serviço de busca pago. O Bento gosta do motor dedicado. O Celso gosta do banco. A Heron pede uma <strong>matriz de decisão</strong> e um ADR, antes de qualquer opinião.</p>
+      <h3>A ideia</h3>
+      <p>Uma <strong>matriz de decisão</strong> lista os <strong>critérios</strong> (vindos dos cenários de qualidade do mundo 1), dá <strong>pesos</strong> a eles e notas a cada opção; a soma ponderada mostra a candidata. O valor real está menos no número e mais em <strong>explicitar</strong> critérios e pesos: a discussão vira “quanto pesa a operação?” e não “eu gosto”. Cuidados: critérios sem número viram opinião disfarçada; um critério eliminatório (lei, orçamento) corta opções antes da soma; e decisões <strong>reversíveis</strong> (portas de duas vias, na expressão popularizada pela Amazon) pedem menos análise que as <strong>irreversíveis</strong>.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Matriz de decisão</dt><dd>Critérios com pesos e notas por opção; a soma ponderada orienta a escolha.</dd></div>
+          <div><dt>Porta de duas vias</dt><dd>Decisão fácil de desfazer. Decida rápido e meça. Porta de uma via pede cuidado.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Critérios com <strong>peso</strong> e <strong>número</strong>; restrição <strong>elimina</strong>; análise proporcional ao <strong>custo de voltar atrás</strong>.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Deciding by criteria, not taste. Criteria with <strong>weights</strong> and <strong>numbers</strong>; constraints <strong>eliminate</strong>; analysis proportional to the <strong>cost of going back</strong>.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../09/">‹ Mundo 9</a> <a href="../11/">Mundo 11 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Heron.arch faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A cidade de Atrium e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

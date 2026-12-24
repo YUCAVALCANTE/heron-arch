@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Disponibilidade, filas e cache: aula grátis de arquitetura de software · Heron.arch</title>
+<meta name="description" content="Mundo 9 do Heron.arch: Usar filas e cache para disponibilidade e saber o que eles trazem de risco. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/heron-arch/aulas/09/">
+<meta name="theme-color" content="#0c4352">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Disponibilidade, filas e cache: aula grátis de arquitetura de software · Heron.arch">
+<meta property="og:description" content="Mundo 9 do Heron.arch: Usar filas e cache para disponibilidade e saber o que eles trazem de risco. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/heron-arch/aulas/09/">
+<meta property="og:image" content="https://yucavalcante.com/heron-arch/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../fontes/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Disponibilidade, filas e cache",
+  "description": "Mundo 9 do Heron.arch: Usar filas e cache para disponibilidade e saber o que eles trazem de risco. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/heron-arch/aulas/09/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Intermediário",
+  "teaches": [
+   "SLO e SLI",
+   "Orçamento de erro",
+   "Lei de Little",
+   "Contrapressão",
+   "Partição de rede",
+   "PACELC"
+  ],
+  "image": "https://yucavalcante.com/heron-arch/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Heron.arch · Curso de arquitetura de software grátis",
+   "url": "https://yucavalcante.com/heron-arch/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Heron.arch",
+    "item": "https://yucavalcante.com/heron-arch/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/heron-arch/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Disponibilidade, filas e cache",
+    "item": "https://yucavalcante.com/heron-arch/aulas/09/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Heron<b>.arch</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn mini pri" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Heron.arch</a> › <a href="../">Aulas</a> › Mundo 9</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 9 · <span lang="en">Scale</span></p>
+    <h1>Disponibilidade, filas e cache</h1>
+    <p class="sub">Aguentar o pico de inscrições sem derrubar o sistema. Ao final, você vai saber: usar filas e cache para disponibilidade e saber o que eles trazem de risco.</p>
+    <p><a class="btn pri" href="../../#/mundo/9">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 9.1</p>
+      <h2 id="c0">Redundância e a conta dos noves</h2>
+      <p class="caso">A prefeitura assinou um SLA (acordo com consequências no contrato): 99,9% de disponibilidade para as inscrições. O servidor de Inscrições sozinho entrega 99%. O Bento propôs “comprar um servidor melhor”. A Heron abriu a calculadora.</p>
+      <h3>A ideia</h3>
+      <p>Em <strong>série</strong>, disponibilidades multiplicam (cai). Em <strong>paralelo</strong> (réplicas independentes, qualquer uma atende), o que multiplica são as <strong>falhas</strong>: 1 − (1 − a)ⁿ. Duas réplicas de 99% dão 1 − 0,01² = 99,99%. Mas só se as falhas forem <strong>independentes</strong>: réplicas no mesmo rack, com o mesmo deploy ruim ou a mesma configuração errada caem juntas. Por isso redundância de verdade espalha zonas, faz deploy gradual (primeiro um canário, depois uma réplica por vez) e tem <strong>verificação de saúde</strong> para tirar a réplica doente do balanceador. Metas se escrevem como <strong>SLO</strong> (objetivo interno, por exemplo 99,95% em 30 dias), medidas por um <strong>SLI</strong> (porcentagem de pedidos bem-sucedidos); o que sobra é o <strong>orçamento de erro</strong>. O SLO interno costuma ser <strong>mais estrito</strong> que o SLA, para sobrar margem. E réplica de <strong>banco</strong> não é réplica de serviço: só ajuda leitura e troca em caso de falha; escrita continua no primário, e a conta 1 − (1 − a)ⁿ supõe troca automática e instantânea, sem perder dados.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>SLO e SLI</dt><dd>SLI é a medida (pedidos bons ÷ total); SLO é a meta para essa medida num período.</dd></div>
+          <div><dt>Orçamento de erro</dt><dd>O quanto de falha a meta permite (100% − SLO). Gasto com incidentes e com mudanças arriscadas.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Em série multiplica a disponibilidade; em paralelo multiplica a <strong>falha</strong>, se for <strong>independente</strong>. Reforce o <strong>elo mais fraco</strong>.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Redundancy and the nines maths. In series, availability multiplies; in parallel, <strong>failure</strong> multiplies, if <strong>independent</strong>. Strengthen the <strong>weakest link</strong>.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 9.2</p>
+      <h2 id="c1">Filas e cache, com a conta certa</h2>
+      <p class="caso">Na simulação da abertura, chegam 100 pedidos por segundo, e Inscrições aguenta 40 por réplica. O banco aguenta 60. O pagamento leva 400 ms. O Bento quer “pôr cache em tudo”. O Celso quer saber o que o cache vai mostrar quando a vaga acabar.</p>
+      <h3>A ideia</h3>
+      <p><strong>Filas</strong> desacoplam o ritmo de chegada do ritmo de processamento: o pedido é aceito na hora e processado quando houver capacidade. A <strong>lei de Little</strong> liga as três grandezas: itens no sistema L = taxa de chegada λ × tempo médio no sistema W (para só a fila, Lq = λ × tempo de espera Wq). Ela vale em regime estável, com a chegada abaixo da capacidade. Se a chegada passa da capacidade por muito tempo, a fila só cresce: é preciso <strong>contrapressão</strong> (recusar ou adiar com honestidade). <strong>Cache</strong> guarda respostas para não refazer o trabalho: com taxa de acerto h, só (1 − h) dos pedidos chegam ao banco. O custo é <strong>dado velho</strong>: cache serve bem o que muda pouco (a grade de turmas) e mal o que decide dinheiro ou vaga (o saldo de vagas no último segundo). E quando um item popular expira, mil pedidos podem ir juntos ao banco (<strong>estouro de cache</strong>).</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Lei de Little</dt><dd>L = λ × W: itens no sistema = taxa de chegada × tempo médio no sistema.</dd></div>
+          <div><dt>Contrapressão</dt><dd>Quando a fila enche, avisar quem envia para desacelerar, em vez de aceitar sem limite.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Fila absorve o pico (<strong>L = λ × W</strong>); cache só para o que <strong>não decide</strong>; proteja o banco do <strong>estouro</strong>.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Queues and caching, with the right maths. Queues absorb the peak (<strong>L = λ × W</strong>); cache only what <strong>doesn&#x27;t decide</strong>; protect the database from <strong>stampedes</strong>.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 9.3</p>
+      <h2 id="c2">Desafio do distrito: partições e o que ceder</h2>
+      <p class="caso">Fim do terceiro distrito. A prefeitura quer dois datacenters, um em cada ponta da cidade. Às 18h de uma sexta, o cabo entre eles foi cortado por uma obra. Os dois continuaram de pé, sem se falar. O Celso quer saber o que cada tela de Atrium deve fazer <strong>naquele minuto</strong>, e por quê.</p>
+      <h3>A ideia</h3>
+      <p>O <strong>teorema CAP</strong> diz que, durante uma <strong>partição</strong> de rede, um sistema distribuído escolhe entre <strong>consistência</strong> (todos veem o mesmo dado; quem não pode garantir isso recusa) e <strong>disponibilidade</strong> (todos respondem, mesmo que com dados que podem divergir). Fora da partição a escolha continua, entre latência e consistência: é o <strong>PACELC</strong> (se Partição, A ou C; senão, Latência ou Consistência). A escolha certa é <strong>por operação</strong>, não pelo sistema inteiro: aceitar a última vaga precisa de consistência; mostrar a grade aceita disponibilidade. E quem escolhe disponibilidade precisa de um plano para <strong>reconciliar</strong> divergências quando a rede voltar. Dois cuidados de nível profissional. Primeiro, o “A” do CAP (todo nó que não falhou responde) não é a porcentagem de disponibilidade dos mundos 1 e 9. Segundo, em bancos com consenso (Raft, Paxos), cada dado tem um <strong>líder</strong>, eleito pela maioria dos nós, e só ele aceita escritas: numa partição, quem fica sem o líder não escreve. O teorema é de Brewer (2000), provado por Gilbert e Lynch (2002); o PACELC é de Daniel Abadi (2012).</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Partição de rede</dt><dd>Partes do sistema seguem funcionando, mas não conseguem se comunicar entre si.</dd></div>
+          <div><dt>PACELC</dt><dd>Na partição, disponibilidade ou consistência; fora dela, latência ou consistência.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Na partição, escolha <strong>por operação</strong>: consistência onde a divergência faz <strong>dano</strong>, disponibilidade com <strong>reconciliação</strong> no resto.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> District challenge: partitions and what to give up. In a partition, choose <strong>per operation</strong>: consistency where divergence does <strong>harm</strong>, availability with <strong>reconciliation</strong> elsewhere.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../08/">‹ Mundo 8</a> <a href="../10/">Mundo 10 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Heron.arch faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A cidade de Atrium e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

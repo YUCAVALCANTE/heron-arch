@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Evolução arquitetural: aula grátis de arquitetura de software · Heron.arch</title>
+<meta name="description" content="Mundo 12 do Heron.arch: Avaliar uma arquitetura existente e planejar a evolução sem reescrever tudo. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/heron-arch/aulas/12/">
+<meta name="theme-color" content="#0c4352">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Evolução arquitetural: aula grátis de arquitetura de software · Heron.arch">
+<meta property="og:description" content="Mundo 12 do Heron.arch: Avaliar uma arquitetura existente e planejar a evolução sem reescrever tudo. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/heron-arch/aulas/12/">
+<meta property="og:image" content="https://yucavalcante.com/heron-arch/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../fontes/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Evolução arquitetural",
+  "description": "Mundo 12 do Heron.arch: Avaliar uma arquitetura existente e planejar a evolução sem reescrever tudo. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/heron-arch/aulas/12/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Intermediário",
+  "teaches": [
+   "Figueira estranguladora",
+   "Execução em sombra",
+   "Função de aptidão",
+   "Erosão arquitetural",
+   "Ponto de trade-off",
+   "Ponto de sensibilidade"
+  ],
+  "image": "https://yucavalcante.com/heron-arch/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Heron.arch · Curso de arquitetura de software grátis",
+   "url": "https://yucavalcante.com/heron-arch/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Heron.arch",
+    "item": "https://yucavalcante.com/heron-arch/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/heron-arch/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Evolução arquitetural",
+    "item": "https://yucavalcante.com/heron-arch/aulas/12/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Heron<b>.arch</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn mini pri" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Heron.arch</a> › <a href="../">Aulas</a> › Mundo 12</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 12 · <span lang="en">Review</span></p>
+    <h1>Evolução arquitetural</h1>
+    <p class="sub">Revisar a arquitetura de Atrium um ano depois e propor o próximo passo. Ao final, você vai saber: avaliar uma arquitetura existente e planejar a evolução sem reescrever tudo.</p>
+    <p><a class="btn pri" href="../../#/mundo/12">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 12.1</p>
+      <h2 id="c0">Trocar o motor com o avião voando</h2>
+      <p class="caso">O sistema antigo de matrículas, de 2004, ainda faz tudo: inscrição, turmas, frequência e boletos. A prefeitura quer o sistema novo. O Bento propõe reescrever do zero em seis meses e virar a chave num domingo. O Celso viu isso dar errado duas vezes.</p>
+      <h3>A ideia</h3>
+      <p>Reescritas completas com troca num dia (<strong>big bang</strong>) acumulam risco: o sistema antigo continua mudando enquanto o novo é escrito, regras esquecidas só aparecem no dia da troca, e não há volta fácil. O padrão <strong>figueira estranguladora</strong> (*strangler fig*, nome de Martin Fowler) faz o contrário: põe uma <strong>fachada</strong> (um roteador) na frente do sistema antigo e migra <strong>uma fatia por vez</strong> para o novo; cada fatia entra em produção, é medida e pode voltar. Ferramentas que ajudam: <strong>funcionalidade por chave</strong> (*feature flags*), <strong>execução em paralelo</strong> (*shadow*, o novo roda em sombra e compara resultados sem afetar ninguém) e uma <strong>camada anticorrupção</strong> entre o novo e o antigo (mundo 6).</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Figueira estranguladora</dt><dd>Substituir um sistema aos poucos, desviando uma fatia por vez para o novo, atrás de uma fachada.</dd></div>
+          <div><dt>Execução em sombra</dt><dd>O sistema novo processa os mesmos pedidos em paralelo e compara, sem responder a ninguém.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Troque por <strong>fatias</strong> atrás de uma <strong>fachada</strong>, com <strong>sombra</strong> e <strong>chaves</strong>, e um <strong>dono</strong> claro para cada dado em cada fase.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Swapping the engine mid-flight. Replace in <strong>slices</strong> behind a <strong>façade</strong>, with <strong>shadow</strong> and <strong>flags</strong>, and a clear <strong>owner</strong> for each piece of data in each phase.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 12.2</p>
+      <h2 id="c1">Arquitetura que se testa sozinha</h2>
+      <p class="caso">Um ano depois da reforma, a Heron mediu: duas dependências novas e síncronas de Relatórios, em Pagamentos e em Reservas (pela API pública, mas sem ADR), o ciclo Reservas–Avisos voltou por um atalho, e o tempo de resposta do 99º percentil subiu de 300 para 700 ms, de pouco em pouco. Ninguém decidiu nada disso; aconteceu.</p>
+      <h3>A ideia</h3>
+      <p>Arquitetura <strong>erode</strong>: cada atalho é pequeno e razoável no dia; a soma desfaz as decisões. *Building Evolutionary Architectures* (Ford, Parsons, Kua) propõe <strong>funções de aptidão</strong> (*fitness functions*): testes automáticos que conferem um atributo da arquitetura, rodando no CI ou em produção. Exemplos: “nenhum ciclo entre módulos”, “o núcleo não importa pacotes de banco”, “p99 de reservar &lt; 400 ms no teste de carga”, “nenhuma dependência com vulnerabilidade crítica”. Cada ADR importante pode virar uma função de aptidão: a decisão passa a ser <strong>vigiada</strong>, não só registrada. Elas podem ser <strong>atômicas</strong> ou <strong>holísticas</strong>, <strong>disparadas</strong> (a cada PR) ou <strong>contínuas</strong> (monitoramento).</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Função de aptidão</dt><dd>Teste automático que confere uma característica da arquitetura, no CI ou em produção.</dd></div>
+          <div><dt>Erosão arquitetural</dt><dd>A distância crescente entre a arquitetura decidida e a que o código realmente tem.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Transforme cada decisão importante numa <strong>função de aptidão</strong> com <strong>limite absoluto</strong>, no mesmo CI do time.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Architecture that tests itself. Turn each important decision into a <strong>fitness function</strong> with an <strong>absolute limit</strong>, in the team&#x27;s own CI.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 12.3</p>
+      <h2 id="c2">Desafio final: a revisão de um ano</h2>
+      <p class="caso">Último distrito. A prefeitura chamou uma revisão: Atrium vai receber as inscrições de três cidades vizinhas no ano que vem (carga 4×), e o time vai de seis para quinze pessoas em três times. O Bento, que um ano atrás queria dez microsserviços, agora apresenta a proposta. A Heron e o Celso só fazem perguntas.</p>
+      <h3>A ideia</h3>
+      <p>Uma <strong>revisão de arquitetura</strong> (na linha do ATAM do SEI, em versão leve) volta aos <strong>cenários de qualidade</strong>, confere como a arquitetura atual responde a cada um e procura <strong>pontos de sensibilidade</strong> (uma decisão que afeta muito um atributo), <strong>pontos de trade-off</strong> (uma decisão que afeta dois atributos em sentidos opostos) e <strong>riscos</strong>. O resultado não é “aprovado ou reprovado”: é uma lista de riscos, decisões a rever e <strong>próximos passos</strong>, cada um com um ADR. Evolução boa é <strong>incremental</strong> e guiada pelos cenários que mudaram (carga 4×, três times), não pela moda.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Ponto de trade-off</dt><dd>Decisão que melhora um atributo e piora outro, como a fila: disponibilidade sobe, atraso aparece.</dd></div>
+          <div><dt>Ponto de sensibilidade</dt><dd>Decisão da qual um atributo depende muito, como o tamanho do agregado Turma para a disputa nas inscrições.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Revise pelos <strong>cenários</strong>: ache sensibilidades, trade-offs e riscos, e evolua <strong>onde as forças mudaram</strong>, com ADR e função de aptidão, sem esquecer o <strong>custo</strong> de cada passo.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Final challenge: the one-year review. Review by <strong>scenarios</strong>: find sensitivities, trade-offs and risks, and evolve <strong>where the forces changed</strong>, with an ADR and a fitness function, without forgetting each step&#x27;s <strong>cost</strong>.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../11/">‹ Mundo 11</a> <a href="../../#/projeto">Projeto final ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Heron.arch faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A cidade de Atrium e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

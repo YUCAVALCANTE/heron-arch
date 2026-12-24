@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Requisitos e atributos de qualidade: aula grátis de arquitetura de software · Heron.arch</title>
+<meta name="description" content="Mundo 1 do Heron.arch: Transformar um pedido vago em requisitos e atributos de qualidade mensuráveis. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/heron-arch/aulas/01/">
+<meta name="theme-color" content="#0c4352">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Requisitos e atributos de qualidade: aula grátis de arquitetura de software · Heron.arch">
+<meta property="og:description" content="Mundo 1 do Heron.arch: Transformar um pedido vago em requisitos e atributos de qualidade mensuráveis. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/heron-arch/aulas/01/">
+<meta property="og:image" content="https://yucavalcante.com/heron-arch/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../fontes/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Requisitos e atributos de qualidade",
+  "description": "Mundo 1 do Heron.arch: Transformar um pedido vago em requisitos e atributos de qualidade mensuráveis. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/heron-arch/aulas/01/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Intermediário",
+  "teaches": [
+   "Atributo de qualidade",
+   "Cenário de qualidade",
+   "Trade-off",
+   "Requisito arquiteturalmente significativo",
+   "Restrição",
+   "Premissa"
+  ],
+  "image": "https://yucavalcante.com/heron-arch/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Heron.arch · Curso de arquitetura de software grátis",
+   "url": "https://yucavalcante.com/heron-arch/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Heron.arch",
+    "item": "https://yucavalcante.com/heron-arch/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/heron-arch/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Requisitos e atributos de qualidade",
+    "item": "https://yucavalcante.com/heron-arch/aulas/01/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Heron<b>.arch</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn mini pri" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Heron.arch</a> › <a href="../">Aulas</a> › Mundo 1</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 1 · <span lang="en">Brief</span></p>
+    <h1>Requisitos e atributos de qualidade</h1>
+    <p class="sub">Ler o pedido da prefeitura e listar o que o sistema precisa garantir. Ao final, você vai saber: transformar um pedido vago em requisitos e atributos de qualidade mensuráveis.</p>
+    <p><a class="btn pri" href="../../#/mundo/1">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 1.1</p>
+      <h2 id="c0">O pedido que não dá para testar</h2>
+      <p class="caso">A prefeitura de Atrium mandou o pedido para o novo sistema de reservas do centro esportivo: “tem que ser rápido, seguro, fácil de usar e aguentar muita gente”. O Bento já quer abrir o editor. Antes de desenhar qualquer prédio, vamos transformar esse pedido em algo que dê para <strong>verificar</strong>.</p>
+      <h3>A ideia</h3>
+      <p>Um sistema tem <strong>requisitos funcionais</strong> (o que ele faz: reservar uma quadra) e <strong>atributos de qualidade</strong> (quão bem ele faz: em quanto tempo, com quantas falhas, para quantas pessoas). São os atributos de qualidade que moldam a arquitetura: duas soluções podem ter as mesmas funções e arquiteturas opostas. Uma palavra como “rápido” não serve; o SEI propõe escrever um <strong>cenário de qualidade</strong> com seis partes: fonte, estímulo, artefato, ambiente, resposta e <strong>medida da resposta</strong>. Sem a medida, ninguém sabe se o sistema passou.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Atributo de qualidade</dt><dd>Propriedade mensurável do sistema, como desempenho, disponibilidade, segurança ou facilidade de mudança.</dd></div>
+          <div><dt>Cenário de qualidade</dt><dd>Fonte, estímulo, artefato, ambiente, resposta e medida da resposta: um requisito que dá para testar.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Requisito sem <strong>medida</strong> não é requisito: escreva o cenário com fonte, estímulo, artefato, ambiente, resposta e número.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> The request you can&#x27;t test. A requirement without a <strong>measure</strong> isn&#x27;t one: write the scenario with source, stimulus, artefact, environment, response and a number.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 1.2</p>
+      <h2 id="c1">Prioridades que brigam</h2>
+      <p class="caso">O Mestre Celso leu os cenários e riu: “vocês querem tudo no nível máximo. Em vinte anos eu nunca vi isso caber no orçamento”. A prefeitura quer 99,99% no ar, consistência perfeita entre Reservas e Pagamentos e um preço de servidor de prefeitura pequena. Alguém vai ter que ceder.</p>
+      <h3>A ideia</h3>
+      <p>Atributos de qualidade <strong>disputam</strong> entre si: mais segurança costuma custar usabilidade; mais disponibilidade custa dinheiro e complexidade; desempenho pode brigar com facilidade de mudança. Por isso a arquitetura começa por <strong>priorizar</strong>. Uma técnica usada no ATAM é a <strong>árvore de utilidade</strong>: cada cenário recebe duas notas, importância para o negócio e dificuldade técnica (Alta, Média, Baixa). Os cenários (A, A) são os primeiros da fila: quase sempre são <strong>requisitos arquiteturalmente significativos</strong>, os que decidem a forma do sistema (um (A, M) ou (M, A) também pode ser). E cada nove a mais de disponibilidade divide por dez o tempo fora do ar permitido.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Trade-off</dt><dd>Ganhar num atributo à custa de outro. Toda decisão de arquitetura tem pelo menos um.</dd></div>
+          <div><dt>Requisito arquiteturalmente significativo</dt><dd>Requisito de alto impacto no negócio e alto custo técnico: muda a estrutura do sistema.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Priorize: cenário (Alta, Alta) primeiro, e diga em voz alta qual atributo cada decisão <strong>sacrifica</strong>.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Priorities that clash. Prioritise: (High, High) scenarios first, and say out loud which attribute each decision <strong>sacrifices</strong>.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 1.3</p>
+      <h2 id="c2">Restrições, premissas e riscos</h2>
+      <p class="caso">O Bento chegou animado: “vou fazer em Kubernetes com dez microsserviços”. A Heron pediu a lista do que <strong>não</strong> está em discussão: a equipe tem três pessoas, o servidor da prefeitura é um só, os dados de menores seguem a LGPD e a abertura das inscrições é em seis semanas.</p>
+      <h3>A ideia</h3>
+      <p>Além de requisitos, o arquiteto registra <strong>restrições</strong> (decisões já tomadas por alguém, que você não pode trocar: lei, orçamento, tecnologia obrigatória, prazo), <strong>premissas</strong> (coisas que você supõe verdadeiras e precisa confirmar) e <strong>riscos</strong> (o que pode dar errado, com chance e impacto). Restrições cortam o espaço de soluções antes de qualquer gosto pessoal: com três pessoas, cada serviço a mais é mais um deploy, um alarme e um plantão. E pico se calcula: pedidos por segundo = pedidos no período ÷ segundos do período, com folga para rajadas.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Restrição</dt><dd>Decisão que já vem tomada (lei, prazo, orçamento, tecnologia) e limita as opções.</dd></div>
+          <div><dt>Premissa</dt><dd>O que se supõe verdadeiro sem ter confirmado. Vira risco se estiver errada.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Antes de escolher a solução, liste <strong>restrições</strong>, confirme <strong>premissas</strong> e dê plano aos <strong>riscos</strong>.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Constraints, assumptions and risks. Before choosing the solution, list <strong>constraints</strong>, confirm <strong>assumptions</strong> and give <strong>risks</strong> a plan.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><span></span> <a href="../02/">Mundo 2 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Heron.arch faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A cidade de Atrium e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>SOLID e responsabilidades: aula grátis de arquitetura de software · Heron.arch</title>
+<meta name="description" content="Mundo 3 do Heron.arch: Aplicar SOLID sabendo quando um princípio ajuda e quando atrapalha. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/heron-arch/aulas/03/">
+<meta name="theme-color" content="#0c4352">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SOLID e responsabilidades: aula grátis de arquitetura de software · Heron.arch">
+<meta property="og:description" content="Mundo 3 do Heron.arch: Aplicar SOLID sabendo quando um princípio ajuda e quando atrapalha. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/heron-arch/aulas/03/">
+<meta property="og:image" content="https://yucavalcante.com/heron-arch/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../fontes/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "SOLID e responsabilidades",
+  "description": "Mundo 3 do Heron.arch: Aplicar SOLID sabendo quando um princípio ajuda e quando atrapalha. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/heron-arch/aulas/03/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Intermediário",
+  "teaches": [
+   "SRP",
+   "Ator",
+   "OCP",
+   "LSP",
+   "ISP",
+   "Injeção de dependência"
+  ],
+  "image": "https://yucavalcante.com/heron-arch/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Heron.arch · Curso de arquitetura de software grátis",
+   "url": "https://yucavalcante.com/heron-arch/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Heron.arch",
+    "item": "https://yucavalcante.com/heron-arch/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/heron-arch/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "SOLID e responsabilidades",
+    "item": "https://yucavalcante.com/heron-arch/aulas/03/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Heron<b>.arch</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn mini pri" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Heron.arch</a> › <a href="../">Aulas</a> › Mundo 3</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 3 · <span lang="en">Principles</span></p>
+    <h1>SOLID e responsabilidades</h1>
+    <p class="sub">Dividir uma classe que faz tudo em responsabilidades claras. Ao final, você vai saber: aplicar SOLID sabendo quando um princípio ajuda e quando atrapalha.</p>
+    <p><a class="btn pri" href="../../#/mundo/3">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 3.1</p>
+      <h2 id="c0">A classe que faz tudo</h2>
+      <p class="caso">O Bento abriu o ServicoReserva para mudar o texto do e-mail e acabou quebrando o cálculo de feriado. No mesmo mês, o financeiro mudou a tabela de preços e o teste do recibo PDF falhou. A classe tem 900 linhas e todo mundo mexe nela.</p>
+      <h3>A ideia</h3>
+      <p>O <strong>Princípio da Responsabilidade Única</strong> (SRP) não diz “faça uma coisa só”. Na formulação mais recente de Robert Martin: um módulo deve responder a <strong>um só ator</strong>, ou seja, a um só grupo de pessoas que pede mudanças. Se o marketing, o financeiro e a contabilidade pedem mudanças na mesma classe, uma mudança de um pode quebrar o outro, e os pedidos colidem no mesmo arquivo. O remédio é separar o código <strong>pelo motivo de mudança</strong>: cada ator ganha seu módulo, e um coordenador fino junta tudo.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>SRP</dt><dd>Um módulo responde a um único ator: só um grupo de pessoas tem motivo para mudá-lo.</dd></div>
+          <div><dt>Ator</dt><dd>Grupo de pessoas que pede mudanças pelo mesmo motivo (financeiro, marketing, operação).</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Separe o código por <strong>quem pede a mudança</strong>. Um ator, um módulo.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> The class that does everything. Split code by <strong>who asks for the change</strong>. One actor, one module.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 3.2</p>
+      <h2 id="c1">Aberto para estender, fiel ao contrato</h2>
+      <p class="caso">Toda vez que a prefeitura cria um desconto (estudante, idoso, morador), alguém abre a TabelaDePrecos e acrescenta mais um if. Na semana passada, o Bento criou uma QuadraInterditada que herda de Quadra e lança erro em reservar(). Metade das telas quebrou.</p>
+      <h3>A ideia</h3>
+      <p>O <strong>Princípio Aberto-Fechado</strong> (OCP) pede que um módulo esteja aberto a extensão e fechado a modificação: um desconto novo deveria ser uma <strong>classe nova</strong>, não uma edição no meio de um if que já funciona. A ferramenta é o polimorfismo, como no padrão Strategy. O <strong>Princípio de Substituição de Liskov</strong> (LSP) diz que um subtipo precisa honrar o <strong>contrato</strong> do tipo base: não pode exigir mais (pré-condição mais forte), entregar menos (pós-condição mais fraca), quebrar os invariantes do tipo base nem lançar exceções novas que não sejam casos das previstas (Liskov, 1987; Liskov e Wing, 1994, que acrescentam a restrição de histórico). O OCP vem de Bertrand Meyer (1988), pela herança; a versão por polimorfismo é a de Martin. QuadraInterditada quebra o LSP: quem recebe uma Quadra espera poder reservar.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>OCP</dt><dd>Estender comportamento acrescentando código novo, sem editar o que já funciona.</dd></div>
+          <div><dt>LSP</dt><dd>Qualquer subtipo pode substituir o tipo base sem surpreender quem o usa.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Mudanças previsíveis entram por <strong>extensão</strong>; subtipos <strong>cumprem o contrato</strong> do tipo base.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Open to extend, true to the contract. Predictable changes come in by <strong>extension</strong>; subtypes <strong>keep the base type&#x27;s contract</strong>.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 3.3</p>
+      <h2 id="c2">Desafio do distrito: interfaces e quem depende de quem</h2>
+      <p class="caso">Fim do primeiro distrito. O Reservas quebrou de novo, agora porque depende da interface gigante Notificador, do módulo Avisos (enviar e-mail, SMS, push, fax, gerar relatório), e a parte de relatório mudou. A Heron quer o plano de conserto <strong>explicado</strong>: cada decisão com o porquê.</p>
+      <h3>A ideia</h3>
+      <p>O <strong>Princípio da Segregação de Interfaces</strong> (ISP) diz que ninguém deve depender de métodos que não usa: interfaces pequenas, desenhadas para quem as consome, evitam que uma mudança irrelevante force recompilação, novo deploy ou teste. O <strong>Princípio da Inversão de Dependência</strong> (DIP) diz que módulos de alto nível (regras do negócio) não devem depender de módulos de baixo nível (SMTP, SQL); os dois devem depender de <strong>abstrações</strong>, e as abstrações pertencem a quem as usa. Na prática: o núcleo declara a porta EnviadorDeConfirmacao; o adaptador SMTP a implementa; quem monta o sistema (a raiz de composição) <strong>injeta</strong> o adaptador.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>ISP</dt><dd>Interfaces pequenas, do tamanho da necessidade de quem usa.</dd></div>
+          <div><dt>Injeção de dependência</dt><dd>Quem monta o sistema entrega ao núcleo a implementação concreta; o núcleo só conhece a interface.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Interface <strong>pequena</strong>, <strong>declarada por quem usa</strong>, com o detalhe injetado de fora.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> District challenge: interfaces and who depends on whom. A <strong>small</strong> interface, <strong>declared by its user</strong>, with the detail injected from outside.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../02/">‹ Mundo 2</a> <a href="../04/">Mundo 4 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Heron.arch faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A cidade de Atrium e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

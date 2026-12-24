@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Falhas, observabilidade e segurança: aula grátis de arquitetura de software · Heron.arch</title>
+<meta name="description" content="Mundo 11 do Heron.arch: Planejar para a falha com timeouts, observabilidade e segurança desde o desenho. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/heron-arch/aulas/11/">
+<meta name="theme-color" content="#0c4352">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Falhas, observabilidade e segurança: aula grátis de arquitetura de software · Heron.arch">
+<meta property="og:description" content="Mundo 11 do Heron.arch: Planejar para a falha com timeouts, observabilidade e segurança desde o desenho. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/heron-arch/aulas/11/">
+<meta property="og:image" content="https://yucavalcante.com/heron-arch/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../fontes/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Falhas, observabilidade e segurança",
+  "description": "Mundo 11 do Heron.arch: Planejar para a falha com timeouts, observabilidade e segurança desde o desenho. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/heron-arch/aulas/11/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Intermediário",
+  "teaches": [
+   "Disjuntor",
+   "Antepara",
+   "Rastro distribuído",
+   "Taxa de queima",
+   "STRIDE",
+   "Menor privilégio"
+  ],
+  "image": "https://yucavalcante.com/heron-arch/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Heron.arch · Curso de arquitetura de software grátis",
+   "url": "https://yucavalcante.com/heron-arch/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Heron.arch",
+    "item": "https://yucavalcante.com/heron-arch/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/heron-arch/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Falhas, observabilidade e segurança",
+    "item": "https://yucavalcante.com/heron-arch/aulas/11/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Heron<b>.arch</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn mini pri" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Heron.arch</a> › <a href="../">Aulas</a> › Mundo 11</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 11 · <span lang="en">Resilience</span></p>
+    <h1>Falhas, observabilidade e segurança</h1>
+    <p class="sub">Simular a queda de um serviço e manter a cidade funcionando. Ao final, você vai saber: planejar para a falha com timeouts, observabilidade e segurança desde o desenho.</p>
+    <p><a class="btn pri" href="../../#/mundo/11">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 11.1</p>
+      <h2 id="c0">Falhar rápido e por partes</h2>
+      <p class="caso">Às 19h o serviço de Recomendações (“quem reservou esta quadra também reservou…”) ficou lento: 30 segundos por resposta. Em vinte segundos, todas as threads de Reservas estavam presas esperando, e ninguém conseguia reservar nada. O Celso: “um enfeite derrubou a loja inteira”.</p>
+      <h3>A ideia</h3>
+      <p>Serviço lento é pior que serviço caído: ele <strong>prende recursos</strong> de quem chama. As defesas clássicas (Michael Nygard, *Release It!*): <strong>tempo limite</strong> em toda chamada pela rede (sem ele, espera-se para sempre); <strong>nova tentativa</strong> só para falhas passageiras, com espera exponencial e variação aleatória (*jitter*), e só se a operação for idempotente; <strong>disjuntor</strong> (*circuit breaker*): depois de N falhas, para de chamar por um tempo e responde sem o serviço (estado aberto), testando de vez em quando (meio-aberto); <strong>anteparas</strong> (*bulkheads*): reservar recursos separados por dependência, para um vizinho não esgotar todos. E <strong>degradação elegante</strong>: a página de reserva funciona sem recomendações.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Disjuntor</dt><dd>Depois de falhas seguidas, para de chamar o serviço por um tempo e segue sem ele.</dd></div>
+          <div><dt>Antepara</dt><dd>Recursos separados por dependência (threads, conexões), para uma falha não afundar tudo.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Toda chamada tem <strong>tempo limite</strong>; repita só o <strong>passageiro</strong> e idempotente, com <strong>jitter</strong>; <strong>disjuntor</strong> e <strong>degradação</strong> para o resto.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Failing fast and in parts. Every call has a <strong>timeout</strong>; retry only the <strong>transient</strong> and idempotent, with <strong>jitter</strong>; <strong>breaker</strong> and <strong>degradation</strong> for the rest.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 11.2</p>
+      <h2 id="c1">Ver o que acontece lá dentro</h2>
+      <p class="caso">Às 21h, pessoas reclamam que a inscrição “some” depois de pagar. Os painéis mostram CPU em 30% e tudo verde. O Bento olha os logs de cinco serviços, um por um, procurando pelo nome da pessoa. A Heron pergunta: “como saber, a partir de <strong>um</strong> pedido, por onde ele passou?”</p>
+      <h3>A ideia</h3>
+      <p><strong>Observabilidade</strong> é a capacidade de responder perguntas novas sobre o sistema a partir do que ele emite. Três sinais: <strong>métricas</strong> (números agregados no tempo: taxa, erros, duração, os sinais RED para serviços; uso, saturação e erros, os sinais USE para recursos), <strong>logs</strong> (eventos detalhados, de preferência estruturados, em JSON, com campos) e <strong>rastros</strong> (*traces*: o caminho de um pedido por todos os serviços, ligado por um <strong>id de correlação</strong> propagado em cada chamada, como no padrão W3C Trace Context usado pelo OpenTelemetry). Alertas bons olham para o <strong>sintoma</strong> que a pessoa sente (SLO) e para a velocidade com que o orçamento de erro está sendo gasto (*burn rate*), não para CPU.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Rastro distribuído</dt><dd>O caminho de um pedido por vários serviços, ligado por um id de correlação.</dd></div>
+          <div><dt>Taxa de queima</dt><dd>Velocidade com que o orçamento de erro está sendo gasto. 1 = no ritmo para acabar no fim do período.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Métricas dizem <strong>quanto</strong>, rastros dizem <strong>por onde</strong>, logs dizem <strong>o quê</strong>; alerte pelo <strong>sintoma</strong> com taxa de queima.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Seeing what happens inside. Metrics say <strong>how much</strong>, traces say <strong>where</strong>, logs say <strong>what</strong>; alert on the <strong>symptom</strong> with burn rate.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 11.3</p>
+      <h2 id="c2">Ameaças desenhadas na planta</h2>
+      <p class="caso">A auditoria da prefeitura encontrou: o serviço de Relatórios usa a mesma senha de banco que Pagamentos, com permissão de escrita em tudo; a senha está no repositório; e os webhooks do gateway de pagamento são aceitos sem conferir assinatura. O Bento diz que “segurança é com o time de segurança”.</p>
+      <h3>A ideia</h3>
+      <p>Segurança é atributo de qualidade e se decide na arquitetura. A <strong>modelagem de ameaças</strong> olha o diagrama e pergunta, em cada fronteira de confiança, o que pode dar errado; o <strong>STRIDE</strong> (Microsoft) organiza: <strong>S</strong>poofing (falsificar identidade), <strong>T</strong>ampering (adulterar dados), <strong>R</strong>epudiation (negar que fez), <strong>I</strong>nformation disclosure (vazar), <strong>D</strong>enial of service (negar serviço) e <strong>E</strong>levation of privilege (ganhar poder indevido). Princípios que viram desenho: <strong>menor privilégio</strong> (cada serviço só com a permissão que usa), <strong>defesa em profundidade</strong> (várias barreiras independentes), <strong>segredos fora do código</strong> (num cofre, com rotação), <strong>confiança zero</strong> entre serviços (autenticar cada chamada, não confiar na rede interna) e <strong>falhar fechado</strong>. Para pessoas, a falsificação se combate na borda: login federado (OIDC) com o provedor de identidade da prefeitura, sessão curta e segundo fator para quem mexe com dinheiro.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>STRIDE</dt><dd>Falsificação, adulteração, repúdio, vazamento, negação de serviço e elevação de privilégio.</dd></div>
+          <div><dt>Menor privilégio</dt><dd>Cada parte recebe só as permissões que precisa para o seu trabalho, e nada mais.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Ameaças se acham no <strong>diagrama</strong> com STRIDE; <strong>menor privilégio</strong>, segredos no <strong>cofre</strong>, <strong>confiança zero</strong> e <strong>falhar fechado</strong>.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Threats drawn on the plan. Threats are found on the <strong>diagram</strong> with STRIDE; <strong>least privilege</strong>, secrets in a <strong>vault</strong>, <strong>zero trust</strong> and <strong>fail closed</strong>.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../10/">‹ Mundo 10</a> <a href="../12/">Mundo 12 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Heron.arch faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A cidade de Atrium e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>
