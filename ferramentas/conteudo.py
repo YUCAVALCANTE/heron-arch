@@ -47,6 +47,10 @@ def escolha(enunciado, opcoes, explica, pistas, contexto=None, apoio=None):
 def multipla(enunciado, opcoes, explica, pistas, contexto=None, apoio=None):
     """opcoes = [(texto, certa)]"""
     assert any(c for _, c in opcoes) and not all(c for _, c in opcoes), enunciado
+    # o jogo não embaralha: intercala certas e erradas com uma ordem fixa, para a posição não entregar nada
+    import hashlib, random
+    opcoes = list(opcoes)
+    random.Random(int(hashlib.sha1(enunciado["pt"].encode()).hexdigest(), 16)).shuffle(opcoes)
     return _base("multipla", enunciado, explica, pistas, contexto, apoio=apoio, opcoes=[{"texto": t, "certa": c} for t, c in opcoes])
 
 def classificar(enunciado, categorias, itens, explica, pistas, contexto=None, apoio=None):
