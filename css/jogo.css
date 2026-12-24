@@ -1288,3 +1288,11 @@ html[lang="en"] :checked + .chave-txt::before { content: "ON"; }
   .prancheta li:last-child { border-top: 2px solid var(--linha) !important; margin-top: -2px; }
   .prancheta li:last-child .atalho { flex-direction: column; align-items: flex-start; }
 }
+
+/* Rodada 10: pés na linha do chão */
+.fala-chao .fala-celso-junto { transform: none !important; }
+@media (min-width: 761px) {
+  .lado-base .heron-viva.no-palco::after { bottom: -26px; }
+  .lado-base { padding-bottom: 26px; }
+}
+@media (min-width: 761px) { .lado-base .heron-viva.no-palco { width: 190px; } .lado-base { margin-top: 6px; } }
