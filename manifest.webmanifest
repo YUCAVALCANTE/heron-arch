@@ -4,13 +4,15 @@
   "start_url": "/heron-arch/",
   "scope": "/heron-arch/",
   "display": "standalone",
-  "background_color": "#0d2a31",
-  "theme_color": "#0d2a31",
+  "background_color": "#0c4352",
+  "theme_color": "#0c4352",
   "icons": [
     {
       "src": "img/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
     }
-  ]
+  ],
+  "description": "Arquitetura de software do zero, jogando, na cidade de Atrium.",
+  "lang": "pt-BR"
 }

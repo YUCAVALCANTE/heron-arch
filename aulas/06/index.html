@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>DDD e contextos delimitados: aula grátis de arquitetura de software · Heron.arch</title>
+<meta name="description" content="Mundo 6 do Heron.arch: Modelar o domínio com linguagem comum e dividir contextos delimitados. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/heron-arch/aulas/06/">
+<meta name="theme-color" content="#0c4352">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DDD e contextos delimitados: aula grátis de arquitetura de software · Heron.arch">
+<meta property="og:description" content="Mundo 6 do Heron.arch: Modelar o domínio com linguagem comum e dividir contextos delimitados. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/heron-arch/aulas/06/">
+<meta property="og:image" content="https://yucavalcante.com/heron-arch/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../fontes/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "DDD e contextos delimitados",
+  "description": "Mundo 6 do Heron.arch: Modelar o domínio com linguagem comum e dividir contextos delimitados. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/heron-arch/aulas/06/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Intermediário",
+  "teaches": [
+   "Linguagem ubíqua",
+   "Contexto delimitado",
+   "Agregado",
+   "Trava otimista",
+   "Camada anticorrupção",
+   "Conformista"
+  ],
+  "image": "https://yucavalcante.com/heron-arch/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Heron.arch · Curso de arquitetura de software grátis",
+   "url": "https://yucavalcante.com/heron-arch/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Heron.arch",
+    "item": "https://yucavalcante.com/heron-arch/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/heron-arch/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "DDD e contextos delimitados",
+    "item": "https://yucavalcante.com/heron-arch/aulas/06/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Heron<b>.arch</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn mini pri" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Heron.arch</a> › <a href="../">Aulas</a> › Mundo 6</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 6 · <span lang="en">Domain</span></p>
+    <h1>DDD e contextos delimitados</h1>
+    <p class="sub">Separar o que “reserva” significa para o hotel e para o financeiro. Ao final, você vai saber: modelar o domínio com linguagem comum e dividir contextos delimitados.</p>
+    <p><a class="btn pri" href="../../#/mundo/6">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 6.1</p>
+      <h2 id="c0">A mesma palavra, dois significados</h2>
+      <p class="caso">Na reunião, o atendimento disse “reserva confirmada” e o financeiro entendeu “paga”. Para o atendimento, confirmada é “horário segurado”; para o financeiro, é “dinheiro recebido”. Quarenta reservas foram para o relatório de receita sem pagamento. A classe Reserva tem 62 campos.</p>
+      <h3>A ideia</h3>
+      <p>No <strong>Domain-Driven Design</strong> (Eric Evans, 2003), cada parte do negócio tem sua <strong>linguagem ubíqua</strong>: as palavras que especialistas e código usam do mesmo jeito. Quando a mesma palavra muda de significado, há uma fronteira: um <strong>contexto delimitado</strong> (bounded context). Dentro dele, o modelo é coerente; entre contextos, a tradução é explícita. Tentar um modelo único para a empresa toda gera a classe de 62 campos, metade nula em cada uso. Os <strong>subdomínios</strong> (o espaço do problema) se classificam pela importância, e cada um costuma ser atendido por um ou mais contextos delimitados (o espaço da solução): <strong>núcleo</strong> (o diferencial, merece o melhor modelo), <strong>suporte</strong> (necessário, específico) e <strong>genérico</strong> (compre ou use pronto).</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Linguagem ubíqua</dt><dd>Vocabulário comum a especialistas e código dentro de um contexto.</dd></div>
+          <div><dt>Contexto delimitado</dt><dd>Fronteira dentro da qual um modelo e suas palavras têm um significado único.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Onde a <strong>palavra muda de significado</strong>, há uma fronteira de contexto. Um modelo por contexto.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Same word, two meanings. Where a <strong>word changes meaning</strong>, there&#x27;s a context boundary. One model per context.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 6.2</p>
+      <h2 id="c1">Agregados: o que muda junto, numa transação</h2>
+      <p class="caso">Na abertura das inscrições da escolinha de natação, a turma de 20 vagas fechou com 23 alunos. Várias pessoas no mesmo segundo viram “1 vaga”, e cada pedido gravou sem saber do outro. O Bento sugeriu travar a tabela inteira de inscrições durante a abertura.</p>
+      <h3>A ideia</h3>
+      <p>Um <strong>agregado</strong> é um grupo de objetos tratado como uma unidade de consistência, com uma <strong>raiz</strong> que é a única porta de entrada. A regra de negócio que precisa valer <strong>sempre</strong> (invariante: “inscritos ≤ vagas”) fica dentro de um agregado, e cada transação altera <strong>um</strong> agregado só. Para não perder escritas concorrentes, o agregado tem uma <strong>versão</strong>: a gravação só passa se a versão lida ainda for a atual (<strong>trava otimista</strong>); se outra pessoa gravou antes, a segunda tentativa recarrega e confere de novo. Agregados pequenos reduzem disputa; agregados se referem uns aos outros <strong>pelo id</strong>, não por objeto.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Agregado</dt><dd>Unidade de consistência com uma raiz; suas invariantes valem ao fim de cada transação.</dd></div>
+          <div><dt>Trava otimista</dt><dd>Gravar só se a versão não mudou desde a leitura; se mudou, recarregar e tentar de novo.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Invariante de verdade fica <strong>dentro</strong> de um agregado <strong>pequeno</strong>; uma transação, um agregado; <strong>versão</strong> contra escrita concorrente.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Aggregates: what changes together, in one transaction. A real invariant lives <strong>inside</strong> a <strong>small</strong> aggregate; one transaction, one aggregate; a <strong>version</strong> against concurrent writes.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 6.3</p>
+      <h2 id="c2">Desafio do distrito: o mapa dos contextos</h2>
+      <p class="caso">Fim do segundo distrito. Atrium vai integrar o sistema estadual de matrículas, antigo, com nomes como COD_SIT_ALN = 7 (“aluno transferido com pendência”). O Bento quer usar esses códigos direto no modelo de Matrículas “para não ter que traduzir”. A Heron pede o mapa de contextos, e o porquê de cada ligação.</p>
+      <h3>A ideia</h3>
+      <p>O <strong>mapa de contextos</strong> mostra como os contextos se relacionam, e quem manda em quem. <strong>Cliente-fornecedor</strong>: o de baixo (cliente) negocia o que precisa com o de cima (fornecedor). <strong>Conformista</strong>: o de baixo aceita o modelo do de cima como está, porque não tem força para negociar. <strong>Camada anticorrupção</strong> (ACL): o de baixo traduz o modelo alheio para o seu, protegendo a própria linguagem. <strong>Núcleo compartilhado</strong>: dois times dividem um pedaço de modelo, com acordo forte. <strong>Serviço de host aberto com linguagem publicada</strong>: o de cima oferece um protocolo estável, documentado, para muitos. A escolha depende de <strong>poder</strong> (quem controla) e de <strong>valor</strong> (quanto o modelo próprio importa).</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Camada anticorrupção</dt><dd>Tradutor na fronteira que converte o modelo de outro sistema para o seu.</dd></div>
+          <div><dt>Conformista</dt><dd>Adotar o modelo do fornecedor sem tradução. Barato hoje, caro se o modelo alheio for ruim.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> No mapa, cada ligação diz <strong>quem manda</strong> e <strong>como se traduz</strong>. ACL onde o modelo é valioso e o vizinho não é seu.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> District challenge: the context map. On the map, each link says <strong>who calls the shots</strong> and <strong>how it&#x27;s translated</strong>. ACL where the model is valuable and the neighbour isn&#x27;t yours.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../05/">‹ Mundo 5</a> <a href="../07/">Mundo 7 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Heron.arch faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A cidade de Atrium e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

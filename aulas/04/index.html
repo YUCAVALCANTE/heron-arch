@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Padrões e trade-offs: aula grátis de arquitetura de software · Heron.arch</title>
+<meta name="description" content="Mundo 4 do Heron.arch: Reconhecer padrões de projeto e justificar o uso pelo problema, não pela moda. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/heron-arch/aulas/04/">
+<meta name="theme-color" content="#0c4352">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Padrões e trade-offs: aula grátis de arquitetura de software · Heron.arch">
+<meta property="og:description" content="Mundo 4 do Heron.arch: Reconhecer padrões de projeto e justificar o uso pelo problema, não pela moda. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/heron-arch/aulas/04/">
+<meta property="og:image" content="https://yucavalcante.com/heron-arch/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../fontes/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Padrões e trade-offs",
+  "description": "Mundo 4 do Heron.arch: Reconhecer padrões de projeto e justificar o uso pelo problema, não pela moda. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/heron-arch/aulas/04/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Intermediário",
+  "teaches": [
+   "Padrão de projeto",
+   "Indireção",
+   "DRY",
+   "Duplicação acidental",
+   "Composição de decoradores",
+   "Chave de idempotência"
+  ],
+  "image": "https://yucavalcante.com/heron-arch/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Heron.arch · Curso de arquitetura de software grátis",
+   "url": "https://yucavalcante.com/heron-arch/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Heron.arch",
+    "item": "https://yucavalcante.com/heron-arch/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/heron-arch/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Padrões e trade-offs",
+    "item": "https://yucavalcante.com/heron-arch/aulas/04/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Heron<b>.arch</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn mini pri" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Heron.arch</a> › <a href="../">Aulas</a> › Mundo 4</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 4 · <span lang="en">Patterns</span></p>
+    <h1>Padrões e trade-offs</h1>
+    <p class="sub">Escolher um padrão para notificações e listar o que ele custa. Ao final, você vai saber: reconhecer padrões de projeto e justificar o uso pelo problema, não pela moda.</p>
+    <p><a class="btn pri" href="../../#/mundo/4">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 4.1</p>
+      <h2 id="c0">Um padrão é uma resposta com custo</h2>
+      <p class="caso">A prefeitura quer avisar por e-mail e fala em, talvez, SMS e aplicativo “no futuro”. O Bento já trouxe uma lista com doze padrões de projeto “que todo sistema sério usa”. A Heron devolveu a lista com uma pergunta: “qual <strong>problema</strong> cada um resolve aqui, e o que ele <strong>cobra</strong>?”</p>
+      <h3>A ideia</h3>
+      <p>Um padrão de projeto é uma <strong>solução conhecida para um problema recorrente num contexto</strong>. O nome ajuda a conversar, mas o que importa são as <strong>forças</strong>: o que muda, o que precisa ficar estável, quem conhece quem. <strong>Strategy</strong> troca um algoritmo por outro atrás da mesma interface (forma de envio). <strong>Adapter</strong> encaixa uma interface que você não controla na interface que o seu código espera (o SDK do fornecedor de SMS). <strong>Observer</strong> deixa vários interessados reagirem a um acontecimento sem que quem o produz conheça cada um. <strong>Decorator</strong> acrescenta comportamento em volta de um objeto sem mudá-lo (registrar, tentar de novo). Todos cobram <strong>indireção</strong>: mais tipos, mais nomes, um caminho mais longo para entender o fluxo.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Padrão de projeto</dt><dd>Solução conhecida para um problema recorrente, num contexto, com consequências conhecidas.</dd></div>
+          <div><dt>Indireção</dt><dd>Camada a mais entre quem chama e quem faz. Dá flexibilidade, cobra leitura.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Escolha o padrão pela <strong>força</strong> do problema, e diga o que ele <strong>cobra</strong>. Sem força, não use.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> A pattern is an answer with a price. Choose the pattern by the problem&#x27;s <strong>force</strong>, and say what it <strong>charges</strong>. No force, no pattern.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 4.2</p>
+      <h2 id="c1">Repetir de propósito</h2>
+      <p class="caso">O Bento achou o mesmo cálculo de idade em Reservas e em Matrículas e criou a biblioteca comum atrium-util. Seis meses depois, Matrículas precisou contar a idade em 31 de março (regra escolar) e Reservas no dia do jogo. A mudança em atrium-util quebrou Reservas, e agora onze módulos dependem dela.</p>
+      <h3>A ideia</h3>
+      <p><strong>DRY</strong> (não se repita) é sobre <strong>conhecimento</strong>, não sobre texto: duas linhas iguais que mudam por motivos diferentes não são repetição de conhecimento, são <strong>coincidência</strong>. Juntar coincidências cria acoplamento: quem queria só reaproveitar passa a depender do ritmo de mudança do outro. A <strong>regra de três</strong> sugere extrair só na terceira ocorrência, quando o padrão real aparece. E bibliotecas compartilhadas entre muitos módulos viram pontos estáveis (I perto de 0): toda mudança nelas precisa de versão, comunicação e cuidado. Em sistemas distribuídos, isso pesa ainda mais.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>DRY</dt><dd>Cada pedaço de conhecimento tem uma única fonte. Não é sobre linhas de texto iguais.</dd></div>
+          <div><dt>Duplicação acidental</dt><dd>Código igual hoje que muda por motivos diferentes. Juntar cria acoplamento.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> DRY é sobre <strong>conhecimento</strong>. Código igual que muda por motivos diferentes fica separado.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Repeating on purpose. DRY is about <strong>knowledge</strong>. Identical code that changes for different reasons stays apart.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 4.3</p>
+      <h2 id="c2">Como os padrões se combinam na prática</h2>
+      <p class="caso">O envio de avisos já tem Strategy (canal) e Adapter (fornecedores). Agora o SMS falha 3% das vezes, o financeiro exige registro de cada tentativa, e o fornecedor cobra por mensagem: avisos repetidos custam dinheiro. O Bento quer resolver tudo dentro do AdapterSms.</p>
+      <h3>A ideia</h3>
+      <p>Padrões se <strong>compõem</strong>: um Decorator de nova tentativa embrulha o adapter; outro Decorator registra; um terceiro evita duplicata guardando a <strong>chave de idempotência</strong> de cada aviso. Cada peça tem uma responsabilidade e pode ser ligada ou desligada na montagem. A ordem importa: se o registro fica <strong>dentro</strong> da nova tentativa, cada tentativa é registrada; se fica <strong>fora</strong>, só o resultado final. E repetir é perigoso sem idempotência: se a primeira tentativa chegou mas a resposta se perdeu, repetir envia duas vezes.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Composição de decoradores</dt><dd>Embrulhar um objeto em camadas, cada uma com um comportamento, numa ordem escolhida.</dd></div>
+          <div><dt>Chave de idempotência</dt><dd>Identificador único de uma operação; repetir com a mesma chave não repete o efeito.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Componha padrões em camadas com <strong>uma responsabilidade cada</strong>, e só repita o que for <strong>idempotente</strong>.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> How patterns combine in practice. Compose patterns in layers with <strong>one responsibility each</strong>, and only retry what is <strong>idempotent</strong>.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../03/">‹ Mundo 3</a> <a href="../05/">Mundo 5 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Heron.arch faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A cidade de Atrium e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

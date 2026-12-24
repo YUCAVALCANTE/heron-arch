@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Coesão, acoplamento e modularidade: aula grátis de arquitetura de software · Heron.arch</title>
+<meta name="description" content="Mundo 2 do Heron.arch: Medir acoplamento e coesão e desenhar módulos com fronteiras claras. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/heron-arch/aulas/02/">
+<meta name="theme-color" content="#0c4352">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Coesão, acoplamento e modularidade: aula grátis de arquitetura de software · Heron.arch">
+<meta property="og:description" content="Mundo 2 do Heron.arch: Medir acoplamento e coesão e desenhar módulos com fronteiras claras. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/heron-arch/aulas/02/">
+<meta property="og:image" content="https://yucavalcante.com/heron-arch/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../fontes/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Coesão, acoplamento e modularidade",
+  "description": "Mundo 2 do Heron.arch: Medir acoplamento e coesão e desenhar módulos com fronteiras claras. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/heron-arch/aulas/02/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Intermediário",
+  "teaches": [
+   "Acoplamento",
+   "Instabilidade (I)",
+   "Inversão de dependência",
+   "Princípio das Dependências Estáveis",
+   "Ocultação de informação",
+   "Monólito modular"
+  ],
+  "image": "https://yucavalcante.com/heron-arch/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Heron.arch · Curso de arquitetura de software grátis",
+   "url": "https://yucavalcante.com/heron-arch/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Heron.arch",
+    "item": "https://yucavalcante.com/heron-arch/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/heron-arch/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Coesão, acoplamento e modularidade",
+    "item": "https://yucavalcante.com/heron-arch/aulas/02/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Heron<b>.arch</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn mini pri" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Heron.arch</a> › <a href="../">Aulas</a> › Mundo 2</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 2 · <span lang="en">Boundaries</span></p>
+    <h1>Coesão, acoplamento e modularidade</h1>
+    <p class="sub">Desfazer a dependência circular entre reservas e pagamentos. Ao final, você vai saber: medir acoplamento e coesão e desenhar módulos com fronteiras claras.</p>
+    <p><a class="btn pri" href="../../#/mundo/2">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 2.1</p>
+      <h2 id="c0">Quem depende de quem</h2>
+      <p class="caso">Às 18:02 Reservas caiu e levou Pagamentos e Avisos junto. Ninguém mexeu em Avisos, mas ele parou. A Heron abriu a planta: “a pergunta não é quem quebrou, é <strong>quem depende de quem</strong>”.</p>
+      <h3>A ideia</h3>
+      <p><strong>Acoplamento</strong> é o quanto um módulo precisa saber de outro para funcionar; <strong>coesão</strong> é o quanto as coisas dentro de um módulo pertencem juntas. Queremos acoplamento baixo e coesão alta. Para medir, Robert Martin propõe contar o <strong>acoplamento aferente</strong> (Ca: quantos dependem de mim) e o <strong>eferente</strong> (Ce: de quantos eu dependo). A <strong>instabilidade</strong> I = Ce ÷ (Ca + Ce) vai de 0 (estável: muitos dependem dele, ele de ninguém, difícil de mudar) a 1 (instável: depende de todos, ninguém depende dele, fácil de mudar). Duas coisas parecidas, que é bom separar. Um <strong>ciclo de código</strong> faz os módulos se comportarem como um bloco só para mudar, testar e publicar (o <strong>Princípio das Dependências Acíclicas</strong>, de Martin). Já a <strong>queda em cascata</strong> vem das <strong>chamadas síncronas</strong> em tempo de execução: quem espera a resposta de um serviço caído cai junto, com ou sem ciclo. Inverter uma dependência com interface muda a seta do código, mas não quem espera quem; só um evento assíncrono, um tempo limite ou a degradação mudam isso.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Acoplamento</dt><dd>Grau em que um módulo depende de outro. Ca conta quem chega; Ce conta quem sai.</dd></div>
+          <div><dt>Instabilidade (I)</dt><dd>Ce ÷ (Ca + Ce). Perto de 0: estável e difícil de mudar. Perto de 1: fácil de mudar.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Desenhe as setas antes de mexer: num <strong>ciclo</strong>, tudo cai e muda junto. Vire uma seta para cortá-lo.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Who depends on whom. Draw the arrows before touching anything: in a <strong>cycle</strong>, everything falls and changes together. Flip one arrow to cut it.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 2.2</p>
+      <h2 id="c1">Três jeitos de cortar um ciclo</h2>
+      <p class="caso">Reservas chama Pagamentos para cobrar, e Pagamentos chama Reservas para confirmar a vaga depois da cobrança. O Bento propôs: “junta os dois num módulo só e pronto, acabou o ciclo”. O Mestre Celso cruzou as asas.</p>
+      <h3>A ideia</h3>
+      <p>Há três saídas clássicas para um ciclo A ⇄ B. <strong>Juntar</strong> A e B num módulo só (às vezes certo, quando eles mudam sempre juntos, mas costuma criar um bloco grande demais). <strong>Extrair</strong> a parte que os dois usam para um terceiro módulo C, do qual ambos dependem. <strong>Inverter</strong> uma das dependências: A define uma interface (porta) do que precisa, e B a implementa; ou A publica um <strong>evento</strong> que B escuta. Na inversão, o código de B passa a depender de A, e não o contrário. O <strong>Princípio das Dependências Estáveis</strong> diz para depender sempre na direção do mais estável: o núcleo do negócio não deve depender de detalhes que mudam muito.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Inversão de dependência</dt><dd>Quem precisa define a interface; o detalhe a implementa. A seta do código vira para o lado do núcleo.</dd></div>
+          <div><dt>Princípio das Dependências Estáveis</dt><dd>Dependa na direção da estabilidade: o volátil depende do estável, nunca o contrário.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Para cortar um ciclo: <strong>extraia</strong> o que é comum ou <strong>inverta</strong> uma seta. Junte só o que muda sempre junto.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Three ways to cut a cycle. To cut a cycle: <strong>extract</strong> what&#x27;s shared or <strong>invert</strong> an arrow. Merge only what always changes together.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 2.3</p>
+      <h2 id="c2">Fronteira que não vaza</h2>
+      <p class="caso">O Mestre Celso mostrou um relatório antigo de Atrium que lia direto as tabelas de Reservas. Quando Reservas trocou o nome de uma coluna, o relatório da prefeitura saiu zerado por três dias. “Fronteira desenhada na planta não adianta se todo mundo pula o muro”, ele disse.</p>
+      <h3>A ideia</h3>
+      <p>Em 1972, David Parnas mostrou que o bom critério para dividir módulos é <strong>esconder decisões que provavelmente vão mudar</strong> (o formato das tabelas, o algoritmo de preço) atrás de uma interface pequena. Um <strong>monólito modular</strong> só funciona se cada módulo tiver uma <strong>API pública</strong> e as outras partes usarem apenas ela: nada de ler a tabela do vizinho, importar a classe interna dele ou compartilhar variáveis globais. Os tipos de acoplamento (taxonomia de Stevens, Myers e Constantine, 1974) vão do pior ao melhor: <strong>conteúdo</strong> (mexer nos internos do outro), <strong>comum</strong> (estado global compartilhado, inclusive um banco que todos escrevem), <strong>externo</strong> (um formato ou protocolo externo imposto a todos), <strong>controle</strong> (passar uma flag que decide o que o outro faz), <strong>carimbo</strong> (passar uma estrutura inteira quando só precisa de parte) e <strong>dados</strong> (passar só os valores necessários). E dá para <strong>testar</strong> a fronteira: uma regra automática no CI que reprova import proibido.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Ocultação de informação</dt><dd>Esconder dentro do módulo as decisões que tendem a mudar; mostrar só uma interface estável.</dd></div>
+          <div><dt>Monólito modular</dt><dd>Um só deploy, dividido em módulos com APIs públicas e regras que impedem atalhos.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Fronteira boa esconde o que muda e é <strong>verificada por máquina</strong>, não por boa vontade.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> A boundary that doesn&#x27;t leak. A good boundary hides what changes and is <strong>checked by machine</strong>, not by goodwill.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../01/">‹ Mundo 1</a> <a href="../03/">Mundo 3 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Heron.arch faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A cidade de Atrium e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

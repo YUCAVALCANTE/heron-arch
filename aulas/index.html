@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Aulas grátis de arquitetura de software · Heron.arch</title>
+<meta name="description" content="As 12 aulas do Heron.arch para ler sem instalar nada: requisitos e atributos de qualidade, fronteiras e acoplamento, princípios, padrões, camadas e hexágono, DDD, dados e contratos, serviços e eventos, escala, decisões e ADRs, resiliência e segurança, e a revisão da arquitetura.">
+<link rel="canonical" href="https://yucavalcante.com/heron-arch/aulas/">
+<meta name="theme-color" content="#0c4352">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Aulas grátis de arquitetura de software · Heron.arch">
+<meta property="og:description" content="As 12 aulas do Heron.arch para ler sem instalar nada: requisitos e atributos de qualidade, fronteiras e acoplamento, princípios, padrões, camadas e hexágono, DDD, dados e contratos, serviços e eventos, escala, decisões e ADRs, resiliência e segurança, e a revisão da arquitetura.">
+<meta property="og:url" content="https://yucavalcante.com/heron-arch/aulas/">
+<meta property="og:image" content="https://yucavalcante.com/heron-arch/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fontes/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Aulas grátis de arquitetura de software · Heron.arch",
+  "url": "https://yucavalcante.com/heron-arch/aulas/",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "url": "https://yucavalcante.com/heron-arch/aulas/01/",
+    "name": "Requisitos e atributos de qualidade"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "url": "https://yucavalcante.com/heron-arch/aulas/02/",
+    "name": "Coesão, acoplamento e modularidade"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "url": "https://yucavalcante.com/heron-arch/aulas/03/",
+    "name": "SOLID e responsabilidades"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "url": "https://yucavalcante.com/heron-arch/aulas/04/",
+    "name": "Padrões e trade-offs"
+   },
+   {
+    "@type": "ListItem",
+    "position": 5,
+    "url": "https://yucavalcante.com/heron-arch/aulas/05/",
+    "name": "Arquitetura em camadas e hexagonal"
+   },
+   {
+    "@type": "ListItem",
+    "position": 6,
+    "url": "https://yucavalcante.com/heron-arch/aulas/06/",
+    "name": "DDD e contextos delimitados"
+   },
+   {
+    "@type": "ListItem",
+    "position": 7,
+    "url": "https://yucavalcante.com/heron-arch/aulas/07/",
+    "name": "Persistência e contratos"
+   },
+   {
+    "@type": "ListItem",
+    "position": 8,
+    "url": "https://yucavalcante.com/heron-arch/aulas/08/",
+    "name": "Monólitos e microsserviços"
+   },
+   {
+    "@type": "ListItem",
+    "position": 9,
+    "url": "https://yucavalcante.com/heron-arch/aulas/09/",
+    "name": "Disponibilidade, filas e cache"
+   },
+   {
+    "@type": "ListItem",
+    "position": 10,
+    "url": "https://yucavalcante.com/heron-arch/aulas/10/",
+    "name": "ADRs e dívida técnica"
+   },
+   {
+    "@type": "ListItem",
+    "position": 11,
+    "url": "https://yucavalcante.com/heron-arch/aulas/11/",
+    "name": "Falhas, observabilidade e segurança"
+   },
+   {
+    "@type": "ListItem",
+    "position": 12,
+    "url": "https://yucavalcante.com/heron-arch/aulas/12/",
+    "name": "Evolução arquitetural"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../">Heron<b>.arch</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn mini pri" href="../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../">Heron.arch</a> › Aulas</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Curso grátis · 12 mundos · 36 casos</p>
+    <h1>Aulas de arquitetura de software</h1>
+    <p class="sub">As 12 aulas do Heron.arch para ler sem instalar nada: requisitos e atributos de qualidade, fronteiras e acoplamento, princípios, padrões, camadas e hexágono, DDD, dados e contratos, serviços e eventos, escala, decisões e ADRs, resiliência e segurança, e a revisão da arquitetura. Cada aula resume o que o jogo ensina; para praticar com casos, dicas e revisão, jogue.</p>
+    <p><a class="btn pri" href="../">Jogar o Heron.arch</a> <a class="btn sec" href="../ementa/">Ver a ementa</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="a1">
+      <h2 id="a1">Ato 1 · Descobrir</h2>
+      <ol class="indice">
+        <li><a href="01/"><span class="num">1</span> <span><strong>Requisitos e atributos de qualidade</strong><br>Transformar um pedido vago em requisitos e atributos de qualidade mensuráveis.</span></a></li>
+        <li><a href="02/"><span class="num">2</span> <span><strong>Coesão, acoplamento e modularidade</strong><br>Medir acoplamento e coesão e desenhar módulos com fronteiras claras.</span></a></li>
+        <li><a href="03/"><span class="num">3</span> <span><strong>SOLID e responsabilidades</strong><br>Aplicar SOLID sabendo quando um princípio ajuda e quando atrapalha.</span></a></li>
+      </ol>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="a2">
+      <h2 id="a2">Ato 2 · Fundamentar</h2>
+      <ol class="indice">
+        <li><a href="04/"><span class="num">4</span> <span><strong>Padrões e trade-offs</strong><br>Reconhecer padrões de projeto e justificar o uso pelo problema, não pela moda.</span></a></li>
+        <li><a href="05/"><span class="num">5</span> <span><strong>Arquitetura em camadas e hexagonal</strong><br>Organizar um sistema em camadas ou em portas e adaptadores, e trocar uma peça sem mexer no resto.</span></a></li>
+        <li><a href="06/"><span class="num">6</span> <span><strong>DDD e contextos delimitados</strong><br>Modelar o domínio com linguagem comum e dividir contextos delimitados.</span></a></li>
+      </ol>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="a3">
+      <h2 id="a3">Ato 3 · Investigar falhas</h2>
+      <ol class="indice">
+        <li><a href="07/"><span class="num">7</span> <span><strong>Persistência e contratos</strong><br>Escolher como guardar dados e expor contratos que outros módulos podem usar.</span></a></li>
+        <li><a href="08/"><span class="num">8</span> <span><strong>Monólitos e microsserviços</strong><br>Pesar monólito e microsserviços pelo contexto, pelo custo e pela equipe.</span></a></li>
+        <li><a href="09/"><span class="num">9</span> <span><strong>Disponibilidade, filas e cache</strong><br>Usar filas e cache para disponibilidade e saber o que eles trazem de risco.</span></a></li>
+      </ol>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="a4">
+      <h2 id="a4">Ato 4 · Entregar</h2>
+      <ol class="indice">
+        <li><a href="10/"><span class="num">10</span> <span><strong>ADRs e dívida técnica</strong><br>Escrever ADRs e tratar dívida técnica como escolha consciente, com prazo.</span></a></li>
+        <li><a href="11/"><span class="num">11</span> <span><strong>Falhas, observabilidade e segurança</strong><br>Planejar para a falha com timeouts, observabilidade e segurança desde o desenho.</span></a></li>
+        <li><a href="12/"><span class="num">12</span> <span><strong>Evolução arquitetural</strong><br>Avaliar uma arquitetura existente e planejar a evolução sem reescrever tudo.</span></a></li>
+      </ol>
+    </section>
+</main>
+<footer class="rodape">
+  <p>Heron.arch faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A cidade de Atrium e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

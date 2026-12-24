@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Persistência e contratos: aula grátis de arquitetura de software · Heron.arch</title>
+<meta name="description" content="Mundo 7 do Heron.arch: Escolher como guardar dados e expor contratos que outros módulos podem usar. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/heron-arch/aulas/07/">
+<meta name="theme-color" content="#0c4352">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Persistência e contratos: aula grátis de arquitetura de software · Heron.arch">
+<meta property="og:description" content="Mundo 7 do Heron.arch: Escolher como guardar dados e expor contratos que outros módulos podem usar. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/heron-arch/aulas/07/">
+<meta property="og:image" content="https://yucavalcante.com/heron-arch/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../fontes/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Persistência e contratos",
+  "description": "Mundo 7 do Heron.arch: Escolher como guardar dados e expor contratos que outros módulos podem usar. Três casos da cidade de Atrium, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/heron-arch/aulas/07/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Intermediário",
+  "teaches": [
+   "Banco de integração",
+   "Consistência eventual",
+   "Compatível para quem já usa",
+   "Expandir e contrair",
+   "Outbox transacional",
+   "Pelo menos uma vez"
+  ],
+  "image": "https://yucavalcante.com/heron-arch/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Heron.arch · Curso de arquitetura de software grátis",
+   "url": "https://yucavalcante.com/heron-arch/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Heron.arch",
+    "item": "https://yucavalcante.com/heron-arch/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/heron-arch/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Persistência e contratos",
+    "item": "https://yucavalcante.com/heron-arch/aulas/07/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Heron<b>.arch</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn mini pri" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Heron.arch</a> › <a href="../">Aulas</a> › Mundo 7</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 7 · <span lang="en">Data</span></p>
+    <h1>Persistência e contratos</h1>
+    <p class="sub">Decidir quem é dono de cada dado entre dois módulos. Ao final, você vai saber: escolher como guardar dados e expor contratos que outros módulos podem usar.</p>
+    <p><a class="btn pri" href="../../#/mundo/7">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 7.1</p>
+      <h2 id="c0">Quem é dono do dado</h2>
+      <p class="caso">Reservas, Pagamentos e Relatórios gravam na mesma tabela reservas. O financeiro acrescentou uma coluna obrigatória e o Reservas parou de gravar às 9h de uma segunda-feira. Ninguém sabia que o outro escrevia ali. O Mestre Celso conta: “esse banco de integração tem vinte anos e trinta sistemas pendurados”.</p>
+      <h3>A ideia</h3>
+      <p>Um <strong>banco de integração</strong> (vários sistemas lendo e escrevendo nas mesmas tabelas) é o acoplamento <strong>comum</strong> do mundo 2 (dados globais compartilhados) em escala: a tabela vira uma API que ninguém versiona. A alternativa é <strong>um dono por dado</strong>: só o módulo dono escreve; os outros pedem pela API dele, recebem eventos ou mantêm uma <strong>cópia local de leitura</strong> atualizada por eventos. Isso vale mesmo dentro de um monólito (um esquema por módulo, com permissões). O custo: consultas que juntavam tudo com um JOIN agora exigem compor dados de vários donos, e cópias de leitura ficam <strong>eventualmente consistentes</strong> (um pouco atrasadas).</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Banco de integração</dt><dd>Vários sistemas compartilhando tabelas para se integrar. Cada mudança de esquema vira risco para todos.</dd></div>
+          <div><dt>Consistência eventual</dt><dd>A cópia fica igual à fonte depois de um tempo, não no mesmo instante.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Cada dado tem <strong>um dono que escreve</strong>; os outros leem pela API ou por cópia, sabendo quanto atraso aceitam.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Who owns the data. Each piece of data has <strong>one owner who writes</strong>; others read through the API or a copy, knowing how much delay they accept.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 7.2</p>
+      <h2 id="c1">Contratos que mudam sem quebrar ninguém</h2>
+      <p class="caso">O Bento renomeou o campo horario para inicio no evento “reserva criada”, porque ficou mais claro. Avisos, Relatórios e o app das escolas pararam de entender o evento. Ele jura que avisou no grupo.</p>
+      <h3>A ideia</h3>
+      <p>Um contrato (API ou evento) muda sem quebrar quem usa quando a mudança é <strong>compatível</strong>. Mudança <strong>compatível para quem já usa</strong>: consumidores antigos continuam funcionando (acrescentar campo opcional). <strong>Incompatível</strong>: renomear, remover, mudar tipo ou significado. Para fazer uma mudança incompatível com segurança, usa-se <strong>expandir e contrair</strong>: 1) acrescentar o novo ao lado do antigo; 2) migrar os consumidores; 3) medir quem ainda usa o antigo; 4) só então remover. Consumidores seguem o <strong>leitor tolerante</strong> (ignoram campos que não conhecem). E <strong>contratos guiados pelo consumidor</strong> (como o Pact) põem no CI do fornecedor os testes de cada consumidor. Um cuidado de vocabulário: nos registros de esquema de eventos (Avro, Protobuf), “consumidor antigo lê evento novo” se chama compatibilidade <strong>forward</strong>, e “consumidor novo lê evento antigo” é <strong>backward</strong>; para eventos, exija as duas (<strong>full</strong>). E o leitor tolerante tem limites: um valor novo num enum quebra quem usa switch exaustivo, e validação estrita (“nenhum campo extra”) anula a tolerância.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Compatível para quem já usa</dt><dd>Quem usava a versão antiga continua funcionando com a nova. Em APIs REST isso costuma se chamar *backward*; em registros de esquema (Avro, Protobuf), consumidor antigo lendo evento novo se chama *forward*.</dd></div>
+          <div><dt>Expandir e contrair</dt><dd>Acrescentar o novo, migrar, medir e só depois remover o antigo.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Contrato muda por <strong>expandir, migrar, medir e contrair</strong>, e o CI do fornecedor roda os testes dos consumidores.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Contracts that change without breaking anyone. A contract changes by <strong>expand, migrate, measure and contract</strong>, and the provider&#x27;s CI runs the consumers&#x27; tests.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 7.3</p>
+      <h2 id="c2">Gravar e avisar sem perder nada</h2>
+      <p class="caso">Às vezes a reserva aparece no sistema mas o aviso nunca sai; outras vezes sai o aviso de uma reserva que não existe. O código grava no banco e depois publica o evento na fila. A Heron desenhou a linha do tempo e marcou com laranja o espaço entre as duas coisas.</p>
+      <h3>A ideia</h3>
+      <p>Gravar no banco e publicar na fila são duas operações em dois sistemas: em geral não há transação que cubra as duas (o <strong>problema da escrita dupla</strong>; o 2PC/XA existe, mas é lento, bloqueante e pouco suportado pelas filas modernas). Se o processo cair entre elas, uma acontece e a outra não. O padrão <strong>outbox transacional</strong> resolve: na <strong>mesma transação</strong> do banco, grava-se a reserva e uma linha na tabela outbox com o evento; um publicador separado lê a outbox e publica, marcando o que já foi. Se cair no meio, ele publica de novo: a entrega é <strong>pelo menos uma vez</strong>, então o consumidor precisa ser <strong>idempotente</strong> (guardar os ids de eventos já processados). Uma variação lê o log do próprio banco (<strong>CDC</strong>, captura de mudanças, como o Debezium) em vez de consultar a tabela. Na operação, decida também: a <strong>ordem</strong> dos eventos por agregado (publicar com a chave da reserva como chave de partição), a <strong>limpeza</strong> da outbox, e como vários publicadores dividem o trabalho sem publicar o mesmo evento (travar as linhas com FOR UPDATE SKIP LOCKED). Cuidado: publicadores em paralelo podem inverter a ordem de um mesmo agregado; divida o trabalho por chave do agregado (um publicador por partição) ou ponha um número de versão no evento para o consumidor descartar o atrasado.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Outbox transacional</dt><dd>Gravar o evento numa tabela, na mesma transação do dado, e publicar depois a partir dela.</dd></div>
+          <div><dt>Pelo menos uma vez</dt><dd>Garantia de entrega que pode repetir mensagens. Exige consumidor idempotente.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Dado e evento entram na <strong>mesma transação</strong> (outbox); quem consome é <strong>idempotente</strong>.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Saving and notifying without losing anything. Data and event go into the <strong>same transaction</strong> (outbox); the consumer is <strong>idempotent</strong>.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../06/">‹ Mundo 6</a> <a href="../08/">Mundo 8 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Heron.arch faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A cidade de Atrium e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>
