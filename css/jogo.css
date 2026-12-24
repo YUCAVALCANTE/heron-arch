@@ -1201,3 +1201,30 @@ html[lang="en"] :checked + .chave-txt::before { content: "ON"; }
   .fala-lamina { padding-right: 18px; min-height: 0; }
   .fala-heron .fala-chao { display: none; }
 }
+
+/* =====================================================================================================
+   Rodada 6 do crítico
+   ===================================================================================================== */
+.sem-quebra { white-space: nowrap; }
+.painel-op dd.neutro small { font-size: .875rem !important; }
+.planta-op .lab-status { margin: 0 0 16px; }
+.mundo-chao { display: flex; justify-content: flex-end; }
+.mundo-heron { width: 380px; max-width: 100%; }
+.folhas-diario { align-items: start; }
+.folha-diario li.regra-obra { padding: 6px 12px !important; }
+.obras-diario img { width: 30px; filter: brightness(1.7); }
+@media (min-width: 1041px) {
+  /* a cena acompanha a altura da folha de entrada; a planta fica centrada e corta só um pouco das laterais */
+  .casa-abre .cena { align-self: stretch; display: flex; }
+  .casa-abre .cena-in { aspect-ratio: auto; height: auto; flex: 1; }
+  .casa-abre .cena-quadro { inset: auto; top: 50%; left: 50%; height: 100%; width: auto; aspect-ratio: 1440 / 860; transform: translate(-50%, -50%); }
+}
+@media (max-width: 760px) {
+  .lado-base .balao { max-height: none; overflow: visible; }
+  .balao-chao::after { right: 14px; }
+  .linha-tempo li.marco-vao::after { left: 3px; top: 0; bottom: 0; right: auto; width: 7px; height: auto;
+    background: repeating-linear-gradient(-45deg, rgba(238, 154, 76, .45) 0 2px, transparent 2px 6px); }
+  .linha-tempo li.marco-vao { padding-left: 18px; }
+  .carimbo-ok { top: auto; bottom: 8px; left: 50%; transform: translateX(-50%) rotate(-10deg); }
+  .mundo-chao { justify-content: center; }
+}

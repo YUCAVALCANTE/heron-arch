@@ -119,7 +119,7 @@ function telaInicio() {
       h('div', { class: 'seg', role: 'group', 'aria-labelledby': 'meta-rot' }, [2, 3, 5].map(n => h('button', { type: 'button', 'aria-pressed': String(meta === n), onclick: () => { E.definirMeta(meta === n ? 0 : n); rota(); } }, L(`${n} dias`, `${n} days`)))),
       meta ? h('div', { class: 'meta-dias' },
         h('span', { class: 'meta-cota', 'aria-hidden': 'true' }, Array.from({ length: meta }, (_, i) => h('i', { class: i < Math.min(E.diasNaSemana(), meta) ? 'cheia' : '' }))),
-        h('p', { class: 'small' }, t('metaDias', { a: Math.min(E.diasNaSemana(), meta), b: meta }))) : h('p', { class: 'small meta-sem' }, L('Nenhuma meta escolhida: toque em 2, 3 ou 5 dias.', 'No goal chosen: tap 2, 3 or 5 days.')))));
+        h('p', { class: 'small' }, t('metaDias', { a: Math.min(E.diasNaSemana(), meta), b: meta }))) : h('p', { class: 'small meta-sem' }, L('Nenhuma meta escolhida: escolha 2, 3 ou 5 dias.', 'No goal chosen: pick 2, 3 or 5 days.')))));
   const dev = itensDevidos(C).length;
   const conq = calcularConquistas(C, st);
   // prancheta: etiquetas de planta presas na borda, cada uma um atalho
@@ -190,7 +190,7 @@ function telaMundo(n) {
       h('section', { class: 'mundo-cab' },
         h('span', { class: 'mundo-predio', 'aria-hidden': 'true' }, h('img', { src: `img/predio-${String(m.numero).padStart(2, '0')}.webp`, alt: '', width: 200, height: 310 })),
         h('div', { class: 'mundo-tit' },
-          h('p', { class: 'kicker' }, `${L(`Distrito\u00a0${m.ato}`, `District\u00a0${m.ato}`)}\u00a0· ${tx(ato.nome)}\u00a0· ${t('mundo', { n: m.numero })}`),
+          h('p', { class: 'kicker' }, `${L(`Distrito\u00a0${m.ato}`, `District\u00a0${m.ato}`)}\u00a0·\u00a0${tx(ato.nome).replace(/ /g, '\u00a0')} `, h('span', { class: 'sem-quebra' }, `·\u00a0${t('mundo', { n: m.numero }).replace(/ /g, '\u00a0')}`)),
           h('h1', { tabindex: '-1' }, h('span', { lang: 'en' }, m.nome), h('small', {}, tx(m.tema))),
           rico(m.missao, 'p', { class: 'lead' }))),
       h('section', { class: 'mundo-sabe ficha-nota' }, h('h2', {}, t('vaiSaber')), rico(m.sabe)),

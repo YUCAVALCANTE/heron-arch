@@ -426,7 +426,7 @@ function labSistema(ex) {
     const item = (rot, val, bom) => bom === null ? [h('dt', {}, rot), h('dd', { class: 'neutro' }, val, h('small', {}, L(' (sem limite)', ' (no limit)')))] : [h('dt', {}, rot), h('dd', { class: bom ? 'ok' : 'falta' }, h('span', { class: 'marca-meta', 'aria-hidden': 'true' }), h('span', { class: 'visualmente-oculto' }, bom ? L('cumpre: ', 'meets: ') : L('não cumpre: ', 'misses: ')), val)];
     painel.replaceChildren(
       ...item(L('Disponibilidade', 'Availability'), pctBR(r.disp), m.disp_min == null ? null : r.disp >= m.disp_min),
-      ...item(L('Tempo de resposta', 'Response time'), `${numeroBR(r.lat)} ms`, m.lat_max == null ? null : r.lat <= m.lat_max),
+      ...item(L('Resposta', 'Response'), `${numeroBR(r.lat)} ms`, m.lat_max == null ? null : r.lat <= m.lat_max),
       ...item(L('Custo por mês', 'Monthly cost'), `${r.custo} ${L('créditos', 'credits')}`, m.custo_max == null ? null : r.custo <= m.custo_max));
     {
       const sat = r.saturados.map(id => tx(ex.servicos.find(x => x.id === id).nome));
@@ -448,8 +448,7 @@ function labSistema(ex) {
     h('p', { class: 'lab-meta' }, h('b', {}, L('Meta: ', 'Goal: ')), metaSistema(ex.meta), L(`, com ${ex.carga} pedidos/s.`, `, at ${ex.carga} requests/s.`)),
     h('div', { class: 'lab-grade' },
       h('div', { class: 'lab-ajustes' }, h('fieldset', {}, h('legend', {}, L('Controles da operação', 'Operations controls')), campos.map(c => c.el))),
-      h('figure', { class: 'planta-op' }, painel, caminho, h('figcaption', {}, L('O pedido passa por cada serviço em série: as disponibilidades se multiplicam e os tempos se somam.', 'The request goes through each service in series: availabilities multiply and times add up.')))),
-    status);
+      h('figure', { class: 'planta-op' }, painel, status, caminho, h('figcaption', {}, L('O pedido passa por cada serviço em série: as disponibilidades se multiplicam e os tempos se somam.', 'The request goes through each service in series: availabilities multiply and times add up.')))));
   atualizar(false);
   return {
     el: area, focar: () => campos[0]?.inp,
