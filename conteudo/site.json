@@ -581,14 +581,22 @@
  },
  "mvp": {
   "texto": {
-   "pt": "O primeiro recorte traz quatro mundos e um simulador de dependências, com diagnóstico inicial, revisão espaçada e feedback em português e inglês.",
-   "en": "The first slice brings four worlds and a dependency simulator, with an initial diagnostic, spaced review and feedback in Portuguese and English."
+   "pt": "Os 12 mundos estão no ar, com 36 missões, laboratórios que simulam dependências, cargas e falhas, diagnóstico inicial, revisão espaçada, projeto final e feedback em português e inglês.",
+   "en": "All 12 worlds are live, with 36 missions, labs that simulate dependencies, loads and failures, an initial diagnostic, spaced review, a final project and feedback in Portuguese and English."
   },
   "mundos": [
    "Brief",
    "Boundaries",
+   "Principles",
+   "Patterns",
    "Layers",
-   "Decisions"
+   "Domain",
+   "Data",
+   "Services",
+   "Scale",
+   "Decisions",
+   "Resilience",
+   "Review"
   ]
  },
  "principios_titulo": {
