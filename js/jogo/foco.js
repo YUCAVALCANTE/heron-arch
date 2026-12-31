@@ -1,5 +1,6 @@
 // Heron.arch: tela focada das missões, da revisão e do teste "Já sei um pouco" (o mesmo jeito do Coral.py e do Silk.web):
 // topo com "‹ Code Fauna", a marca, a barra de progresso e o ✕; conteúdo no centro; botões fixos na base da prancheta.
+import { oiDaTela } from './espera.js';
 import { L } from './i18n.js';
 import { h, limpar } from './ui.js';
 
@@ -32,6 +33,9 @@ export function abrirFoco(raiz, { fechar = '#/', rotuloFechar } = {}) {
   };
   addEventListener('scroll', conferirMais, { passive: true });
   new ResizeObserver(conferirMais).observe(corpo);
+  // com a pessoa parada, o bicho à vista dá um oi (o gesto é a classe `acena`, que não mexe na expressão dele)
+  const tela = raiz.querySelector('.foco');
+  oiDaTela(tela, () => [...tela.querySelectorAll('.no-palco'), ...tela.querySelectorAll('.fala img, .fala-rosto, .retrato')], () => {});
   return {
     corpo, lado, botoes, piso,
     // com total, a barra vira uma cota em trechos numerados (como os passos de uma prancha): cheio = feito, hachurado = agora

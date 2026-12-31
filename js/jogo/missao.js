@@ -1,5 +1,6 @@
 // Heron.arch: uma missão inteira em tela focada.
 // Abertura (o caso e a ideia) → etapas → caso novo (transferência) → regra para o diário → resultado.
+import { nomeCurto } from './nomes.js';
 import { t, tx, L } from './i18n.js';
 import { h, rico, fala, anunciar, limpar } from './ui.js';
 import * as E from './estado.js';
@@ -69,7 +70,7 @@ export function telaMissao(C, raiz, id) {
 
   // o separador fica preso à palavra de antes: a linha nunca começa com "·"
   // um contador só: os passos estão na cota do topo; aqui vai o lugar (mundo e qual missão do prédio)
-  const kicker = extra => h('p', { class: 'kicker' }, `${t('mundo', { n: mundo.numero })}\u00a0· `, h('span', { lang: 'en' }, mundo.nome), `\u00a0· ${L(`missão\u00a0${posNoMundo}\u00a0de\u00a0${mundo.missoes.length}`, `mission\u00a0${posNoMundo}\u00a0of\u00a0${mundo.missoes.length}`)}${extra ? `\u00a0· ${extra}` : ''}`);
+  const kicker = extra => h('p', { class: 'kicker' }, `${t('mundo', { n: mundo.numero })}\u00a0· `, nomeCurto(mundo.nome), `\u00a0· ${L(`missão\u00a0${posNoMundo}\u00a0de\u00a0${mundo.missoes.length}`, `mission\u00a0${posNoMundo}\u00a0of\u00a0${mundo.missoes.length}`)}${extra ? `\u00a0· ${extra}` : ''}`);
   const dizer = (txt) => { limpar(balao).append(typeof txt === 'string' ? h('p', {}, txt) : rico(txt)); mostrarBalao(); };
   // no celular a Heron fica presa embaixo; ao rolar a página o balão recolhe para não cobrir o texto,
   // e volta quando ele tem algo novo a dizer (ou quando você toca nele)
