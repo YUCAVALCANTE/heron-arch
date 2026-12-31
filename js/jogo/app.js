@@ -1,5 +1,6 @@
 // Heron.arch: abertura do jogo, rotas e telas da cidade (início, planta de Atrium, prédio do mundo, diário de obra, carimbos).
 // Rotas: #/  #/mundo/N  #/missao/ID  #/revisao  #/diagnostico[/N]  #/projeto  #/diario  #/conquistas  #/certificado
+import { nomeCurto, nomeDoMundo } from './nomes.js';
 import { t, tx, L, getLang, setLang, idiomaInicial } from './i18n.js';
 import { h, s, rico, anunciar, limpar, retrato } from './ui.js';
 import * as E from './estado.js';
@@ -167,7 +168,7 @@ function predio(m, ehAtual) {
   const corpo = [
     h('span', { class: 'predio-img', 'aria-hidden': 'true' }, h('img', { src: lib ? `img/predio-${String(m.numero).padStart(2, '0')}.webp` : 'img/predio-obra.webp', alt: '', width: 200, height: 310, loading: 'lazy' }),
       f === n ? h('span', { class: 'carimbo-ok' }, L('Pronto', 'Done')) : null, ehAtual ? aqui() : null),
-    h('span', { class: 'predio-placa' }, h('span', { class: 'predio-num' }, String(m.numero).padStart(2, '0')), h('span', { class: 'predio-nome', lang: 'en' }, m.nome),
+    h('span', { class: 'predio-placa' }, h('span', { class: 'predio-num' }, String(m.numero).padStart(2, '0')), h('span', { class: 'predio-nome' }, nomeDoMundo(m.nome)),
       h('span', { class: 'predio-tema' }, tx(m.tema)), marcas,
       m.missoes.some(id => C.missoes[id]?.desafio) ? h('span', { class: 'predio-desafio' }, L('Desafio', 'Challenge')) : null),
     h('span', { class: 'visualmente-oculto' }, `. ${lib ? t('missoesDe', { a: f, b: n }) : t('travado', { n: m.numero - 1 })}`)];
@@ -191,7 +192,7 @@ function telaMundo(n) {
         h('span', { class: 'mundo-predio', 'aria-hidden': 'true' }, h('img', { src: `img/predio-${String(m.numero).padStart(2, '0')}.webp`, alt: '', width: 200, height: 310 })),
         h('div', { class: 'mundo-tit' },
           h('p', { class: 'kicker' }, `${L(`Distrito\u00a0${m.ato}`, `District\u00a0${m.ato}`)}\u00a0·\u00a0${tx(ato.nome).replace(/ /g, '\u00a0')} `, h('span', { class: 'sem-quebra' }, h('span', { class: 'sep' }, '·\u00a0'), t('mundo', { n: m.numero }).replace(/ /g, '\u00a0'))),
-          h('h1', { tabindex: '-1' }, h('span', { lang: 'en' }, m.nome), h('small', {}, tx(m.tema))),
+          h('h1', { tabindex: '-1' }, nomeDoMundo(m.nome), h('small', {}, tx(m.tema))),
           rico(m.missao, 'p', { class: 'lead' }))),
       h('section', { class: 'mundo-sabe ficha-nota' }, h('h2', {}, t('vaiSaber')), rico(m.sabe)),
       h('section', { class: 'mundo-missoes', 'aria-labelledby': 'sum-t' },
@@ -234,7 +235,7 @@ function telaDiario() {
     const num = String(m.numero).padStart(2, '0');
     const cab = h('div', { class: 'diario-cab' },
       h('img', { class: 'diario-predio', src: minhas.length ? `img/predio-${num}.webp` : 'img/predio-obra.webp', alt: '', width: 200, height: 310, loading: 'lazy' }),
-      h('h2', {}, h('span', { class: 'placa-n' }, num), ' ', h('span', { lang: 'en' }, m.nome), h('small', {}, tx(m.tema))));
+      h('h2', {}, h('span', { class: 'placa-n' }, num), ' ', nomeDoMundo(m.nome), h('small', {}, tx(m.tema))));
     if (!minhas.length) return null;
     return h('section', { class: 'folha folha-diario', id: `diario-${m.numero}` }, fitas(), cab,
       h('ul', {}, m.missoes.map((id, i) => minhas.includes(id) ? h('li', {}, h('b', {}, tx(C.missoes[id].titulo)), rico(C.missoes[id].regra, 'span'))
@@ -245,14 +246,14 @@ function telaDiario() {
     h('article', { class: 'diario' }, h('h1', { tabindex: '-1' }, t('diario')),
       h('p', { class: 'sub' }, L('Cada missão concluída anota a sua regra na folha do prédio, como nota de obra.', 'Each mission you complete writes its rule on the building\'s sheet, like a site note.')),
       h('nav', { class: 'indice', 'aria-label': L('Prédios', 'Buildings') }, h('p', { class: 'indice-tit', 'aria-hidden': 'true' }, L('Prédios', 'Buildings')), h('ol', {}, C.mundos.map(m => h('li', { class: m.missoes.some(id => feitas.includes(id)) ? '' : 'obra' },
-        h('a', { href: `#diario-${m.numero}`, onclick: e => { e.preventDefault(); document.getElementById(`diario-${m.numero}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 'aria-label': `${String(m.numero).padStart(2, '0')} · ${m.nome}` }, String(m.numero).padStart(2, '0')))))),
+        h('a', { href: `#diario-${m.numero}`, onclick: e => { e.preventDefault(); document.getElementById(`diario-${m.numero}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 'aria-label': `${String(m.numero).padStart(2, '0')} · ${nomeCurto(m.nome)}` }, String(m.numero).padStart(2, '0')))))),
       h('div', { class: 'folhas-diario' }, C.mundos.map(folha)),
       (() => {
         const obra = C.mundos.filter(m => !m.missoes.some(id => feitas.includes(id)));
         return obra.length ? h('section', { class: 'obras-diario', 'aria-labelledby': 'obras-t' },
           h('h2', { id: 'obras-t' }, L('Em obra', 'Under construction')), h('p', { class: 'obras-tx' }, L('As regras aparecem quando você concluir as\u00a0missões.', 'The rules show up when you finish the\u00a0missions.')),
           h('ul', {}, obra.map(m => h('li', { id: `diario-${m.numero}` }, andaime(),
-            h('span', { class: 'placa-n' }, String(m.numero).padStart(2, '0')), ' ', h('span', { lang: 'en' }, m.nome))))) : null;
+            h('span', { class: 'placa-n' }, String(m.numero).padStart(2, '0')), ' ', nomeDoMundo(m.nome))))) : null;
       })()),
     chaoComHeron(feitas.length ? 'feliz' : 'pensa', falta ? L(`Faltam ${falta} regras para fechar a planta.`, `${falta} rules to go before the plan is complete.`) : L('A planta inteira está anotada. Bela obra!', 'The whole plan is written down. Fine work!')),
     rodape()));
@@ -287,7 +288,7 @@ function telaConquistas() {
       const perto = lista.filter(c => !c.ganha).sort((a, b) => (b.a / b.b) - (a.a / a.b))[0];
       const faltam = perto.b - perto.a;
       if (perto.id.startsWith('ato-')) {
-        const n = +perto.id.slice(4), mundos = C.mundos.filter(m => m.ato === n && m.missoes.some(id => !E.estado().missoes[id]?.concluida)).map(m => m.nome);
+        const n = +perto.id.slice(4), mundos = C.mundos.filter(m => m.ato === n && m.missoes.some(id => !E.estado().missoes[id]?.concluida)).map(m => nomeCurto(m.nome));
         return L(`Faltam ${faltam} missões para “${perto.nome.pt}”: termine ${mundos.join(' e ')}.`, `${faltam} missions to go for “${perto.nome.en}”: finish ${mundos.join(' and ')}.`);
       }
       return L(`O mais perto é “${perto.nome.pt}”: falta${faltam > 1 ? 'm' : ''} ${faltam}. ${perto.desc.pt}`, `The closest is “${perto.nome.en}”: ${faltam} to go. ${perto.desc.en}`);

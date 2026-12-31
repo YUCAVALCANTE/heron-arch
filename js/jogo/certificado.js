@@ -1,6 +1,7 @@
 // Heron.arch: certificado do curso (todas as missões jogáveis), com código de validação e QR pela base comum do hub
 // (docs/certificados.md da Code Fauna: sigla HRA, emissão só para quem entrou e concluiu, conferida no banco).
 // Sem conta, o certificado aparece sem código, com o aviso de que só o emitido pela conta é validável.
+import { nomeDoMundo } from './nomes.js';
 import { t, tx, L, getLang } from './i18n.js';
 import { h, anunciar, limpar } from './ui.js';
 import * as E from './estado.js';
@@ -108,7 +109,7 @@ export function telaCertificado(C, raiz) {
     h('p', { class: 'cert-texto' }, L('Certificamos que', 'This certifies that'), ' ', nomeTxt, ' ',
       L(`concluiu as ${total} missões dos ${C.mundos.length} mundos de Heron.arch · Arquitetura de software, dos requisitos e atributos de qualidade à coesão e ao acoplamento, ao SOLID, aos padrões e seus custos, às camadas e à arquitetura hexagonal, ao DDD e aos contextos delimitados, à persistência e aos contratos, aos monólitos e microsserviços, à disponibilidade, às filas e ao cache, aos ADRs e à dívida técnica, às falhas, à observabilidade e à segurança e à evolução arquitetural, desenhando sistemas de verdade e defendendo cada escolha pelo seu custo${notaProjeto != null ? `, e teve o projeto final “${tx(C.projeto.titulo)}” aprovado com ${notaProjeto} de 100 pontos` : ''}.`,
         `completed all ${total} missions across the ${C.mundos.length} worlds of Heron.arch · Software architecture, from requirements and quality attributes to cohesion and coupling, SOLID, patterns and their costs, layered and hexagonal architecture, DDD and bounded contexts, persistence and contracts, monoliths and microservices, availability, queues and caching, ADRs and technical debt, failures, observability and security, and architectural evolution, designing real systems and defending each choice by its cost${notaProjeto != null ? `, and passed the final project “${tx(C.projeto.titulo)}” with ${notaProjeto} out of 100 points` : ''}.`)),
-    h('ul', { class: 'cert-labs' }, C.mundos.map(m => h('li', {}, h('b', {}, L(`Mundo ${m.numero}`, `World ${m.numero}`)), ' · ', h('span', { lang: 'en' }, m.nome), ` · ${tx(m.tema)}`))),
+    h('ul', { class: 'cert-labs' }, C.mundos.map(m => h('li', {}, h('b', {}, L(`Mundo ${m.numero}`, `World ${m.numero}`)), ' · ', nomeDoMundo(m.nome), ` · ${tx(m.tema)}`))),
     carga,
     conquistas.length ? h('div', { class: 'cert-selos' }, conquistas.map(c => h('span', { class: 'selo' }, selo(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,
     h('p', { class: 'cert-data' }, dataLonga(quando)),
