@@ -8,7 +8,7 @@ e = lambda s: html.escape(str(s), quote=False)
 URL = "https://yucavalcante.com/heron-arch/"
 DESC = ("Jogue o Heron.arch: aprenda arquitetura de software de graça, reconstruindo os serviços da cidade de Atrium: "
         "requisitos de qualidade, acoplamento, SOLID, padrões, arquitetura hexagonal, DDD, dados, microsserviços, escala, ADRs, resiliência e segurança, "
-        "com laboratórios que simulam dependências e falhas no navegador. Sem instalar nada e sem conta.")
+        "com laboratórios que simulam dependências e falhas no navegador. Sem instalar nada e com a primeira missão sem conta.")
 ld = {"@context": "https://schema.org", "@type": "Course", "name": "Heron.arch · Curso de arquitetura de software grátis",
       "description": "Arquitetura de software jogando, do pedido vago à revisão de um ano: requisitos e atributos de qualidade, fronteiras e acoplamento, princípios, padrões, camadas e hexágono, DDD, dados e contratos, serviços e eventos, escala, decisões e ADRs, resiliência e observabilidade, segurança e evolução. Gratuito, em português e inglês.",
       "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": True, "url": URL, "image": URL + "img/og.jpg",
