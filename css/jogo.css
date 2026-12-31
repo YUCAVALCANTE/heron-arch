@@ -1298,3 +1298,7 @@ html[lang="en"] :checked + .chave-txt::before { content: "ON"; }
 @media (min-width: 761px) { .lado-base .heron-viva.no-palco { width: 190px; } .lado-base { margin-top: 6px; } }
 @media (min-width: 761px) { .fala-chao .fala-celso-junto { margin-bottom: 6px; } }
 @media (max-width: 760px) { .fala-chao { margin-bottom: 14px; } }
+
+/* janela de entrar: ícone do tamanho do texto */
+.marca-prov { width: 22px; height: 22px; flex: none; }
+.provedores .btn { display: flex; align-items: center; justify-content: center; gap: .7rem; width: 100%; }
