@@ -1317,3 +1317,11 @@ html[lang="en"] :checked + .chave-txt::before { content: "ON"; }
 .aqui-bento { transform: none; translate: 0 9%; } .aqui-bento img { display: block; width: 100% !important; height: auto !important; }
 .predio:has(.andando) { z-index: 4; position: relative; }
 .heron-viva.na-cena { pointer-events: auto; }
+
+/* conquista nova: o carimbo de aprovação desce reto na prancha, aperta e solta; uma vez só */
+.novas li > :first-child { animation: carimbo-aprova 0.66s cubic-bezier(.5, 0, .3, 1) 0.35s both; }
+.novas li:nth-child(2) > :first-child { animation-delay: 0.8s; }
+.novas li:nth-child(3) > :first-child { animation-delay: 1.25s; }
+@keyframes carimbo-aprova { 0% { opacity: 0; transform: translateY(-64px) scale(1.9); } 42% { opacity: 1; transform: scale(.86); } 64% { transform: scale(.86); } 82% { transform: scale(1.05); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .novas li > :first-child { animation: none; } }
+.sem-movimento .novas li > :first-child { animation: none; }
