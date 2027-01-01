@@ -1311,3 +1311,9 @@ html[lang="en"] :checked + .chave-txt::before { content: "ON"; }
 .foco.acena .no-palco { animation: acena 1.2s ease-in-out 2; transform-origin: 50% 100%; }
 @keyframes acena { 0%, 100% { rotate: none; } 30% { rotate: -5deg; } 70% { rotate: 4deg; } }
 .nome-en { font-size: max(.68em, .75rem); font-weight: 500; margin-left: .3em; letter-spacing: 0; text-transform: none; display: inline; }
+
+/* o Bento, ajudante da Heron, vai de um mundo para o outro no mapa; clicar no bicho faz ele falar */
+.heron-viva { cursor: pointer; }
+.aqui-bento { transform: none; translate: 0 9%; } .aqui-bento img { display: block; width: 100% !important; height: auto !important; }
+.predio:has(.andando) { z-index: 4; position: relative; }
+.heron-viva.na-cena { pointer-events: auto; }

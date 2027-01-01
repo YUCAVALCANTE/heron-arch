@@ -6,6 +6,8 @@ import { h, s, rico, anunciar, limpar, retrato } from './ui.js';
 import * as E from './estado.js';
 import { heronVivo } from './mascote.js';
 import { icone } from './icones.js';
+import { ligarSons, vozLigada, vozDoBicho } from './sons.js';
+import { andarNoMapa } from './caminho.js';
 import { telaMissao } from './missao.js';
 import { telaRevisao, itensDevidos } from './revisao.js';
 import { telaDiagnostico } from './diagnostico.js';
@@ -21,9 +23,18 @@ const raiz = document.getElementById('app');
 const topo = document.getElementById('topo');
 let C = null;
 
+// clicar no bicho, em qualquer tela: ele dá um pulinho e fala
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('.heron-viva');
+  if (!b) return;
+  if (!document.documentElement.classList.contains('sem-movimento')) b.animate?.([{ transform: 'translateY(0)' }, { transform: 'translateY(-7%)' }, { transform: 'translateY(0)' }], { duration: 420, easing: 'ease-out', composite: 'add' });
+  vozDoBicho();
+});
+
 // ---------- ajustes visuais ----------
 function aplicarAjustes() {
   const a = E.estado().ajustes;
+  ligarSons(a.sons !== false, a.somBicho ?? a.sons !== false); // quem já jogava sem som continua sem som
   document.documentElement.classList.toggle('texto-maior', !!a.textoMaior);
   document.documentElement.classList.toggle('contraste', !!a.contraste);
   const reduz = a.animacoes === false || (a.animacoes == null && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -36,8 +47,8 @@ function abrirAjustes() {
   const fechar = () => { dlg.close(); dlg.remove(); voltar?.focus?.(); };
   const alternar = (chave, rot, desc) => {
     const id = `aj-${chave}`;
-    const c = h('input', { type: 'checkbox', id, role: 'switch', onchange: () => { E.ajustar(chave, c.checked); aplicarAjustes(); } });
-    c.checked = chave === 'animacoes' ? !document.documentElement.classList.contains('sem-movimento') : a[chave] !== false && !!a[chave];
+    const c = h('input', { type: 'checkbox', id, role: 'switch', onchange: () => { if (chave === 'sons') E.ajustar('somBicho', vozLigada()); E.ajustar(chave, c.checked); aplicarAjustes(); if (chave === 'somBicho') vozDoBicho(); } });
+    c.checked = chave === 'animacoes' ? !document.documentElement.classList.contains('sem-movimento') : chave === 'somBicho' ? vozLigada() : a[chave] !== false && !!a[chave];
     return h('div', { class: 'aj-linha' }, h('label', { for: id }, rot), c, desc ? h('p', { class: 'small' }, desc) : null);
   };
   let confirmar = false;
@@ -49,7 +60,7 @@ function abrirAjustes() {
     h('div', { class: 'aj-cab' }, h('h2', { id: 'aj-t' }, t('ajustes')), h('button', { type: 'button', class: 'botao-icone', 'aria-label': t('fechar'), onclick: fechar }, '✕')),
     h('div', { class: 'aj-linha' }, h('span', { id: 'aj-idioma' }, t('idioma')),
       h('div', { class: 'seg', role: 'group', 'aria-labelledby': 'aj-idioma' }, ['pt', 'en'].map(l => h('button', { type: 'button', 'aria-pressed': String(getLang() === l), onclick: () => { trocarIdioma(l); fechar(); } }, l === 'pt' ? 'Português' : 'English')))),
-    alternar('textoMaior', t('textoMaior')), alternar('contraste', t('contraste')), alternar('animacoes', t('animacoes')), alternar('sons', t('sons')),
+    alternar('textoMaior', t('textoMaior')), alternar('contraste', t('contraste')), alternar('animacoes', t('animacoes')), alternar('sons', L('Sons do jogo', 'Game sounds')), alternar('somBicho', L('Som do bicho', 'Animal sounds')),
     alternar('metricas', t('metricas'), t('metricasTx')), h('hr'), apagar);
   dlg.addEventListener('cancel', e => { e.preventDefault(); fechar(); });
   document.body.append(dlg);
@@ -134,6 +145,8 @@ function telaInicio() {
     h('span', { class: 'fita fita-a', 'aria-hidden': 'true' }), h('span', { class: 'fita fita-b', 'aria-hidden': 'true' }));
   // no computador a cena e a folha de entrada dividem o primeiro quadro (título e botão sempre à vista); o carimbo vem logo abaixo
   limpar(raiz).append(h('div', { class: 'casa' }, h('div', { class: 'casa-abre' }, cena, entrada), placar, prancheta, mapaCidade(), rodape()));
+  const vez = proximaMissao(C);
+  andarNoMapa(raiz.querySelector('.aqui-bento'), [...raiz.querySelectorAll('[data-mundo]')].map(el => ({ id: el.dataset.mundo, el })), String(vez ? C.missoes[vez].mundo : ''));
 }
 
 // ---------- a planta da cidade: cada ato é um distrito; cada mundo, um prédio (em obra até abrir) ----------
@@ -160,7 +173,7 @@ function mapaCidade() {
 }
 
 // o prédio da próxima missão ganha a placa "você está aqui" e o Bento de pé na calçada, ao lado da porta
-const aqui = () => [h('span', { class: 'aqui' }, L('Você está aqui', 'You are here')), h('img', { class: 'aqui-bento', src: 'img/bento-normal.webp', alt: '', width: 330, height: 310, loading: 'lazy' })];
+const aqui = () => [h('span', { class: 'aqui' }, L('Você está aqui', 'You are here')), h('span', { class: 'aqui-bento' }, h('img', { src: 'img/bento-normal.webp', alt: '', width: 330, height: 310 }))];
 function predio(m, ehAtual) {
   const lib = mundoLiberado(C, m);
   const f = feitasNoMundo(m), n = m.missoes.length;
