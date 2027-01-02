@@ -1,5 +1,6 @@
 // Heron.arch: abertura do jogo, rotas e telas da cidade (início, planta de Atrium, prédio do mundo, diário de obra, carimbos).
 // Rotas: #/  #/mundo/N  #/missao/ID  #/revisao  #/diagnostico[/N]  #/projeto  #/diario  #/conquistas  #/certificado
+import { aindaFechada } from './cuidados.js';
 import { nomeCurto, nomeDoMundo } from './nomes.js';
 import { t, tx, L, getLang, setLang, idiomaInicial } from './i18n.js';
 import { h, s, rico, anunciar, limpar, retrato, cliqueSeparado } from './ui.js';
@@ -193,7 +194,7 @@ function predio(m, ehAtual) {
 // ---------- um mundo: o prédio aberto em planta, com as missões como folhas do caderno de obra ----------
 function telaMundo(n) {
   const m = C.mundos[n - 1];
-  if (!m || !mundoLiberado(C, m)) { location.hash = '#/'; return; }
+  if (!m || !mundoLiberado(C, m)) { if (m) aindaFechada(); location.replace('#/'); return; }
   const ato = C.atos[m.ato - 1];
   const vivo = heronVivo({ classe: 'no-mundo' });
   const tudo = m.missoes.every(id => situacao(C, id) === 'concluida');
